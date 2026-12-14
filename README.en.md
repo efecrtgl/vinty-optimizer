@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/vinty-optimizer-readme-banner-dark.png">
-    <img src="assets/readme/vinty-optimizer-readme-banner-light.png" width="100%" alt="Vinty Optimizer: see what is happening on your PC, with evidence. Open source, MIT licensed, Windows 10/11.">
+    <img src="assets/readme/vinty-optimizer-readme-banner-light.png" width="100%" alt="Vinty Optimizer: see what is happening on your PC, with evidence. Free for personal use, Windows 10/11.">
   </picture>
 </p>
 
@@ -16,8 +16,7 @@
 <p align="center">
   <a href="https://github.com/efecrtgl/vinty-optimizer/actions/workflows/ci.yml"><img src="https://github.com/efecrtgl/vinty-optimizer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="https://github.com/efecrtgl/vinty-optimizer/releases/latest"><img src="https://img.shields.io/github/v/release/efecrtgl/vinty-optimizer?label=release&color=A15F00" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-FFB547?labelColor=0B0B0D" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/open%20source-%E2%9C%93-FFB547?labelColor=0B0B0D" alt="Open source">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-FFB547?labelColor=0B0B0D" alt="License: PolyForm Noncommercial 1.0.0"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-0B0B0D" alt="Windows 10 / 11">
 </p>
 
@@ -36,11 +35,13 @@ The modules are connected: a problem is **measured**, Vinty **explains the evide
   <br><sub><i>Real app screens; the computer name and values shown are sample data.</i></sub>
 </p>
 
-## 100% open source
+## Source available, no commercial use
 
-The **entire source code** of Vinty Optimizer lives in this repository under the [MIT license](LICENSE). There is no closed component, paid tier, account or telemetry.
+The **entire source code** of Vinty Optimizer lives in this repository under the [PolyForm Noncommercial License 1.0.0](LICENSE). No account, no telemetry.
 
-- Read it, build it, change it and redistribute it.
+- Use it free for personal, educational and research purposes; read and build the code.
+- **Commercial use, selling and commercial redistribution are not permitted.** Ask the author for commercial use.
+- Modified copies may be shared only for noncommercial purposes, together with the license.
 - Installers are built by GitHub Actions from this repository; every release ships `SHA256SUMS.txt`.
 - Bug reports, ideas and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -124,4 +125,4 @@ Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and th
 
 ## License
 
-[MIT](LICENSE) · Developer: [efecrtgl](https://github.com/efecrtgl). The lettering in the logo is outlined from the Inter typeface (SIL Open Font License 1.1).
+[PolyForm Noncommercial 1.0.0](LICENSE): noncommercial use only; commercial use requires permission. Releases before 0.4.0 were published under MIT. Developer: [efecrtgl](https://github.com/efecrtgl). The lettering in the logo is outlined from the Inter typeface (SIL Open Font License 1.1).

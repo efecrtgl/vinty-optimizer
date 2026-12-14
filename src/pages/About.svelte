@@ -106,7 +106,7 @@
 
   <section class="card">
     <div class="card-head"><Icon name="package" /><h2>Lisans ve teşekkürler</h2></div>
-    <p class="small muted">Vinty Optimizer MIT lisansı ile dağıtılır. Uygulama; Tauri, Svelte, Rust, sysinfo, rusqlite (SQLite), BLAKE3, rayon, windows-rs, winreg ve diğer açık kaynak projeler üzerine kuruludur. Tüm bileşenlerin lisansları ilgili projelerin depolarında bulunur.</p>
+    <p class="small muted">Vinty Optimizer PolyForm Noncommercial 1.0.0 lisansıyla dağıtılır: ticari olmayan amaçlarla ücretsiz kullanılabilir, ticari kullanım için izin gerekir. Uygulama; Tauri, Svelte, Rust, sysinfo, rusqlite (SQLite), BLAKE3, rayon, windows-rs, winreg ve diğer açık kaynak projeler üzerine kuruludur. Tüm bileşenlerin lisansları ilgili projelerin depolarında bulunur.</p>
   </section>
 </div>
 

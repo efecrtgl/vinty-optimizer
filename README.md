@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/readme/vinty-optimizer-readme-banner-dark.png">
-    <img src="assets/readme/vinty-optimizer-readme-banner-light.png" width="100%" alt="Vinty Optimizer: bilgisayarınızda neler olduğunu kanıtıyla görün. Açık kaynak, MIT lisanslı, Windows 10/11.">
+    <img src="assets/readme/vinty-optimizer-readme-banner-light.png" width="100%" alt="Vinty Optimizer: bilgisayarınızda neler olduğunu kanıtıyla görün. Kişisel kullanım için ücretsiz, Windows 10/11.">
   </picture>
 </p>
 
@@ -18,8 +18,7 @@
 <p align="center">
   <a href="https://github.com/efecrtgl/vinty-optimizer/actions/workflows/ci.yml"><img src="https://github.com/efecrtgl/vinty-optimizer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <a href="https://github.com/efecrtgl/vinty-optimizer/releases/latest"><img src="https://img.shields.io/github/v/release/efecrtgl/vinty-optimizer?label=s%C3%BCr%C3%BCm&color=A15F00" alt="Son sürüm"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/lisans-MIT-FFB547?labelColor=0B0B0D" alt="Lisans: MIT"></a>
-  <img src="https://img.shields.io/badge/a%C3%A7%C4%B1k%20kaynak-%E2%9C%93-FFB547?labelColor=0B0B0D" alt="Açık kaynak">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/lisans-PolyForm%20Noncommercial-FFB547?labelColor=0B0B0D" alt="Lisans: PolyForm Noncommercial 1.0.0"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-0B0B0D" alt="Windows 10 / 11">
 </p>
 
@@ -35,11 +34,13 @@ Modüller birbirine bağlıdır: bir sorun **ölçülür**, Vinty kanıtı ve yo
   <br><sub><i>Gerçek uygulama ekranları; görüntülerdeki bilgisayar adı ve değerler örnek veridir.</i></sub>
 </p>
 
-## %100 açık kaynak
+## Kaynak kodu açık, ticari kullanım yasak
 
-Vinty Optimizer'ın **tüm kaynak kodu** bu depodadır ve [MIT lisansı](LICENSE) ile yayımlanır. Gizli bir bileşeni, ücretli bir sürümü, hesabı veya telemetrisi yoktur.
+Vinty Optimizer'ın **tüm kaynak kodu** bu depodadır ve [PolyForm Noncommercial 1.0.0](LICENSE) lisansıyla yayımlanır. Hesap ve telemetri yoktur.
 
-- Kodu okuyabilir, derleyebilir, değiştirebilir ve dağıtabilirsiniz.
+- Programı kişisel, eğitim ve araştırma amaçlı ücretsiz kullanabilir; kodu okuyabilir ve derleyebilirsiniz.
+- **Ticari kullanım, satış ve ticari amaçlı dağıtım yasaktır.** Ticari kullanım için proje sahibinden izin alın.
+- Değiştirilmiş kopyalar yalnızca ticari olmayan amaçlarla ve lisans metniyle birlikte paylaşılabilir.
 - Yükleyiciler GitHub Actions'ta bu depodaki koddan derlenir; her sürümde `SHA256SUMS.txt` yayımlanır.
 - Hata bildirimleri, öneriler ve katkılar açıktır: [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -172,4 +173,4 @@ Ayrıntılar: [docs/DERLEME.md](docs/DERLEME.md), [docs/GELISTIRME.md](docs/GELI
 
 ## Lisans
 
-[MIT](LICENSE). Özgürce kullanın, değiştirin ve paylaşın. Logodaki yazılar Inter yazı tipinden (SIL Open Font License 1.1) vektöre çevrilmiştir.
+[PolyForm Noncommercial 1.0.0](LICENSE). Ticari olmayan amaçlarla kullanılabilir; ticari kullanım için izin gerekir. 0.4.0 öncesindeki sürümler MIT lisansıyla yayımlanmıştır. Logodaki yazılar Inter yazı tipinden (SIL Open Font License 1.1) vektöre çevrilmiştir.

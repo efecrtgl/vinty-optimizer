@@ -36,4 +36,4 @@ komutlarının hatasız ve uyarısız tamamlandığından emin olun.
 
 ## Lisans
 
-Katkılarınız [MIT lisansı](LICENSE) altında yayımlanır.
+Proje [PolyForm Noncommercial 1.0.0](LICENSE) lisansıyla yayımlanır. Bir katkı gönderdiğinizde, katkınızın bu lisansla dağıtılmasına ve proje sahibinin katkıyı ileride başka lisans koşullarıyla (ticari lisanslar dahil) da yayımlayabilmesine izin vermiş olursunuz.

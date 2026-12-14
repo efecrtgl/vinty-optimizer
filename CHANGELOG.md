@@ -17,6 +17,7 @@ Geliştiriciler için disk alanı sürümü.
 
 ### Değişenler
 
+- **Lisans MIT'ten [PolyForm Noncommercial 1.0.0](LICENSE)'a geçti.** Kaynak kodu açık kalır; ticari kullanım, satış ve ticari amaçlı dağıtım için izin gerekir. Önceki sürümler MIT lisansıyla yayımlanmıştır.
 - npm, pip, Cargo, NuGet, Gradle ve diğer paket yöneticisi önbellekleri Temizlik sayfasından Geliştirici sayfasına taşındı.
 - Veritabanı şeması 3. sürüme yükseltildi (`snapshot_exts` tablosu). Yükseltmeden önce otomatik yedek alınır.
 
