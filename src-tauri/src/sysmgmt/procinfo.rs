@@ -262,7 +262,7 @@ fn restart_check(sys: &System, pid: u32) -> Result<(), String> {
     let name = p.name().to_string_lossy().into_owned();
     let exe = p.exe().map(|e| e.to_string_lossy().into_owned());
     if pid == self_pid {
-        return Err("Ivily Optimizer kendini bu yolla yeniden başlatamaz.".into());
+        return Err("Vinty Optimizer kendini bu yolla yeniden başlatamaz.".into());
     }
     if NO_RESTART.contains(&name.to_lowercase().as_str()) {
         return Err("Windows kabuğunun bir parçası olduğu için yeniden başlatma desteklenmiyor.".into());
@@ -287,11 +287,11 @@ fn restart_check(sys: &System, pid: u32) -> Result<(), String> {
         return Err("Sürecin komut satırı okunamadı.".into());
     }
     // Komut satırı hedef sürecin kendi belleğinden okunur ve o süreç
-    // tarafından değiştirilebilir. Ivily yönetici olarak çalışıyorsa bu komut
+    // tarafından değiştirilebilir. Vinty yönetici olarak çalışıyorsa bu komut
     // satırı yükseltilmiş haklarla yeniden çalıştırılmış olurdu.
     if crate::platform::is_elevated() {
         return Err(
-            "Ivily Optimizer yönetici olarak çalışırken süreçler yeniden başlatılamaz; uygulamayı normal kullanıcı olarak açın."
+            "Vinty Optimizer yönetici olarak çalışırken süreçler yeniden başlatılamaz; uygulamayı normal kullanıcı olarak açın."
                 .into(),
         );
     }
@@ -543,7 +543,7 @@ mod tests {
 
         // System32 dışında bir kopya ile gerçek yeniden başlatma.
         let t = tempfile::tempdir().unwrap();
-        let copy = t.path().join("ivilytestping.exe");
+        let copy = t.path().join("vintytestping.exe");
         std::fs::copy(&ping, &copy).unwrap();
         let mut c2 = std::process::Command::new(&copy)
             .args(["-n", "30", "127.0.0.1"])
@@ -558,7 +558,7 @@ mod tests {
             // Yönetici olarak çalışırken (ör. GitHub Actions koşucuları)
             // yeniden başlatma, komut satırı güvenilmez olduğu için reddedilir.
             assert!(!d2.can_restart);
-            assert!(matches!(restart(&db, pid2, "ivilytestping.exe"), Err(AppError::Protected(_))));
+            assert!(matches!(restart(&db, pid2, "vintytestping.exe"), Err(AppError::Protected(_))));
             let _ = c2.kill();
             let _ = c2.wait();
             let _ = child.kill();
@@ -566,7 +566,7 @@ mod tests {
             return;
         }
         assert!(d2.can_restart, "{:?}", d2.restart_note);
-        let r = restart(&db, pid2, "ivilytestping.exe").unwrap();
+        let r = restart(&db, pid2, "vintytestping.exe").unwrap();
         assert_eq!(r.old_pid, pid2);
         assert_ne!(r.new_pid, pid2);
         let _ = c2.wait();
@@ -574,7 +574,7 @@ mod tests {
         let mut sys = new_system().unwrap();
         refresh_one(&mut sys, r.new_pid);
         let np = sys.process(Pid::from_u32(r.new_pid)).expect("yeni süreç çalışıyor olmalı");
-        assert_eq!(np.name().to_string_lossy().to_lowercase(), "ivilytestping.exe");
+        assert_eq!(np.name().to_string_lossy().to_lowercase(), "vintytestping.exe");
         assert!(np.cmd().iter().any(|a| a == "127.0.0.1"));
         assert!(np.kill());
         let log = oplog::list(&db, Some("process"), 10).unwrap();

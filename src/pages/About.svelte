@@ -1,6 +1,6 @@
 <script>
   import { onMount } from "svelte";
-  import CatMark from "../lib/components/CatMark.svelte";
+  import VintyMark from "../lib/components/VintyMark.svelte";
   import Icon from "../lib/components/Icon.svelte";
   import { api } from "../lib/api.js";
   import { app, toast } from "../lib/state.svelte.js";
@@ -8,7 +8,7 @@
   import { bytes, ago, errMsg } from "../lib/format.js";
 
   const DEV = "https://github.com/efecrtgl";
-  const REPO = "https://github.com/efecrtgl/ivily-optimizer";
+  const REPO = "https://github.com/efecrtgl/vinty-optimizer";
 
   onMount(loadLastCheck);
 
@@ -27,9 +27,9 @@
 
 <div class="about">
   <section class="hero card">
-    <CatMark size={84} blink />
+    <VintyMark size={84} pulse />
     <div>
-      <h1>Ivily Optimizer</h1>
+      <h1>Vinty Optimizer</h1>
       <p class="muted">Sürüm {app.info?.appVersion ?? "—"}{app.info?.isElevated ? " · yönetici olarak çalışıyor" : ""}</p>
       <p class="desc">
         Bilgisayarınızın depolama alanını, kaynak kullanımını ve arka planda çalışan bileşenlerini anlamanıza, güvenle bakım yapmanıza yardımcı olan; yerel, gizlilik odaklı ve dürüst bir Windows bakım uygulaması.
@@ -79,7 +79,7 @@
         {#if !info.hasSignature || !info.updaterManifestUrl}
           <p class="tiny warn-t">Bu sürüm imzalı güncelleme paketi içermiyor; güvenlik nedeniyle otomatik kurulum yapılamaz.</p>
         {/if}
-        <p class="tiny faint">İndirilen yükleyici, uygulamaya gömülü genel anahtarla doğrulanan bir dijital imza taşımıyorsa kurulmaz. Kurulum sırasında Ivily kapanır ve güncellenmiş sürüm başlatılır; kurulum başarısız olursa mevcut sürüm yerinde kalır.</p>
+        <p class="tiny faint">İndirilen yükleyici, uygulamaya gömülü genel anahtarla doğrulanan bir dijital imza taşımıyorsa kurulmaz. Kurulum sırasında Vinty kapanır ve güncellenmiş sürüm başlatılır; kurulum başarısız olursa mevcut sürüm yerinde kalır.</p>
       </div>
     {/if}
   </section>
@@ -91,7 +91,7 @@
       <div class="row wrap">
         <button class="btn sm" onclick={() => open(DEV)}><Icon name="github" size={13} /> github.com/efecrtgl</button>
       </div>
-      <p class="tiny faint">Depo: github.com/efecrtgl/ivily-optimizer</p>
+      <p class="tiny faint">Depo: github.com/efecrtgl/vinty-optimizer</p>
     </section>
     <section class="card">
       <div class="card-head"><Icon name="shield" /><h2>İlkeler</h2></div>
@@ -106,7 +106,7 @@
 
   <section class="card">
     <div class="card-head"><Icon name="package" /><h2>Lisans ve teşekkürler</h2></div>
-    <p class="small muted">Ivily Optimizer MIT lisansı ile dağıtılır. Uygulama; Tauri, Svelte, Rust, sysinfo, rusqlite (SQLite), BLAKE3, rayon, windows-rs, winreg ve diğer açık kaynak projeler üzerine kuruludur. Tüm bileşenlerin lisansları ilgili projelerin depolarında bulunur.</p>
+    <p class="small muted">Vinty Optimizer MIT lisansı ile dağıtılır. Uygulama; Tauri, Svelte, Rust, sysinfo, rusqlite (SQLite), BLAKE3, rayon, windows-rs, winreg ve diğer açık kaynak projeler üzerine kuruludur. Tüm bileşenlerin lisansları ilgili projelerin depolarında bulunur.</p>
   </section>
 </div>
 

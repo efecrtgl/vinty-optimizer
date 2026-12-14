@@ -51,7 +51,7 @@ Ardından `.key.pub` dosyasının içeriğini `tauri.conf.json` > `plugins.updat
 - [ ] Derleme ve tüm testler başarılı, uyarı yok
 - [ ] Sürüm numaraları ve etiket tutarlı
 - [ ] Yükleyici temiz bir Windows'ta kuruluyor, Başlat menüsü kısayolu oluşuyor (CI: `scripts/test-installer.ps1`)
-- [ ] Kaldırma uygulamayı ve kısayolları kaldırıyor, kullanıcı verileri `%LOCALAPPDATA%\IvilyOptimizer` içinde kalıyor (CI: `scripts/test-installer.ps1`)
+- [ ] Kaldırma uygulamayı ve kısayolları kaldırıyor, kullanıcı verileri `%LOCALAPPDATA%\VintyOptimizer` içinde kalıyor (CI: `scripts/test-installer.ps1`)
 - [ ] `SHA256SUMS.txt` içindeki adlar yüklenen yapıt adlarıyla aynı (`sha256sum -c SHA256SUMS.txt`)
 - [ ] Önceki sürümden uygulama içi güncelleme çalışıyor
 - [ ] Arayüz metinleri Türkçe ve tutarlı

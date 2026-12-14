@@ -1,6 +1,6 @@
 # Katkı rehberi
 
-Ivily Optimizer'a katkıda bulunmak istediğiniz için teşekkürler!
+Vinty Optimizer'a katkıda bulunmak istediğiniz için teşekkürler!
 
 ## Başlamadan önce
 

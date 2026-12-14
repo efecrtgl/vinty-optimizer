@@ -264,7 +264,7 @@
                   <button class="name" onclick={() => (e.isDir && !e.reparse ? open(e.path) : details(e))}>
                     <Icon name={e.isDir ? "folder" : "file"} size={14} />
                     <span class="ellipsis">{e.name}</span>
-                    {#if e.reparse}<span class="badge" title="Bağlantı noktası; Ivily izlemez">Bağlantı</span>{/if}
+                    {#if e.reparse}<span class="badge" title="Bağlantı noktası; Vinty izlemez">Bağlantı</span>{/if}
                     {#if e.hidden}<span class="badge info">Gizli</span>{/if}
                     {#if e.system}<span class="badge info">Sistem</span>{/if}
                   </button>
@@ -300,7 +300,7 @@
   {#if !meta}
     <div class="bar indeterminate" role="progressbar" aria-label="Yükleniyor"><span></span></div>
   {:else}
-    {#if meta.protected}<div class="callout"><Icon name="lock" size={16} /><p class="small">Korunan sistem konumu: Ivily bu öğeyi taşımaz veya silmez.</p></div>{/if}
+    {#if meta.protected}<div class="callout"><Icon name="lock" size={16} /><p class="small">Korunan sistem konumu: Vinty bu öğeyi taşımaz veya silmez.</p></div>{/if}
     <dl class="dl">
       <dt>Yol</dt><dd class="path">{meta.path}</dd>
       <dt>Tür</dt><dd>{meta.isDir ? "Klasör" : `${categoryLabel(meta.category)}${meta.ext ? ` (.${meta.ext})` : ""}`}</dd>

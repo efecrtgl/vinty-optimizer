@@ -30,7 +30,7 @@
     const paths = [...selected];
     const ok = await confirm({
       title: `${num(paths.length)} boş klasör silinsin mi?`,
-      body: "Ivily her klasörü silmeden hemen önce yeniden denetler: içinde dosya varsa veya bağlantı noktasıysa atlanır. Yalnızca boş klasörler kaldırılır; bu işlem İşlem Geçmişi'nden geri alınabilir (klasörler yeniden oluşturulur).",
+      body: "Vinty her klasörü silmeden hemen önce yeniden denetler: içinde dosya varsa veya bağlantı noktasıysa atlanır. Yalnızca boş klasörler kaldırılır; bu işlem İşlem Geçmişi'nden geri alınabilir (klasörler yeniden oluşturulur).",
       details: paths.slice(0, 6),
       confirmLabel: "Boş klasörleri sil",
     });

@@ -396,7 +396,7 @@ pub fn categories(temp_min_age_hours: u64, user_rules: &[crate::settings::UserCl
             id: format!("user-{}", r.id),
             group: USER_RULE_GROUP,
             name: r.name.clone(),
-            description: "Sizin tanımladığınız bir temizlik kuralı. Ivily Optimizer bu konumun içeriğini tanımaz; seçmeden önce gözden geçirin.",
+            description: "Sizin tanımladığınız bir temizlik kuralı. Vinty Optimizer bu konumun içeriğini tanımaz; seçmeden önce gözden geçirin.",
             consequence: "Bu konumdaki eşleşen dosyalar her zaman karantinaya taşınır (kalıcı silinmez) ve karantina süresi boyunca geri yüklenebilir. Etkisi, klasörü hangi uygulamanın kullandığına bağlıdır.",
             risk: Risk::Review,
             kind: Kind::Files,
@@ -512,7 +512,7 @@ pub fn is_protected_path(path: &str) -> bool {
     if exact.into_iter().flatten().any(|e| paths::normalize(&e.to_string_lossy()) == p) {
         return true;
     }
-    // Ivily Optimizer'ın kendi verileri.
+    // Vinty Optimizer'ın kendi verileri.
     if paths::is_within(&p, &crate::paths::data_dir().to_string_lossy()) {
         return true;
     }

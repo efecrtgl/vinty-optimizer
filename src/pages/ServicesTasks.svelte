@@ -10,7 +10,7 @@
 
 <PageHeader
   title="Servisler ve Görevler"
-  subtitle="Windows servislerini ve Görev Zamanlayıcısı görevlerini inceleyin; yalnızca gerektiğinde, tek tek ve geri alınabilir biçimde değiştirin. Ivily hiçbir bileşeni yalnızca adı tanıdık gelmediği için 'gereksiz' saymaz."
+  subtitle="Windows servislerini ve Görev Zamanlayıcısı görevlerini inceleyin; yalnızca gerektiğinde, tek tek ve geri alınabilir biçimde değiştirin. Vinty hiçbir bileşeni yalnızca adı tanıdık gelmediği için 'gereksiz' saymaz."
 />
 
 <div class="tabs" role="tablist">

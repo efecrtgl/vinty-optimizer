@@ -8,7 +8,7 @@ Bu belge, 0.3.0 geliştirme döngüsüne başlamadan önce deponun gerçek durum
 
 | Alan | Durum |
 |---|---|
-| Depo | `github.com/efecrtgl/ivily-optimizer`, herkese açık, varsayılan dal `main`, 12 commit, MIT |
+| Depo | `github.com/efecrtgl/vinty-optimizer`, herkese açık, varsayılan dal `main`, 12 commit, MIT |
 | Yayın | `v0.2.0` GitHub'da yayımlanmış (taslak değil): NSIS yükleyici, minisign imzası, `latest.json`, taşınabilir zip, `SHA256SUMS.txt` |
 | Arka uç | Rust (Tauri 2), ~15.200 satır, 84 Tauri komutu, SQLite (şema 2) |
 | Arayüz | Svelte 5 (runes) + **TypeScript**, ~11.700 satır, 17 sayfa, ek grafik kitaplığı yok |
@@ -32,7 +32,7 @@ Bu belge, 0.3.0 geliştirme döngüsüne başlamadan önce deponun gerçek durum
 
 README ve `docs/OZELLIKLER.md` ile kod karşılaştırıldı; listelenen özelliklerin tamamı kodda karşılık buluyor:
 
-- **Pano** (bileşenleri sıralanabilir/gizlenebilir), **Ivily Zekâsı** (kanıta dayalı öneriler), bildirim merkezi (uygulama içi).
+- **Pano** (bileşenleri sıralanabilir/gizlenebilir), **Vinty Zekâsı** (kanıta dayalı öneriler), bildirim merkezi (uygulama içi).
 - **Disk Analizi** (paralel, iptal edilebilir tarama, treemap), **Akıllı Analiz**, anlık görüntüler ve büyüme raporu.
 - **Dosya Yönetimi**: gezgin, meta veri, Authenticode imzası, SHA-256/BLAKE3 özet, klasör karşılaştırma, envanter, boş klasörler, büyük/eski/yinelenen dosyalar.
 - **Temizlik** (risk sınıflı kategoriler, önizleme, karantina modu, kullanıcı kuralları), **Karantina**.
@@ -101,7 +101,7 @@ Ağırlık, arayüzün (WebView) ele geçirildiği veya hatalı girdi gönderdi�
 | P1 | İşlemler sayfası döngüsü, sayfa bir istek sürerken kapatılırsa sızar ve `list_processes`'i süresiz yoklamaya devam eder. | `Processes.svelte:29-36` |
 | P2 | Paylaşılan canlı izleme yoklayıcısında yarış: `tick()` beklemeden önce zamanlayıcıyı sıfırladığı için sayfalar arası geçişte iki yoklama zinciri oluşabilir; biri hiç durdurulamaz. | `state.svelte.ts:200-224` |
 | P3 | Pencere gizliyken yoklayıcı veri çekmese de her aralıkta uyanmaya devam ediyor. | `state.svelte.ts:200` |
-| P4 | Genel Bakış'a her girişte Ivily Zekâsı 7 paralel komut çalıştırıyor (7 günlük / 1.500 olaylık olay günlüğü sorgusu dahil); yalnızca eşzamanlı çalışma engelleniyor, tekrar sıklığı sınırlanmıyor. | `intelligence.svelte.ts:43-66` |
+| P4 | Genel Bakış'a her girişte Vinty Zekâsı 7 paralel komut çalıştırıyor (7 günlük / 1.500 olaylık olay günlüğü sorgusu dahil); yalnızca eşzamanlı çalışma engelleniyor, tekrar sıklığı sınırlanmıyor. | `intelligence.svelte.ts:43-66` |
 | P5 | Tüm sayfalar istekli yükleniyor (bkz. Mimari 2). | `App.svelte` |
 
 Ölçülmüş açılış süresi ve bellek değerleri `docs/PERFORMANS.md` belgesinde, tekrarlanabilir ölçüm betiğiyle (`scripts/measure-perf.ps1`) birlikte verilecektir. Arka uçta sürekli çalışan iş parçacığı yoktur (iş ilerleme bildirimi yalnızca iş çalışırken 250 ms'de bir).
@@ -187,7 +187,7 @@ Bu bölüm her faz tamamlandıkça güncellenir.
 | P1 | ✅ Faz 6 | İşlemler sayfası `createPoller` kullanır; kapatılınca sürmekte olan istek bitse de yeniden zamanlanmaz. |
 | P2 | ✅ Faz 6 | Canlı izleme tek zincirli `createPoller` ile; nesil sayacı ikinci zinciri önler. |
 | P3 | ✅ Faz 6 | Gizli pencerede zamanlayıcı tamamen durur, görünür olunca devam eder. |
-| P4 | ✅ Faz 6 | Ivily Zekâsı 2 dakikalık önbellek; ilgili iş bitince geçersiz kılınır. Hesaplama hatasında yükleme durumu artık takılı kalmaz. |
+| P4 | ✅ Faz 6 | Vinty Zekâsı 2 dakikalık önbellek; ilgili iş bitince geçersiz kılınır. Hesaplama hatasında yükleme durumu artık takılı kalmaz. |
 | P5 | ✅ Faz 6 | Sayfalar tembel yüklenir; açılış JS'i 394 KB → 144 KB. Ölçümler: `docs/PERFORMANS.md`. |
 | §4.3 `prerelease` | ❎ Geçersiz | Arka uç `prerelease` alanını gönderiyor; yalnızca eski TypeScript arayüzünde eksikti ve rozet çalışma zamanında doğruydu. JSDoc tanımı tamamlandı. |
 | §4.3 `oplog` sapması | ✅ Faz 7 | Yinelenen `api.oplog` kaldırıldı; Genel Bakış `fx.oplog` kullanır. |
@@ -196,7 +196,7 @@ Bu bölüm her faz tamamlandıkça güncellenir.
 | §8 işlenmeyen söz reddi | ✅ Faz 7 | FileBrowser ve Temizlik sayfasında hata bildirimi. |
 | §3 İngilizce | 🟡 Faz 7 | i18n altyapısı, dil ayarı, kabuk ve biçim çevirisi; sayfa içerikleri Türkçe kalır. |
 | §8 sekme klavye gezinmesi, Donut erişilebilirliği, eksik yükleme durumları | ⏳ | Henüz yapılmadı. |
-| v0.2.0 `SHA256SUMS.txt` | ⚠️ Yeni bulgu | Yayımlanan özet dosyasında yükleyici boşluklu adla (`Ivily Optimizer_0.2.0_x64-setup.exe`) yer alıyor, yüklenen yapıt ise noktalı adda; `sha256sum -c` yükleyici için başarısız olur. İş akışı v0.2.0 sonrasında (`5d91dac`) düzeltildi; sonraki sürümlerde doğrulanacak. Taşınabilir zip özeti doğrulandı ve eşleşiyor. |
+| v0.2.0 `SHA256SUMS.txt` | ⚠️ Yeni bulgu | Yayımlanan özet dosyasında yükleyici boşluklu adla (`Vinty Optimizer_0.2.0_x64-setup.exe`) yer alıyor, yüklenen yapıt ise noktalı adda; `sha256sum -c` yükleyici için başarısız olur. İş akışı v0.2.0 sonrasında (`5d91dac`) düzeltildi; sonraki sürümlerde doğrulanacak. Taşınabilir zip özeti doğrulandı ve eşleşiyor. |
 | P6 (yeni) | ✅ Faz 7 | Ölçüm sırasında bulundu: kenar çubuğundaki göz kırpma ve "Canlı" göstergesi sonsuz animasyonları, cam yüzeylerle birlikte WebView2'yi sürekli yeniden çizime zorluyordu (0.2.0 boşta ~%28 tek çekirdek). Animasyonlar kaldırıldı; görünür boşta işlemci −%74. |
 | P7 (yeni) | ✅ Faz 7 | WebView2 simge durumundaki pencere için `visibilityState` bildirmiyor; P3 düzeltmesi simge durumunda devreye girmiyordu. `visibility.js` simge durumunu pencere olaylarından algılar; simge durumunda işlemci −%98. Ayrıntılar: `docs/PERFORMANS.md`. |
 | Ölçüm hatası | ✅ Düzeltildi | `9a25470`'teki performans belgesi, gömülü arayüzü kullanmayan (`cargo build`) ikililerle ölçülmüştü ve geçersizdi; belge gerçek derlemelerle yeniden yazıldı. |

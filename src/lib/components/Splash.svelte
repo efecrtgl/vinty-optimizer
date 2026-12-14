@@ -1,7 +1,7 @@
 <script>
   import { t } from "../i18n.svelte.js";
   // Açılış ekranı: işaretin çevresinde dönen ince bir tarama halkası.
-  import CatMark from "./CatMark.svelte";
+  import VintyMark from "./VintyMark.svelte";
   import Wordmark from "./Wordmark.svelte";
   let { status = "Hazırlanıyor…", error = null } = $props();
 </script>
@@ -12,9 +12,9 @@
       <circle cx="60" cy="60" r="54" class="track" />
       {#if !error}<circle cx="60" cy="60" r="54" class="sweep" />{/if}
     </svg>
-    <CatMark size={54} blink={!error} />
+    <VintyMark size={54} pulse={!error} />
   </div>
-  <div class="name"><Wordmark height={22} /><span>Optimizer</span></div>
+  <div class="name"><Wordmark height={17} product /></div>
   <p class:err={!!error}>{error ?? status}</p>
   {#if error}<button class="btn" onclick={() => location.reload()}>{t("app.retry")}</button>{/if}
 </div>
@@ -64,14 +64,7 @@
   }
   .name {
     display: flex;
-    align-items: baseline;
-    gap: 8px;
     color: var(--text);
-  }
-  .name span {
-    font-size: 15px;
-    color: var(--text-3);
-    letter-spacing: 0.04em;
   }
   p {
     color: var(--text-3);

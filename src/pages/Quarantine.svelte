@@ -111,7 +111,7 @@ ${r.message}`);
 
 <PageHeader
   title="Karantina"
-  subtitle="Karantina, dosyaları silmek yerine Ivily'nin veri klasörüne taşır; özgün konumları kaydedilir ve saklama süresi boyunca geri yüklenebilir. Geri yüklemede mevcut bir dosyanın üzerine asla yazılmaz ve dosyanın hedefe eksiksiz ulaştığı boyut karşılaştırmasıyla doğrulanır. Karantinadaki dosyalar silinene kadar disk alanı kazanılmaz."
+  subtitle="Karantina, dosyaları silmek yerine Vinty'nin veri klasörüne taşır; özgün konumları kaydedilir ve saklama süresi boyunca geri yüklenebilir. Geri yüklemede mevcut bir dosyanın üzerine asla yazılmaz ve dosyanın hedefe eksiksiz ulaştığı boyut karşılaştırmasıyla doğrulanır. Karantinadaki dosyalar silinene kadar disk alanı kazanılmaz."
 >
   {#snippet actions()}
     {#if data}<PathActions path={data.folder} />{/if}
@@ -192,7 +192,7 @@ ${r.message}`);
 
 {#if conflict}
   <Dialog bind:open={conflictOpen} title="Özgün konumda bir dosya var">
-    <p class="muted">Geri yüklemek istediğiniz dosyanın özgün konumunda zaten bir dosya bulunuyor. Ivily mevcut dosyanın üzerine asla yazmaz.</p>
+    <p class="muted">Geri yüklemek istediğiniz dosyanın özgün konumunda zaten bir dosya bulunuyor. Vinty mevcut dosyanın üzerine asla yazmaz.</p>
     <p class="path" style="margin-top:10px">{conflict.originalPath}</p>
     <p class="small" style="margin-top:10px">Dosyayı aynı klasöre <strong>"(geri yüklendi)"</strong> ekiyle farklı bir adla geri yükleyebilirsiniz.</p>
     {#snippet footer()}

@@ -1,4 +1,4 @@
-/* Ivily Optimizer tasarım sistemi — tek renkli cam (monochrome glass)
+/* Vinty Optimizer tasarım sistemi — tek renkli cam (monochrome glass)
  *
  * Kurallar:
  * - Palet yalnızca siyah, beyaz ve gri tonlarından oluşur; renkli vurgu yoktur.
@@ -69,6 +69,8 @@
   --text: #f2f2f3;
   --text-2: #a8a8ad;
   --text-3: #707076;
+  /* Marka sinyali (Insight Amber): yalnızca Vinty işaretinin noktasında. */
+  --brand-signal: #ffb547;
   --fill: #ececee;
   --fill-muted: #7a7a80;
 
@@ -122,6 +124,7 @@
   --text: #0c0c0d;
   --text-2: #55555b;
   --text-3: #85858b;
+  --brand-signal: #e8940f;
   --fill: #18181a;
   --fill-muted: #9a9aa0;
 
@@ -859,14 +862,14 @@ input[type="radio"] {
   color: var(--text-3);
 }
 
-/* Ivily yorumu: gerçek veriden ayırmak için kesikli kenar + etiket */
+/* Vinty yorumu: gerçek veriden ayırmak için kesikli kenar + etiket */
 .interp {
   border-left: 2px dashed var(--text-3);
   padding: 2px 0 2px 10px;
   color: var(--text-2);
 }
 .interp::before {
-  content: "Ivily yorumu · ";
+  content: "Vinty yorumu · ";
   font-weight: 600;
   color: var(--text);
 }

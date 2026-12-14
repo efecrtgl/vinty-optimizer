@@ -2,7 +2,7 @@
 
   import { cancelJob } from "../state.svelte.js";
   import { bytes, num, duration } from "../format.js";
-  import CatScene from "./CatScene.svelte";
+  import MarkScene from "./MarkScene.svelte";
   import Icon from "./Icon.svelte";
 
   let { job, title } = $props();
@@ -22,7 +22,7 @@
 </script>
 
 <div class="card job" aria-live="polite">
-  <div class="cat"><CatScene mood="watch" size={96} /></div>
+  <div class="scene"><MarkScene mood="watch" size={96} /></div>
   <div class="info">
     <div class="row">
       <h2>{title}</h2>
@@ -66,7 +66,7 @@
     gap: var(--s5);
     align-items: center;
   }
-  .cat {
+  .scene {
     flex: none;
   }
   .info {
@@ -89,7 +89,7 @@
     max-width: 100%;
   }
   @media (max-width: 700px) {
-    .cat {
+    .scene {
       display: none;
     }
   }

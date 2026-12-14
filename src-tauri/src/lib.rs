@@ -1,6 +1,6 @@
-//! Ivily Optimizer — Windows için sistem izleme, disk zekâsı ve bakım aracı.
+//! Vinty Optimizer — Windows için sistem izleme, disk zekâsı ve bakım aracı.
 //!
-//! Geliştirici: efecrtgl — https://github.com/efecrtgl/ivily-optimizer
+//! Geliştirici: efecrtgl — https://github.com/efecrtgl/vinty-optimizer
 
 pub mod cleanup;
 pub mod commands;
@@ -29,9 +29,9 @@ fn init_logging() -> Option<tracing_appender::non_blocking::WorkerGuard> {
     let dir = paths::logs_dir();
     std::fs::create_dir_all(&dir).ok()?;
     prune_old_logs(&dir, 14);
-    let appender = tracing_appender::rolling::daily(&dir, "ivily.log");
+    let appender = tracing_appender::rolling::daily(&dir, "vinty.log");
     let (writer, guard) = tracing_appender::non_blocking(appender);
-    let filter = EnvFilter::try_from_env("IVILY_LOG").unwrap_or_else(|_| EnvFilter::new("info"));
+    let filter = EnvFilter::try_from_env("VINTY_LOG").unwrap_or_else(|_| EnvFilter::new("info"));
     fmt().with_env_filter(filter).with_writer(writer).with_ansi(false).with_target(false).init();
     Some(guard)
 }
@@ -59,12 +59,19 @@ fn startup_maintenance(st: &AppState) {
         _ => {}
     }
     let _ = oplog::prune(&st.db, s.history_retention_days as i64);
+    // Başlangıç kaydını güncel uygulama yoluna yeniler ve eski adla (Ivily
+    // Optimizer) yazılmış kaydı kaldırır.
+    if s.launch_at_startup {
+        if let Err(e) = platform::set_launch_at_startup(true) {
+            tracing::warn!(error = %e, "başlangıç kaydı yenilenemedi");
+        }
+    }
     let _ = snapshots::prune(&st.db, s.snapshot_retention_days, s.snapshot_max_count);
 }
 
 pub fn run() {
     let _guard = init_logging();
-    tracing::info!(version = env!("CARGO_PKG_VERSION"), "Ivily Optimizer başlatılıyor");
+    tracing::info!(version = env!("CARGO_PKG_VERSION"), "Vinty Optimizer başlatılıyor");
 
     if let Err(e) = paths::ensure_dirs() {
         tracing::error!(error = %e, "veri klasörleri oluşturulamadı");
@@ -184,5 +191,5 @@ pub fn run() {
             commands::files::scan_insights,
         ])
         .run(tauri::generate_context!())
-        .expect("Ivily Optimizer başlatılamadı");
+        .expect("Vinty Optimizer başlatılamadı");
 }

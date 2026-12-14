@@ -805,7 +805,7 @@ pub fn parse_boot_history(json: &str) -> AppResult<BootHistory> {
         "ok" => {}
         "denied" => {
             return Ok(empty(
-                "Açılış performansı kayıtlarını okumak için yönetici izni gerekiyor. Ivily'yi yönetici olarak çalıştırırsanız bu bilgiler gösterilebilir. Kayıtlara erişilemediği için hiçbir tahmin yapılmadı.",
+                "Açılış performansı kayıtlarını okumak için yönetici izni gerekiyor. Vinty'yi yönetici olarak çalıştırırsanız bu bilgiler gösterilebilir. Kayıtlara erişilemediği için hiçbir tahmin yapılmadı.",
             ))
         }
         "missing" => return Ok(empty("Bu sistemde açılış performansı günlüğü bulunamadı; hiçbir tahmin yapılmadı.")),

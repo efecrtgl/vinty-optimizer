@@ -1,49 +1,59 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banners/ivily-optimizer-readme-banner-dark.svg">
-    <img src="assets/brand/banners/ivily-optimizer-readme-banner-light.svg" width="100%" alt="Ivily Optimizer — transparent system intelligence, storage analysis and safe maintenance">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banners/vinty-optimizer-readme-banner-dark.png">
+    <img src="assets/brand/banners/vinty-optimizer-readme-banner-light.png" width="100%" alt="Vinty Optimizer: see what is happening on your PC, with evidence. Open source, MIT licensed, Windows 10/11.">
   </picture>
 </p>
 
 <p align="center">
   <a href="README.md">Türkçe</a> · <b>English</b>
   &nbsp;|&nbsp;
-  <a href="https://github.com/efecrtgl/ivily-optimizer/releases/latest">Download</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#safety-and-privacy">Safety</a> ·
-  <a href="ROADMAP.md">Roadmap</a>
+  <a href="https://github.com/efecrtgl/vinty-optimizer/releases/latest"><b>Download</b></a> ·
+  <a href="ROADMAP.md">Roadmap</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/efecrtgl/ivily-optimizer/actions/workflows/ci.yml"><img src="https://github.com/efecrtgl/ivily-optimizer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/efecrtgl/ivily-optimizer/releases/latest"><img src="https://img.shields.io/github/v/release/efecrtgl/ivily-optimizer?color=A15F00" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111113" alt="License: MIT"></a>
+  <a href="https://github.com/efecrtgl/vinty-optimizer/actions/workflows/ci.yml"><img src="https://github.com/efecrtgl/vinty-optimizer/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/efecrtgl/vinty-optimizer/releases/latest"><img src="https://img.shields.io/github/v/release/efecrtgl/vinty-optimizer?label=release&color=A15F00" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-FFB547?labelColor=0B0B0D" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/open%20source-%E2%9C%93-FFB547?labelColor=0B0B0D" alt="Open source">
+  <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-0B0B0D" alt="Windows 10 / 11">
 </p>
 
-**Ivily Optimizer** helps you understand, **based on real measurements**, what takes up space on your PC, which folders keep growing, what runs in the background, what Windows recorded in its event logs, and what can be cleaned up safely. Measurements, explanations, suggested actions and an undoable activity history are connected across modules.
+**Vinty Optimizer** shows you, **based on real measurements**, what takes up space on your PC, which folders keep growing, what runs in the background, what Windows recorded in its event logs, and what can be cleaned up safely. It is local and privacy-first.
+
+The modules are connected: a problem is **measured**, Vinty **explains the evidence and its interpretation separately**, a related action is **suggested**, and what you do is **recorded** and, where possible, **undoable**.
 
 > [!IMPORTANT]
 > **It is not a generic "PC cleaner"** and makes no exaggerated performance claims. RAM "cleaning", registry cleaning, bulk service disabling and fake scores are deliberately **not** included.
 
 > [!NOTE]
-> **Status:** the latest release is **[0.2.0](https://github.com/efecrtgl/ivily-optimizer/releases/tag/v0.2.0)**. The `main` branch is the **0.3.0** development version (not yet released). See [CHANGELOG.md](CHANGELOG.md) and the audit in [docs/DENETIM.md](docs/DENETIM.md).
->
-> **Language:** Turkish is the primary language. English covers navigation, common components, number/date formats and update states; page content and backend messages are currently Turkish only. The detailed documentation in `docs/` is in Turkish.
+> **Language:** Turkish is the primary language. English covers navigation, common components, number/date formats and update states; page content, backend messages and the detailed documentation in `docs/` are currently Turkish.
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/illustrations/ivily-optimizer-product-visual-dark.svg">
-    <img src="assets/brand/illustrations/ivily-optimizer-product-visual-light.svg" width="88%" alt="Illustration of the Ivily Optimizer disk analysis view (not a screenshot)">
-  </picture>
-  <br><sub><i>Illustration, not a screenshot. Real screenshots will be added to <code>assets/screenshots/</code>.</i></sub>
+  <img src="assets/brand/animations/vinty-optimizer-tour.gif" width="88%" alt="Vinty Optimizer tour: Overview, Disk Analysis, Cleanup, Insights, Startup and Performance screens">
+  <br><sub><i>Real app screens; the computer name and values shown are sample data.</i></sub>
+</p>
+
+## 100% open source
+
+The **entire source code** of Vinty Optimizer lives in this repository under the [MIT license](LICENSE). There is no closed component, paid tier, account or telemetry.
+
+- Read it, build it, change it and redistribute it.
+- Installers are built by GitHub Actions from this repository; every release ships `SHA256SUMS.txt`.
+- Bug reports, ideas and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING.md).
+
+<p align="center">
+  <img src="assets/brand/mockups/vinty-optimizer-mockup-windows.png" width="88%" alt="Vinty Optimizer windows: Disk Analysis, Cleanup and Insights">
 </p>
 
 ## Features
 
 | Area | What it does |
 |---|---|
-| **Overview** | Modular dashboard: live CPU/RAM/network, disks, storage, system events, notifications, recent activity, updates. Widgets can be reordered, widened and hidden. |
-| **Ivily Intelligence** | Evidence-based suggestions; measured data and interpretation are shown separately. |
+| **Overview** | Modular dashboard: live CPU/RAM/network, disks, system events, notifications, recent activity, updates. Widgets can be reordered, widened and hidden. |
+| **Vinty suggestions** | Evidence-based suggestions; measured data and the "Vinty interpretation" are shown separately. |
 | **Disk Analysis** | Parallel, cancellable scan, treemap, folder browser, file types, access problems, snapshots and growth tracking. |
 | **File Management** | Explorer with metadata, Authenticode signature and SHA-256/BLAKE3 hashes; large, old and duplicate files; empty folders; folder comparison; CSV inventory. |
 | **Cleanup** | Risk-classified categories, per-file preview, confirmation, quarantine mode and custom rules (custom rules always move files to quarantine). |
@@ -60,7 +70,7 @@
 - Nothing is deleted or changed without your confirmation; every cleanup shows a detailed preview first.
 - Protected locations (Windows, Program Files, boot files, user profile roots, the app's own data) are never touched. Paths from the UI must be local drive paths; network paths, `..` segments and junction tricks are rejected.
 - The app runs as a standard user. Administrator rights are requested through UAC only for the single command that needs them.
-- No account, telemetry, ads or tracking. All data stays in `%LOCALAPPDATA%\IvilyOptimizer`. The internet is used only for update checks and network diagnostics you start.
+- No account, telemetry, ads or tracking. Data stays in `%LOCALAPPDATA%\VintyOptimizer` (users upgrading from Ivily Optimizer keep using their existing `IvilyOptimizer` folder). The internet is used only for update checks and network diagnostics you start.
 - Update installers are verified with a minisign public key embedded in the app.
 
 Details: [SECURITY.md](SECURITY.md).
@@ -71,56 +81,61 @@ There is no background service. Live monitoring runs only while a page that show
 
 ## Installation
 
-Download `Ivily.Optimizer_x.y.z_x64-setup.exe` from [GitHub Releases](https://github.com/efecrtgl/ivily-optimizer/releases/latest) and run it. A portable `…_tasinabilir.zip` is also available. Installation is per user and does not require administrator rights. Verify downloads against `SHA256SUMS.txt`. Details (Turkish): [docs/KURULUM.md](docs/KURULUM.md).
+Download `Vinty Optimizer_x.y.z_x64-setup.exe` from [GitHub Releases](https://github.com/efecrtgl/vinty-optimizer/releases/latest) and run it. A portable `Vinty.Optimizer_x.y.z_x64_tasinabilir.zip` is also available. Installation is per user and does not require administrator rights. Verify downloads against `SHA256SUMS.txt`. Details (Turkish): [docs/KURULUM.md](docs/KURULUM.md).
 
-**System requirements:** Windows 10 (1803 or later) or Windows 11, 64-bit (development and measurements were done on Windows 11) · Microsoft Edge WebView2 Runtime (included in Windows 11; downloaded by the installer if missing) · about 30 MB of disk space.
+**System requirements:** Windows 10 (1803 or later) or Windows 11, 64-bit · Microsoft Edge WebView2 Runtime (included in Windows 11; downloaded by the installer if missing) · about 30 MB of disk space.
+
+> [!NOTE]
+> **Using Ivily Optimizer 0.2.0?** With 0.3.0 the project was renamed **Vinty Optimizer** and the repository moved to `efecrtgl/vinty-optimizer`. The 0.2.0 updater only accepts packages from the old repository address, so this switch has to be done **once, by hand**: download and run the new installer. It removes the old program, its shortcuts and its startup entry, and keeps your settings, history and quarantined files. Later updates arrive in the app again.
+>
+> The installer is not Authenticode-signed, so Windows SmartScreen may warn you ("More info" > "Run anyway").
 
 ## Architecture
 
 ```
-Svelte 5 UI (plain JavaScript)   pages · components · state · Ivily Intelligence · api.js
+Svelte 5 UI (plain JavaScript)   pages · components · state · Vinty suggestions · api.js
             │  invoke / events
 Rust core (Tauri 2)              commands → scan · files · cleanup · quarantine · snapshots ·
                                  oplog · sysmgmt (startup, services, tasks, events, signature…)
                                  · monitor · jobs · db · ecosystem (IEP)
 ```
 
-The UI is Svelte 5 written in **plain JavaScript** (no TypeScript); charts are drawn with plain SVG/HTML. The backend is Rust with Tauri 2. Architecture (Turkish): [docs/MIMARI.md](docs/MIMARI.md).
+The UI is Svelte 5 written in **plain JavaScript**; charts are drawn with plain SVG/HTML. The backend is Rust with Tauri 2 and SQLite. Architecture (Turkish): [docs/MIMARI.md](docs/MIMARI.md).
 
 ## Development
 
 **Requirements:** Rust stable (1.85+) · Node.js 20+ · Visual Studio C++ Build Tools · WebView2.
 
 ```powershell
+git clone https://github.com/efecrtgl/vinty-optimizer.git
+cd vinty-optimizer
 npm install
 npm run tauri dev      # development mode
 npm run check          # ESLint
 npm test               # frontend tests (Vitest)
 cd src-tauri; cargo test; cd ..
-npm run tauri build    # production build (NSIS installer; update signing needs the private key)
+npm run tauri build    # production build (NSIS installer)
 ```
 
 Development guide (Turkish): [docs/GELISTIRME.md](docs/GELISTIRME.md).
 
-## The Ivily ecosystem
+**Local integration.** Vinty Optimizer is fully standalone. For local tools it offers a read-only command-line protocol (IEP 0.1): `vinty-optimizer.exe --iep describe` prints the app identity, protocol version, capabilities and health as JSON without opening a window. No background service, no network listener. Specification (Turkish): [docs/IEP.md](docs/IEP.md).
+
+## Brand
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/ecosystem/ivily-ecosystem-lineup-dark.svg">
-    <img src="assets/brand/ecosystem/ivily-ecosystem-lineup-light.svg" width="88%" alt="The Ivily ecosystem: Center, Envora, Optimizer, Portly, Structura">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/animations/vinty-optimizer-logo-dark.gif">
+    <img src="assets/brand/animations/vinty-optimizer-logo-light.gif" width="60%" alt="Vinty | Optimizer logo animation">
   </picture>
 </p>
 
-Ivily Optimizer is fully standalone. For local integration with [Ivily Center](https://github.com/efecrtgl/ivily-center-main) it implements the **Ivily Ecosystem Protocol (IEP) 0.1**: `ivily-optimizer.exe --iep describe` prints the app identity, protocol version, capabilities and health as JSON without opening a window. All methods are read-only; there is no background service and no network listener. Specification: [docs/IEP.md](docs/IEP.md).
-
-Other products: [Envora](https://github.com/efecrtgl/ivily-envora) · [Portly](https://github.com/efecrtgl/ivily-portly) · [Structura](https://github.com/efecrtgl/ivily-structura).
-
-**Brand.** The geometric cat that Optimizer introduced is now the parent mark of the whole Ivily ecosystem. Optimizer's own product symbol is the **treemap** — measured storage with one cell worth your review. The in-app cat (`src/lib/brand.js`) and the current application icon are intentionally unchanged; switching is a separate product decision. Logos, icons and usage rules: [`assets/brand/`](assets/brand/README.md).
+The **Vinty** mark is called **Focus** (*Odak*): a two-stroke V with a signal dot breaking away from it, the one clear insight that comes out of thousands of measurements. The dot is always **Insight Amber** (`#FFB547`). The product name is written **Vinty | Optimizer**. Logos, icons, banners, social images, mockups and usage rules: [`assets/brand/`](assets/brand/README.md).
 
 ## Contributing
 
-Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately via [GitHub security advisories](https://github.com/efecrtgl/ivily-optimizer/security/advisories/new), not as public issues.
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). Report vulnerabilities privately via [GitHub security advisories](https://github.com/efecrtgl/vinty-optimizer/security/advisories/new), not as public issues.
 
 ## License
 
-[MIT](LICENSE) · Developer: [efecrtgl](https://github.com/efecrtgl)
+[MIT](LICENSE) · Developer: [efecrtgl](https://github.com/efecrtgl). The lettering in the logo is outlined from the Inter typeface (SIL Open Font License 1.1).

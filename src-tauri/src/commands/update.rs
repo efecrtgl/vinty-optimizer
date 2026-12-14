@@ -18,7 +18,7 @@ use std::sync::Arc;
 use tauri::{AppHandle, Emitter, State};
 use tauri_plugin_updater::UpdaterExt;
 
-const ALLOWED_PREFIX: &str = "https://github.com/efecrtgl/ivily-optimizer/releases/";
+const ALLOWED_PREFIX: &str = "https://github.com/efecrtgl/vinty-optimizer/releases/";
 
 static TASK: Mutex<Option<tauri::async_runtime::JoinHandle<()>>> = Mutex::new(None);
 
@@ -154,20 +154,20 @@ mod tests {
     #[test]
     fn manifest_url_must_be_from_repo() {
         assert!(validate_manifest_url(
-            "https://github.com/efecrtgl/ivily-optimizer/releases/download/v1.0.0/latest.json"
+            "https://github.com/efecrtgl/vinty-optimizer/releases/download/v1.0.0/latest.json"
         )
         .is_ok());
         assert!(validate_manifest_url(
-            "https://github.com/efecrtgl/ivily-optimizer/releases/latest/download/latest.json"
+            "https://github.com/efecrtgl/vinty-optimizer/releases/latest/download/latest.json"
         )
         .is_ok());
         assert!(validate_manifest_url("https://evil.example/latest.json").is_err());
         assert!(validate_manifest_url("https://github.com/someone/else/releases/download/v1/latest.json").is_err());
         assert!(validate_manifest_url(
-            "https://github.com/efecrtgl/ivily-optimizer/releases/download/../x/latest.json"
+            "https://github.com/efecrtgl/vinty-optimizer/releases/download/../x/latest.json"
         )
         .is_err());
-        assert!(validate_manifest_url("http://github.com/efecrtgl/ivily-optimizer/releases/download/v1/latest.json")
+        assert!(validate_manifest_url("http://github.com/efecrtgl/vinty-optimizer/releases/download/v1/latest.json")
             .is_err());
     }
 }

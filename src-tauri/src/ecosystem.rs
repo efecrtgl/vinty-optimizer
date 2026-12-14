@@ -1,10 +1,10 @@
-//! Ivily Ekosistem Protokolü (IEP) — 0.1 hazırlık katmanı.
+//! Yerel Entegrasyon Protokolü (IEP) — 0.1 hazırlık katmanı.
 //!
-//! Ivily Optimizer bağımsız bir uygulamadır; Ivily Center olmadan tam
-//! çalışır. Bu modül, ileride Center'ın Optimizer'ı **yerel olarak** keşfedip
+//! Vinty Optimizer bağımsız bir uygulamadır; harici bir istemci olmadan tam
+//! çalışır. Bu modül, ileride harici bir istemcinin (ör. bir Vinty merkez uygulaması) Optimizer'ı **yerel olarak** keşfedip
 //! durumunu okuyabilmesi için en küçük ve güvenli yüzeyi sağlar:
 //!
-//! - **Taşıma:** komut satırı. `ivily-optimizer.exe --iep describe` tek bir
+//! - **Taşıma:** komut satırı. `vinty-optimizer.exe --iep describe` tek bir
 //!   JSON tanımlayıcısı yazar ve çıkar; `--iep request` standart girişten tek
 //!   bir istek okur, doğrular ve tek bir yanıt yazar. Pencere açılmaz, arka
 //!   plan servisi veya dinleyen bir port/boru **yoktur**.
@@ -26,7 +26,7 @@ pub const PROTOCOL: &str = "iep";
 /// Bu uygulamanın konuştuğu protokol sürümü (semver).
 pub const PROTOCOL_VERSION: &str = "0.1.0";
 pub const APP_ID: &str = "com.efecrtgl.ivilyoptimizer";
-pub const PRODUCT: &str = "ivily-optimizer";
+pub const PRODUCT: &str = "vinty-optimizer";
 /// İstek gövdesi için üst sınır.
 pub const MAX_REQUEST_BYTES: usize = 64 * 1024;
 /// Etkinlik özetinin kapsadığı gün sayısı.
@@ -138,14 +138,14 @@ pub fn capabilities() -> Vec<Capability> {
             version: "1",
             access: Read,
             status: Planned,
-            description: "Disk doluluğu ve Ivily Zekâsı önerilerinin özeti.",
+            description: "Disk doluluğu ve Vinty Zekâsı önerilerinin özeti.",
         },
         Capability {
             id: "operation.request",
             version: "1",
             access: UserApproved,
             status: Planned,
-            description: "Center bir bakım işlemi önerir; Optimizer bunu kendi arayüzünde gösterir ve yalnızca kullanıcı onaylarsa yürütür.",
+            description: "İstemci bir bakım işlemi önerir; Optimizer bunu kendi arayüzünde gösterir ve yalnızca kullanıcı onaylarsa yürütür.",
         },
     ]
 }
@@ -303,10 +303,10 @@ pub fn describe_at(data_dir: &Path, db_path: &Path) -> Descriptor {
         app: AppInfo {
             id: APP_ID,
             product: PRODUCT,
-            name: "Ivily Optimizer",
+            name: "Vinty Optimizer",
             version: env!("CARGO_PKG_VERSION"),
             platform: "windows",
-            repository: "https://github.com/efecrtgl/ivily-optimizer",
+            repository: "https://github.com/efecrtgl/vinty-optimizer",
         },
         transport: TransportInfo {
             kind: "cli",
@@ -513,7 +513,7 @@ mod tests {
     #[test]
     fn descriptor_for_missing_database_does_not_create_it() {
         let t = tempfile::tempdir().unwrap();
-        let db = t.path().join("ivily.db");
+        let db = t.path().join("vinty.db");
         let d = describe_at(t.path(), &db);
         assert!(!db.exists(), "tanımlayıcı veritabanı oluşturmamalı");
         assert_eq!(d.health.database, DatabaseState::Missing);
@@ -529,7 +529,7 @@ mod tests {
     #[test]
     fn descriptor_reads_activity_counts_and_update_metadata_without_writing() {
         let t = tempfile::tempdir().unwrap();
-        let path = t.path().join("ivily.db");
+        let path = t.path().join("vinty.db");
         {
             let db = Db::open(&path).unwrap();
             crate::oplog::record(
@@ -564,7 +564,7 @@ mod tests {
     #[test]
     fn pending_wal_is_not_checkpointed_into_the_database() {
         let t = tempfile::tempdir().unwrap();
-        let path = t.path().join("ivily.db");
+        let path = t.path().join("vinty.db");
         drop(Db::open(&path).unwrap());
         // Uygulama zorla kapatılmış gibi: yazılmış ama ana dosyaya aktarılmamış
         // bir WAL bırak ve açık bağlantı kalmasın.
@@ -574,7 +574,7 @@ mod tests {
             c.set_db_config(rusqlite::config::DbConfig::SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE, true).unwrap();
             c.execute("INSERT INTO kv(key, value) VALUES('x', 'y')", []).unwrap();
         }
-        assert!(t.path().join("ivily.db-wal").metadata().map(|m| m.len() > 0).unwrap_or(false), "WAL bekleniyordu");
+        assert!(t.path().join("vinty.db-wal").metadata().map(|m| m.len() > 0).unwrap_or(false), "WAL bekleniyordu");
         let before = std::fs::read(&path).unwrap();
         let d = describe_at(t.path(), &path);
         assert_eq!(d.health.database, DatabaseState::Ok);
@@ -584,7 +584,7 @@ mod tests {
     #[test]
     fn newer_schema_is_reported_as_degraded() {
         let t = tempfile::tempdir().unwrap();
-        let path = t.path().join("ivily.db");
+        let path = t.path().join("vinty.db");
         let c = rusqlite::Connection::open(&path).unwrap();
         c.pragma_update(None, "user_version", SCHEMA_VERSION + 1).unwrap();
         drop(c);

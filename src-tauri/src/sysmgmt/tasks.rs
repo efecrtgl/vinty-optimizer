@@ -11,12 +11,12 @@ use serde::Serialize;
 use serde_json::Value;
 
 /// Görev listesi betiği. Kullanıcı girdisi içermez; tek bir görevi sorgulamak
-/// için yol ve ad `IVILY_TASK_PATH` / `IVILY_TASK_NAME` ortam
+/// için yol ve ad `VINTY_TASK_PATH` / `VINTY_TASK_NAME` ortam
 /// değişkenlerinden okunur ve tam eşitlikle (joker karakter olmadan)
 /// karşılaştırılır.
 const LIST_SCRIPT: &str = r#"[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;
 $ErrorActionPreference='SilentlyContinue';
-$p=$env:IVILY_TASK_PATH; $n=$env:IVILY_TASK_NAME;
+$p=$env:VINTY_TASK_PATH; $n=$env:VINTY_TASK_NAME;
 $all=@(Get-ScheduledTask);
 if ($p) { $all=@($all | Where-Object { $_.TaskPath -eq $p -and $_.TaskName -eq $n }) }
 function D($d){ if($d -and $d.Year -gt 2000){ $d.ToString('o') } else { $null } }
@@ -206,7 +206,7 @@ pub fn list() -> AppResult<Vec<TaskInfo>> {
 fn query(path: &str, name: &str) -> AppResult<TaskInfo> {
     let out = super::run_powershell(
         LIST_SCRIPT,
-        &[("IVILY_TASK_PATH", path), ("IVILY_TASK_NAME", name)],
+        &[("VINTY_TASK_PATH", path), ("VINTY_TASK_NAME", name)],
         "zamanlanmış görev bilgisi",
     )?;
     parse_tasks(&out)?
@@ -319,12 +319,12 @@ pub fn set_enabled(db: &Db, path: &str, name: &str, enabled: bool) -> AppResult<
 // Görev geçmişi
 // ---------------------------------------------------------------------------
 
-/// Görev geçmişi betiği. Tam görev yolu `IVILY_TASK_FULL` ortam
+/// Görev geçmişi betiği. Tam görev yolu `VINTY_TASK_FULL` ortam
 /// değişkeninden okunur ve tam eşitlikle (joker karakter olmadan)
 /// karşılaştırılır. Günlük kapalıysa hiçbir şey değiştirilmez.
 const HISTORY_SCRIPT: &str = r#"[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;
 $ErrorActionPreference='SilentlyContinue';
-$full=$env:IVILY_TASK_FULL;
+$full=$env:VINTY_TASK_FULL;
 $ln='Microsoft-Windows-TaskScheduler/Operational';
 $enabled=$null;
 try { $l=Get-WinEvent -ListLog $ln -ErrorAction Stop; $enabled=[bool]$l.IsEnabled } catch { $enabled=$null }
@@ -396,7 +396,7 @@ fn parse_result_code(v: &Value) -> Option<i64> {
     }
 }
 
-const NOTE_DISABLED: &str = "Windows, zamanlanmış görev geçmişini varsayılan olarak kapalı tutar; bu nedenle geçmiş kayıt bulunmuyor. Ivily bu ayarı değiştirmez. İsterseniz Görev Zamanlayıcı'daki \"Tüm Görevlerin Geçmişini Etkinleştir\" seçeneğiyle açabilirsiniz.";
+const NOTE_DISABLED: &str = "Windows, zamanlanmış görev geçmişini varsayılan olarak kapalı tutar; bu nedenle geçmiş kayıt bulunmuyor. Vinty bu ayarı değiştirmez. İsterseniz Görev Zamanlayıcı'daki \"Tüm Görevlerin Geçmişini Etkinleştir\" seçeneğiyle açabilirsiniz.";
 
 /// Geçmiş betiği çıktısını ayrıştırır.
 pub fn parse_history(json: &str) -> AppResult<TaskHistory> {
@@ -440,7 +440,7 @@ pub fn history(path: &str, name: &str) -> AppResult<TaskHistory> {
     validate_task_path(path)?;
     validate_task_name(name)?;
     let full = format!("{path}{name}");
-    let out = super::run_powershell(HISTORY_SCRIPT, &[("IVILY_TASK_FULL", &full)], "görev geçmişi")?;
+    let out = super::run_powershell(HISTORY_SCRIPT, &[("VINTY_TASK_FULL", &full)], "görev geçmişi")?;
     parse_history(&out)
 }
 

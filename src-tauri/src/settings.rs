@@ -266,13 +266,17 @@ pub fn load_with_notes(db: &Db) -> (Settings, Vec<String>) {
 /// bölümündeki tam veri dışa aktarımını (`"ayarlar"` alanı) hem de yalnızca
 /// ayar nesnesini kabul eder. İşlem geçmişi, anlık görüntü veya karantina
 /// kayıtları **hiçbir zaman** içe aktarılmaz.
+/// 0.2.x sürümlerinin dışa aktarım dosyalarındaki uygulama adı.
+const LEGACY_APP_NAME: &str = "Ivily Optimizer";
+
 pub fn parse_import(text: &str) -> AppResult<(Settings, Vec<String>)> {
     let v: serde_json::Value =
         serde_json::from_str(text).map_err(|e| AppError::InvalidInput(format!("dosya geçerli bir JSON değil: {e}")))?;
     let obj = v.as_object().ok_or_else(|| AppError::InvalidInput("dosya bir JSON nesnesi içermiyor".into()))?;
     let settings_value = if let Some(app) = obj.get("uygulama") {
-        if app.as_str() != Some("Ivily Optimizer") {
-            return Err(AppError::InvalidInput("dosya Ivily Optimizer'a ait değil".into()));
+        // "Ivily Optimizer": 0.2.x sürümlerinin dışa aktarımları.
+        if !matches!(app.as_str(), Some("Vinty Optimizer") | Some(LEGACY_APP_NAME)) {
+            return Err(AppError::InvalidInput("dosya Vinty Optimizer'a ait değil".into()));
         }
         obj.get("ayarlar").ok_or_else(|| AppError::InvalidInput("dosyada ayar bulunamadı".into()))?.clone()
     } else {
@@ -390,7 +394,7 @@ mod tests {
     #[test]
     fn import_accepts_full_export_and_bare_settings() {
         let export = serde_json::json!({
-            "uygulama": "Ivily Optimizer",
+            "uygulama": "Vinty Optimizer",
             "surum": "0.2.0",
             "ayarlar": { "theme": "light", "scanThreads": 3, "onboardingDone": false },
             "islemGecmisi": [{ "id": 1 }],
@@ -398,6 +402,9 @@ mod tests {
         let (s, notes) = parse_import(&export.to_string()).unwrap();
         assert_eq!((s.theme.as_str(), s.scan_threads, s.onboarding_done), ("light", 3, true));
         assert!(notes.is_empty());
+        // 0.2.x (Ivily Optimizer) dışa aktarımları da kabul edilir.
+        let legacy = serde_json::json!({ "uygulama": LEGACY_APP_NAME, "ayarlar": { "theme": "dark" } });
+        assert_eq!(parse_import(&legacy.to_string()).unwrap().0.theme, "dark");
         let (s, _) = parse_import(r#"{"theme":"system","monitorIntervalMs":10}"#).unwrap();
         assert_eq!(s.theme, "system");
         assert_eq!(s.monitor_interval_ms, 1000, "değerler sınırlara sıkıştırılır");
@@ -411,8 +418,8 @@ mod tests {
             "[1,2]",
             "42",
             r#"{"uygulama":"Başka Uygulama","ayarlar":{}}"#,
-            r#"{"uygulama":"Ivily Optimizer"}"#,
-            r#"{"uygulama":"Ivily Optimizer","ayarlar":"metin"}"#,
+            r#"{"uygulama":"Vinty Optimizer"}"#,
+            r#"{"uygulama":"Vinty Optimizer","ayarlar":"metin"}"#,
             r#"{"theme": 5}"#,
         ] {
             assert!(parse_import(bad).is_err(), "kabul edilmemeliydi: {bad}");

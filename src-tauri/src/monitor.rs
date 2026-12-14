@@ -421,7 +421,7 @@ pub fn protection_of(name: &str, exe: Option<&str>, pid: u32, self_pid: u32) -> 
         return ("critical", Some("Windows çekirdek süreci"));
     }
     if pid == self_pid {
-        return ("sensitive", Some("Ivily Optimizer'ın kendisi"));
+        return ("sensitive", Some("Vinty Optimizer'ın kendisi"));
     }
     if CRITICAL.contains(&lname.as_str()) {
         return ("critical", Some("Windows'un çalışması için gerekli kritik bir sistem süreci"));
@@ -450,7 +450,7 @@ mod tests {
         assert_eq!(protection_of("explorer.exe", None, 900, 1).0, "sensitive");
         assert_eq!(protection_of("x.exe", Some("C:\\Windows\\System32\\x.exe"), 900, 1).0, "sensitive");
         assert_eq!(protection_of("notepad++.exe", Some("C:\\Program Files\\N\\n.exe"), 900, 1).0, "normal");
-        assert_eq!(protection_of("ivily.exe", None, 77, 77).0, "sensitive");
+        assert_eq!(protection_of("vinty.exe", None, 77, 77).0, "sensitive");
     }
 
     #[test]

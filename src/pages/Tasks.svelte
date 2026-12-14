@@ -162,7 +162,7 @@
 
 {#if sel}
   <Dialog bind:open={selOpen} title={sel.name} width={660}>
-    {#if sel.protected}<div class="callout"><Icon name="lock" size={16} /><p class="small">{sel.protectedReason ?? "Windows bakım görevi; Ivily tarafından değiştirilmez."}</p></div>{/if}
+    {#if sel.protected}<div class="callout"><Icon name="lock" size={16} /><p class="small">{sel.protectedReason ?? "Windows bakım görevi; Vinty tarafından değiştirilmez."}</p></div>{/if}
     <dl class="dl">
       <dt>Konum</dt><dd class="mono small">{sel.path}</dd>
       <dt>Durum</dt><dd>{sel.stateLabel}</dd>

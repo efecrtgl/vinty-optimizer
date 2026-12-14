@@ -6,7 +6,7 @@ Bu belge 0.2.0 sürümünde **uygulanmış** özellikleri anlatır. Planlananlar
 
 - **Karşılama:** günün saatine göre selamlama, bilgisayar adı, Windows sürümü, açık kalma süresi, dikkat gerektiren gözlem sayısı, son tarama, sürüm.
 - **Hızlı eylemler:** disk taraması, temizlik taraması (doğrudan başlatır), büyük dosyalar, olaylar, başlangıç, güncelleme denetimi.
-- **Ivily önerileri:** modüller arası kanıta dayalı öneriler ([SISTEM-GECMISI.md](SISTEM-GECMISI.md#ivily-zekâsı)).
+- **Vinty önerileri:** modüller arası kanıta dayalı öneriler ([SISTEM-GECMISI.md](SISTEM-GECMISI.md#vinty-zekâsı)).
 - Sistem durumu, donanım, işlemci, bellek, diskler, depolama ve son tarama, ağ etkinliği, temizlik fırsatları, en büyük ve büyüyen klasörler, başlangıç, son 7 günün sistem olayları, bildirim merkezi, son işlemler, güncelleme ve modül kısayolları bileşenleri.
 - **Özelleştirme:** "Panoyu düzenle" ile bileşenleri gösterme/gizleme, sıralama ve geniş (iki sütun) yapma; varsayılan düzene dönme. Tercih kaydedilir.
 - Açılışta son bilinen sistem bilgisi anında gösterilir ve "Son bilinen veri" rozetiyle canlı veriden ayrılır.
@@ -17,7 +17,7 @@ Sürücü veya klasör taraması (paralel, iptal edilebilir, bağlantı noktalar
 
 ## Akıllı Analiz
 
-- **Öneriler:** Ivily Zekâsı'nın tüm önerileri; ölçülen veri ve yorum ayrı.
+- **Öneriler:** Vinty Zekâsı'nın tüm önerileri; ölçülen veri ve yorum ayrı.
 - **Depolama içgörüleri:** kullanıcı klasörleri (Masaüstü, Belgeler, İndirilenler, Resimler, Videolar, Müzik), uygulama depolaması (Program Files, AppData, ProgramData altındaki en büyük klasörler), 100 MB üzeri geçici/önbellek/günlük klasörleri ve kanıta dayalı darboğazlar (birim ≥ %90, tek klasörde ≥ %40 yoğunlaşma, ≥ 5 GB geçici/önbellek verisi, gözlenen hızlı büyüme). Kapsam dışı kalan alanlar açıkça belirtilir.
 - **Küçük dosya yoğunluğu** ve **hızlı büyüyen klasörler** ([ANLIK-GORUNTULER.md](ANLIK-GORUNTULER.md)).
 
@@ -48,7 +48,7 @@ Geri yükleme hedefini boyut karşılaştırmasıyla doğrular; mevcut dosyalar�
 - **İnceleme notları:** dosya yok, imzasız, imza geçersiz, olağan dışı konum (Temp/İndirilenler), betik ile çalıştırma. Bu notlar zararlılık iddiası taşımaz.
 - **Zamanlanmış görevler:** oturum açılışında/sistem başlangıcında tetiklenen görevler.
 - **Otomatik servisler:** Windows klasörü dışındaki programlara ait otomatik başlayan servisler.
-- **Açılış performansı:** Windows'un kendi ölçümleri (Diagnostics-Performance günlüğü): açılış süreleri ve açılışı yavaşlattığı kaydedilen bileşenler. Bu günlük yönetici hakkı gerektirir; erişilemezse Ivily tahmin yapmaz ve nedenini açıklar.
+- **Açılış performansı:** Windows'un kendi ölçümleri (Diagnostics-Performance günlüğü): açılış süreleri ve açılışı yavaşlattığı kaydedilen bileşenler. Bu günlük yönetici hakkı gerektirir; erişilemezse Vinty tahmin yapmaz ve nedenini açıklar.
 
 ## İşlemler
 
@@ -60,7 +60,7 @@ Geri yükleme hedefini boyut karşılaştırmasıyla doğrular; mevcut dosyalar�
 ## Servisler ve Görevler
 
 - **Servisler:** görünen ad, açıklama, durum, başlangıç türü, yürütülebilir dosya, hesap, PID, **bağımlı olduğu servisler** ve **buna bağlı olanlar**. Başlat, durdur, **yeniden başlat** ve başlangıç türü değiştirme; her işlem yalnızca o komut için UAC onayı ister ve gerçek durum yeniden okunur. Yaklaşık 55 kritik servis korunur; toplu işlem yoktur.
-- **Zamanlanmış görevler:** tetikleyiciler, eylemler, son/sonraki çalışma, sonuç kodu, **çalışma geçmişi** (Windows görev geçmişi açıksa; kapalıysa Ivily açmaz ve bunu belirtir). Windows görevleri salt okunurdur.
+- **Zamanlanmış görevler:** tetikleyiciler, eylemler, son/sonraki çalışma, sonuç kodu, **çalışma geçmişi** (Windows görev geçmişi açıksa; kapalıysa Vinty açmaz ve bunu belirtir). Windows görevleri salt okunurdur.
 
 ## Performans ve Ağ
 

@@ -3,7 +3,7 @@
   import { updater } from "../updater.svelte.js";
   import Icon from "./Icon.svelte";
   import { t } from "../i18n.svelte.js";
-  import CatMark from "./CatMark.svelte";
+  import VintyMark from "./VintyMark.svelte";
   import Wordmark from "./Wordmark.svelte";
 
   let { collapsed = $bindable(false) } = $props();
@@ -59,8 +59,8 @@
 
 <aside class="sb glass-float" class:collapsed aria-label={t("nav.main")}>
   <button class="brand" onclick={() => go("overview")} aria-label={t("nav.home")}>
-    <CatMark size={24} />
-    {#if !collapsed}<Wordmark height={15} /><span class="edition">Optimizer</span>{/if}
+    <VintyMark size={24} />
+    {#if !collapsed}<Wordmark height={11.5} product />{/if}
   </button>
 
   <nav class="scroll">
@@ -137,12 +137,6 @@
   .brand:focus-visible {
     box-shadow: var(--focus);
     border-radius: var(--r);
-  }
-  .edition {
-    font-size: 12px;
-    color: var(--text-3);
-    letter-spacing: 0.02em;
-    margin-top: 2px;
   }
   .scroll {
     flex: 1;

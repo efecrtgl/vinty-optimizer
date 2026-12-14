@@ -127,7 +127,7 @@ impl Db {
     /// Göç öncesi yedeğin yolu.
     pub fn backup_path(path: &Path, from_version: i64) -> std::path::PathBuf {
         let stamp = chrono::Local::now().format("%Y%m%d-%H%M%S");
-        let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| "ivily.db".into());
+        let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| "vinty.db".into());
         path.with_file_name(format!("{name}.v{from_version}-{stamp}.bak"))
     }
 
@@ -209,14 +209,14 @@ pub fn open_or_recover(path: &Path) -> (Db, Option<String>) {
         return (
             memory(),
             Some(
-                "Verileriniz Ivily Optimizer'ın daha yeni bir sürümü tarafından kaydedilmiş. Veriler korunuyor, ancak bu \
+                "Verileriniz Vinty Optimizer'ın daha yeni bir sürümü tarafından kaydedilmiş. Veriler korunuyor, ancak bu \
                  oturumdaki değişiklikler kaydedilmeyecek. Lütfen en son sürümü yeniden kurun."
                     .into(),
             ),
         );
     }
     tracing::error!(error = %err, "veritabanı açılamadı, kenara alınıp yeniden oluşturuluyor");
-    let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| "ivily.db".into());
+    let name = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| "vinty.db".into());
     let bak = path.with_file_name(format!("{name}.bozuk-{}", chrono::Local::now().format("%Y%m%d-%H%M%S")));
     // SQLite eş dosyaları `<ad>-wal` ve `<ad>-shm` adlarını kullanır; yedek
     // aynı düzende taşınır ki gerekirse WAL içeriğiyle birlikte açılabilsin.
@@ -326,7 +326,7 @@ mod tests {
     #[test]
     fn newer_schema_is_left_untouched() {
         let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("ivily.db");
+        let path = dir.path().join("vinty.db");
         {
             let c = Connection::open(&path).unwrap();
             c.execute_batch("CREATE TABLE gelecek(x); INSERT INTO gelecek VALUES (42);").unwrap();
@@ -348,10 +348,10 @@ mod tests {
     #[test]
     fn corrupt_database_is_moved_aside_with_companions() {
         let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("ivily.db");
+        let path = dir.path().join("vinty.db");
         std::fs::write(&path, b"bu bir sqlite veritabani degil, yalnizca bozuk bir dosya").unwrap();
-        std::fs::write(dir.path().join("ivily.db-wal"), b"eski wal").unwrap();
-        std::fs::write(dir.path().join("ivily.db-shm"), b"eski shm").unwrap();
+        std::fs::write(dir.path().join("vinty.db-wal"), b"eski wal").unwrap();
+        std::fs::write(dir.path().join("vinty.db-shm"), b"eski shm").unwrap();
         let (db, notice) = open_or_recover(&path);
         assert!(notice.unwrap().contains("yedeklendi"));
         db.kv_set("a", "1").unwrap();
@@ -361,11 +361,11 @@ mod tests {
             std::fs::read_dir(dir.path()).unwrap().flatten().map(|e| e.file_name().to_string_lossy().into()).collect();
         // Bozuk dosya silinmez, kenara alınır. (Geçersiz -wal/-shm eşlerini
         // SQLite başarısız açılışta kendisi atabilir; varsa onlar da taşınır.)
-        let moved: Vec<&String> = names.iter().filter(|n| n.starts_with("ivily.db.bozuk-")).collect();
+        let moved: Vec<&String> = names.iter().filter(|n| n.starts_with("vinty.db.bozuk-")).collect();
         assert!(moved.iter().any(|n| !n.ends_with("-wal") && !n.ends_with("-shm")), "{names:?}");
         let kept = dir.path().join(moved.iter().find(|n| !n.ends_with("-wal") && !n.ends_with("-shm")).unwrap());
         assert!(std::fs::read(kept).unwrap().starts_with(b"bu bir sqlite"));
         // Eski WAL yeni veritabanına karışmamış olmalı.
-        assert_ne!(std::fs::read(dir.path().join("ivily.db-wal")).ok().as_deref(), Some(&b"eski wal"[..]));
+        assert_ne!(std::fs::read(dir.path().join("vinty.db-wal")).ok().as_deref(), Some(&b"eski wal"[..]));
     }
 }

@@ -1,72 +1,90 @@
-// Marka varlıklarını src/lib/brand.js geometrisinden üretir.
-// Kullanım: node scripts/brand.mjs  (ardından: npx tauri icon assets/brand/app-icon.svg -o src-tauri/icons)
+// Vinty marka varlıklarını src/lib/brand.js geometrisinden üretir (SVG).
+//
+// Kullanım: node scripts/brand.mjs
+// PNG, ICO ve Tauri simge seti bu SVG'lerden üretilir (bkz. docs/MARKA.md).
 import { writeFileSync, mkdirSync } from "node:fs";
 
 import {
-  MARK_HEAD as HEAD,
-  MARK_CUTOUTS as CUTS,
-  WORDMARK_LINES as LINES,
-  WORDMARK_DOTS as DOTS,
-  WORDMARK_DOT_R as DOT_R,
-  WORDMARK_STROKE as STROKE,
+  MARK_STROKE_PATH,
+  MARK_STROKE_WIDTH,
+  MARK_STROKE_WIDTH_SMALL,
+  MARK_DOT,
+  MARK_DOT_R_SMALL,
+  COLORS as C,
+  WORDMARK_VINTY as V,
+  WORDMARK_OPTIMIZER as O,
+  LOCKUP as L,
 } from "../src/lib/brand.js";
 
-const cutRects = (fill) =>
-  CUTS.map((c) => `<rect x="${c.x}" y="${c.y}" width="${c.w}" height="${c.h}" rx="${c.r}" fill="${fill}"${c.rotate ? ` transform="rotate(${c.rotate} ${c.cx} ${c.cy})"` : ""}/>`).join("");
+const out = new URL("../assets/brand/", import.meta.url);
+const w = (name, s) => {
+  const url = new URL(name, out);
+  mkdirSync(new URL(".", url), { recursive: true });
+  writeFileSync(url, s);
+};
 
-// Oyuklar gerçekten saydam olsun diye maske kullanılır.
-const mark = (fill, id) =>
-  `<defs><mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><rect width="64" height="64" fill="#fff"/>${cutRects("#000")}</mask></defs>` +
-  `<path d="${HEAD}" fill="${fill}" stroke="${fill}" stroke-width="1.2" stroke-linejoin="round" mask="url(#${id})"/>`;
-
-const wordmark = (color) =>
-  LINES.map(([x1, y1, x2, y2]) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`).join("") +
-  DOTS.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${DOT_R}" fill="${color}" stroke="none"/>`).join("");
-
-const svg = (vb, body, label = "Ivily Optimizer") =>
+const svg = (vb, body, label) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" role="img" aria-label="${label}">${body}</svg>\n`;
 
-const out = new URL("../assets/brand/", import.meta.url);
-mkdirSync(out, { recursive: true });
-const w = (name, s) => writeFileSync(new URL(name, out), s);
+/** İşaret (64×64 koordinatlarında). */
+const mark = (arms, dot, small = false) =>
+  `<path d="${MARK_STROKE_PATH}" fill="none" stroke="${arms}" stroke-width="${small ? MARK_STROKE_WIDTH_SMALL : MARK_STROKE_WIDTH}" stroke-linecap="round" stroke-linejoin="round"/>` +
+  `<circle cx="${MARK_DOT.cx}" cy="${MARK_DOT.cy}" r="${small ? MARK_DOT_R_SMALL : MARK_DOT.r}" fill="${dot}"/>`;
 
-// 1. İşaret: beyaz (koyu zemin) ve siyah (açık zemin)
-w("ivily-mark-white.svg", svg("0 0 64 64", mark("#FFFFFF", "m")));
-w("ivily-mark-black.svg", svg("0 0 64 64", mark("#0A0A0B", "m")));
+const text = (wm, x, baseline, scale, fill) =>
+  `<path d="${wm.d}" fill="${fill}" transform="translate(${(x - wm.xMin * scale).toFixed(2)} ${(baseline - 100 * scale).toFixed(2)}) scale(${scale})"/>`;
 
-// 2. Yatay logo: işaret + yazı
-const horiz = (c) =>
-  `<g>${mark(c, "mh")}</g><g transform="translate(76 9) scale(1)" stroke="${c}" stroke-width="${STROKE}" stroke-linecap="round" stroke-linejoin="round" fill="none">${wordmark(c)}</g>`;
-w("ivily-logo-white.svg", svg("0 0 152 64", horiz("#FFFFFF")));
-w("ivily-logo-black.svg", svg("0 0 152 64", horiz("#0A0A0B")));
+const logo = (arms, dot, word) => mark(arms, dot) + text(V, L.vinty.x, L.vinty.baseline, L.vinty.scale, word);
 
-// 3. Yazı işareti tek başına
-const wm = (c) => `<g stroke="${c}" stroke-width="${STROKE}" stroke-linecap="round" stroke-linejoin="round" fill="none">${wordmark(c)}</g>`;
-w("ivily-wordmark-white.svg", svg("0 0 72 46", wm("#FFFFFF")));
-w("ivily-wordmark-black.svg", svg("0 0 72 46", wm("#0A0A0B")));
+const lockup = (arms, dot, word, divider, product) =>
+  logo(arms, dot, word) +
+  `<line x1="${L.divider.x}" y1="${L.divider.y1}" x2="${L.divider.x}" y2="${L.divider.y2}" stroke="${divider}" stroke-width="${L.divider.width}" stroke-linecap="round"/>` +
+  text(O, L.optimizer.x, L.optimizer.baseline, L.optimizer.scale, product);
 
-// 4. Uygulama simgesi (Windows): siyah yuvarlatılmış kare, ince ışık kenarı
+const dark = { arms: C.white, dot: C.amber, word: C.white, divider: "#3F3F46", product: C.zinc400 };
+const light = { arms: C.ink, dot: C.amberStrong, word: C.ink, divider: "#D4D4D8", product: "#52525B" };
+
+// 1. İşaret
+w("logo/vinty-mark-on-dark.svg", svg("0 0 64 64", mark(dark.arms, dark.dot), "Vinty"));
+w("logo/vinty-mark-on-light.svg", svg("0 0 64 64", mark(light.arms, light.dot), "Vinty"));
+w("logo/vinty-mark-white.svg", svg("0 0 64 64", mark(C.white, C.white), "Vinty"));
+w("logo/vinty-mark-black.svg", svg("0 0 64 64", mark(C.ink, C.ink), "Vinty"));
+
+// 2. Ana marka logosu: işaret + Vinty
+w("logo/vinty-logo-on-dark.svg", svg(`0 0 ${L.widthLogo} ${L.height}`, logo(dark.arms, dark.dot, dark.word), "Vinty"));
+w("logo/vinty-logo-on-light.svg", svg(`0 0 ${L.widthLogo} ${L.height}`, logo(light.arms, light.dot, light.word), "Vinty"));
+w("logo/vinty-logo-white.svg", svg(`0 0 ${L.widthLogo} ${L.height}`, logo(C.white, C.white, C.white), "Vinty"));
+w("logo/vinty-logo-black.svg", svg(`0 0 ${L.widthLogo} ${L.height}`, logo(C.ink, C.ink, C.ink), "Vinty"));
+
+// 3. Ürün kilidi: işaret + Vinty | Optimizer
+const vbLock = `0 0 ${L.widthLockup} ${L.height}`;
+w("logo/vinty-optimizer-lockup-on-dark.svg", svg(vbLock, lockup(dark.arms, dark.dot, dark.word, dark.divider, dark.product), "Vinty Optimizer"));
+w("logo/vinty-optimizer-lockup-on-light.svg", svg(vbLock, lockup(light.arms, light.dot, light.word, light.divider, light.product), "Vinty Optimizer"));
+w("logo/vinty-optimizer-lockup-white.svg", svg(vbLock, lockup(C.white, C.white, C.white, C.white, C.white), "Vinty Optimizer"));
+w("logo/vinty-optimizer-lockup-black.svg", svg(vbLock, lockup(C.ink, C.ink, C.ink, C.ink, C.ink), "Vinty Optimizer"));
+
+// 4. Uygulama simgesi (1024). Büyük boyutlar için ana çizim, 16–32 px için
+//    işaretin kalınlaştırılmış ve büyütülmüş optik çeşidi.
+const tile = (id, r) =>
+  `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A1A1F"/><stop offset="1" stop-color="#0B0B0D"/></linearGradient></defs>` +
+  `<rect x="0" y="0" width="1024" height="1024" rx="${r}" fill="url(#${id})"/>` +
+  `<rect x="6" y="6" width="1012" height="1012" rx="${r - 6}" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="4"/>`;
 w(
-  "app-icon.svg",
+  "icons/vinty-optimizer-app-icon.svg",
+  svg("0 0 1024 1024", tile("g", 232) + `<g transform="translate(125 131) scale(12)">${mark(C.white, C.amber)}</g>`, "Vinty Optimizer"),
+);
+w(
+  "icons/vinty-optimizer-app-icon-small.svg",
+  svg("0 0 1024 1024", tile("g", 200) + `<g transform="translate(58 70) scale(14)">${mark(C.white, C.amber, true)}</g>`, "Vinty Optimizer"),
+);
+w(
+  "icons/vinty-optimizer-app-icon-light.svg",
   svg(
     "0 0 1024 1024",
-    `<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1C1C1F"/><stop offset="1" stop-color="#070708"/></linearGradient>` +
-      `<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity=".06"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".12"/></linearGradient></defs>` +
-      `<rect x="40" y="40" width="944" height="944" rx="216" fill="url(#bg)"/>` +
-      `<rect x="44" y="44" width="936" height="936" rx="212" fill="none" stroke="url(#edge)" stroke-width="8"/>` +
-      `<g transform="translate(192 176) scale(10)">${mark("#F5F5F5", "mi")}</g>`,
+    `<rect width="1024" height="1024" rx="232" fill="#FFFFFF"/><rect x="2" y="2" width="1020" height="1020" rx="230" fill="none" stroke="#000" stroke-opacity="0.08" stroke-width="4"/>` +
+      `<g transform="translate(125 131) scale(12)">${mark(C.ink, C.amberStrong)}</g>`,
+    "Vinty Optimizer",
   ),
 );
 
-// 5. GitHub / tanıtım bandı
-w(
-  "github-banner.svg",
-  svg(
-    "0 0 1280 400",
-    `<defs><radialGradient id="g" cx=".3" cy="0" r="1"><stop offset="0" stop-color="#2A2A2E"/><stop offset="1" stop-color="#08080A"/></radialGradient></defs>` +
-      `<rect width="1280" height="400" fill="url(#g)"/>` +
-      `<g transform="translate(150 120) scale(2.5)">${horiz("#FFFFFF")}</g>` +
-      `<text x="152" y="330" fill="#A0A0A6" font-family="Segoe UI, system-ui, sans-serif" font-size="30" letter-spacing="1">Windows için şeffaf sistem zekâsı ve güvenli bakım</text>`,
-  ),
-);
-console.log("Marka varlıkları üretildi: assets/brand/");
+console.log("Vinty SVG varlıkları üretildi: assets/brand/{logo,icons}/");

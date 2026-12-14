@@ -202,7 +202,7 @@
               <li><strong>{d.name}</strong><span class="badge info">{d.kind}</span><span class="spacer"></span><span class="num">{d.timeMs != null ? `${(d.timeMs / 1000).toFixed(1)} sn` : "—"}</span><span class="tiny faint">{dateTime(d.ts)}</span></li>
             {/each}
           </ul>
-          <p class="tiny faint">Bu kayıtlar Windows'un kendi açılış performansı ölçümlerinden (Diagnostics-Performance) gelir; Ivily tahmin yapmaz.</p>
+          <p class="tiny faint">Bu kayıtlar Windows'un kendi açılış performansı ölçümlerinden (Diagnostics-Performance) gelir; Vinty tahmin yapmaz.</p>
         {:else}
           <p class="small muted">Windows açılışı yavaşlatan bir bileşen kaydetmemiş.</p>
         {/if}

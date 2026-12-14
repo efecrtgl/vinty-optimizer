@@ -15,7 +15,7 @@ Kapsam ve gerekçeler: [docs/DENETIM.md](docs/DENETIM.md).
 | 5 | Yapılandırma ve veri güvenilirliği (göç yedeği, ayar içe aktarma) | ✅ |
 | 6 | Performans: yoklama düzeltmeleri, sayfaların tembel yüklenmesi, ölçümler | ✅ |
 | 7 | Arayüz: Türkçe/İngilizce dil desteği, durum gösterimleri, erişilebilirlik | 🟡 i18n altyapısı ve kabuk çevirisi; sayfa içerikleri Türkçe |
-| 8 | Ivily Ekosistem Protokolü (IEP) hazırlığı | ✅ |
+| 8 | Entegrasyon Protokolü (IEP) hazırlığı | ✅ |
 | 9 | Yükleyici ve güncelleme doğrulaması | ✅ kurulum/kaldırma CI testi; uygulama içi güncelleme sürüm sonrası |
 | 10 | Belgeler ve 0.3.0 sürüm hazırlığı | ✅ etiket kullanıcı onayı bekliyor |
 
@@ -30,7 +30,7 @@ Kapsam ve gerekçeler: [docs/DENETIM.md](docs/DENETIM.md).
 | 6 | Başlangıç, İşlemler, Servisler ve Görevler | ✅ |
 | 7 | Karantina ve İşlem Geçmişi v2 | ✅ |
 | 8 | Sistem Geçmişi ve olay zekâsı | ✅ |
-| 9 | Modüllerin entegrasyonu (Ivily Zekâsı, bildirimler, geri alma) | ✅ |
+| 9 | Modüllerin entegrasyonu (Vinty Zekâsı, bildirimler, geri alma) | ✅ |
 | 10 | Testler ve güvenlik doğrulaması | 🟡 129 Rust testi; arayüz uçtan uca testi yok |
 | 11 | Dokümantasyon ve değişiklik günlüğü | ✅ |
 | 12 | Windows derlemesi, paketleme, GitHub Actions, sürüm sistemi | ✅ |

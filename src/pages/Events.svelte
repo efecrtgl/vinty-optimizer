@@ -84,7 +84,7 @@
 
 <PageHeader
   title="Sistem Geçmişi"
-  subtitle="Windows olay günlüklerinin okunabilir görünümü. Olay kayıtları Windows'tan olduğu gibi gösterilir; Ivily'nin açıklamaları ayrıca 'Ivily yorumu' olarak işaretlenir ve neden-sonuç iddiası taşımaz."
+  subtitle="Windows olay günlüklerinin okunabilir görünümü. Olay kayıtları Windows'tan olduğu gibi gösterilir; Vinty'nin açıklamaları ayrıca 'Vinty yorumu' olarak işaretlenir ve neden-sonuç iddiası taşımaz."
 >
   {#snippet actions()}
     <button class="btn" onclick={() => exportReport("txt")} disabled={!report}><Icon name="download" size={13} /> Rapor (TXT)</button>

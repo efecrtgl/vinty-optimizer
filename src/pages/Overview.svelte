@@ -4,7 +4,7 @@
   import Icon from "../lib/components/Icon.svelte";
   import AreaChart from "../lib/components/AreaChart.svelte";
   import BarList from "../lib/components/BarList.svelte";
-  import CatMark from "../lib/components/CatMark.svelte";
+  import VintyMark from "../lib/components/VintyMark.svelte";
   import { api, fx } from "../lib/api.js";
   import { app, live, useLive, go, saveSettings, loadSystemInfo, jobs, registerJob, toast, } from "../lib/state.svelte.js";
   import { updater, STATUS_LABEL, checkForUpdates } from "../lib/updater.svelte.js";
@@ -15,7 +15,7 @@
   const WIDGETS = {
     welcome: { label: "Karşılama", icon: "home" },
     quick: { label: "Hızlı eylemler", icon: "zap" },
-    recommend: { label: "Ivily önerileri", icon: "sparkle" },
+    recommend: { label: "Vinty önerileri", icon: "sparkle" },
     health: { label: "Sistem durumu", icon: "activity" },
     hardware: { label: "Donanım", icon: "monitor" },
     cpu: { label: "İşlemci", icon: "cpu" },
@@ -189,7 +189,7 @@
               <span class="chip"><Icon name="download" size={12} /> Sürüm {info?.appVersion ?? "—"}</span>
             </div>
           </div>
-          <div class="wart" aria-hidden="true"><CatMark size={92} blink /></div>
+          <div class="wart" aria-hidden="true"><VintyMark size={92} pulse /></div>
         </div>
       {:else if id === "quick"}
         <div class="head"><Icon name="zap" /><h2>Hızlı eylemler</h2></div>
@@ -203,7 +203,7 @@
         </div>
       {:else if id === "recommend"}
         <div class="head">
-          <Icon name="sparkle" /><h2>Ivily önerileri</h2>
+          <Icon name="sparkle" /><h2>Vinty önerileri</h2>
           <span class="spacer"></span>
           {#if intelState.updatedAt}<span class="sub">{ago(intelState.updatedAt)}</span>{/if}
           <button class="btn ghost sm icon" onclick={() => refreshIntelligence()} disabled={intelState.loading} aria-label="Önerileri yenile"><Icon name="refresh" size={13} /></button>
@@ -389,7 +389,7 @@
           <p class="small muted">Henüz kayıtlı bir işlem yok.</p>
         {/if}
       {:else if id === "update"}
-        <div class="head"><CatMark size={16} /><h2>Güncelleme</h2></div>
+        <div class="head"><VintyMark size={16} /><h2>Güncelleme</h2></div>
         <p class="small">Sürüm <strong>{info?.appVersion ?? "—"}</strong></p>
         <p class="small muted">{STATUS_LABEL[updater.status]}{updater.info?.latestVersion && updater.status === "available" ? `: ${updater.info.latestVersion}` : ""}</p>
         <button class="btn sm foot" onclick={() => go("updates")}>Sürüm yönetimi</button>

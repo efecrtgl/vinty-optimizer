@@ -6,11 +6,20 @@ Bu projedeki önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Chang
 
 Güvenlik, güvenilirlik ve verimlilik odaklı sürüm. Kapsam ve gerekçeler: [docs/DENETIM.md](docs/DENETIM.md).
 
+### Yeni ad: Vinty Optimizer
+
+- **Ivily Optimizer artık Vinty Optimizer.** Depo `efecrtgl/vinty-optimizer` adresine taşındı. Yeni işaret **Odak** (V ve Insight Amber sinyal noktası), yeni logo **Vinty | Optimizer**, yeni uygulama simgesi, açılış ekranı ve README. Kedi işareti ve sahneleri kaldırıldı. Marka rehberi: [docs/MARKA.md](docs/MARKA.md).
+- "Ivily Zekâsı", "Ivily yorumu" ve "Ivily önerileri" yerine **Vinty önerileri** ve **Vinty yorumu**. Dışa aktarılan dosyaların adları `vinty-…` ile, günlük dosyası `vinty.log` ile başlar; ortam değişkenleri `VINTY_` önekini kullanır.
+- Program `%LOCALAPPDATA%\Vinty Optimizer\vinty-optimizer.exe` konumuna kurulur. Yükleyici eski **Ivily Optimizer** kurulumunun program dosyalarını, Başlat menüsü ve masaüstü kısayollarını, kaldırma kaydını ve oturum açılışı kaydını kaldırır.
+- **Veriler korunur:** yeni kurulumlar `%LOCALAPPDATA%\VintyOptimizer` klasörünü kullanır; eski `IvilyOptimizer` klasörü varsa olduğu gibi kullanılmaya devam eder. "Oturum açılışında başlat" ayarı yeni adla yeniden kaydedilir. Ivily Optimizer'dan dışa aktarılmış ayar dosyaları içe aktarılabilir.
+- Uygulama kimliği (`com.efecrtgl.ivilyoptimizer`) ve güncelleme imza anahtarı değişmedi.
+- **0.2.0'dan geçiş bir kez elle yapılmalıdır:** 0.2.0'ın güncelleyicisi yalnızca eski depo adresinden gelen paketleri kabul ettiği için 0.3.0'ı uygulama içinden kuramaz. Yeni yükleyiciyi Releases sayfasından indirip çalıştırın; sonraki güncellemeler yine uygulama içinden gelir.
+
 ### Eklenenler
 
 - **Ayarları içe aktarma:** Ayarlar > Gizlilik'ten, veri dışa aktarım dosyasından veya yalnızca ayar içeren bir JSON dosyasından; yalnızca ayarlar alınır, geçersiz bölümler atlanıp bildirilir.
 - **Dil desteği:** Türkçe (birincil) ve İngilizce. İngilizce şimdilik gezinme, ortak bileşenler, sayı/tarih/süre biçimleri ve güncelleme durumlarını kapsar.
-- **Ivily Ekosistem Protokolü (IEP) 0.1:** `--iep describe` ve `--iep request` ile pencere açmadan salt okunur kimlik, yetenek, sağlık, güncelleme ve etkinlik bilgisi ([docs/IEP.md](docs/IEP.md)).
+- **Yerel Entegrasyon Protokolü (IEP) 0.1:** `--iep describe` ve `--iep request` ile pencere açmadan salt okunur kimlik, yetenek, sağlık, güncelleme ve etkinlik bilgisi ([docs/IEP.md](docs/IEP.md)).
 - Canlı izleme verileri alınamadığında görünür uyarı.
 - Açılışta veri deposu uyarısı (bozuk veya daha yeni sürüme ait veritabanı, atılan ayar bölümleri).
 - Arayüz testleri (Vitest) ve arayüzün çağırdığı her Rust komutunun kayıtlı olduğunu denetleyen sözleşme testi.
@@ -21,7 +30,7 @@ Güvenlik, güvenilirlik ve verimlilik odaklı sürüm. Kapsam ve gerekçeler: [
 
 - **Arayüz düz JavaScript'e dönüştürüldü** (Svelte 5 korunarak); TypeScript kaldırıldı. Üretim paketi dönüşümden önce ve sonra birebir aynıdır.
 - **Boşta işlemci kullanımı büyük ölçüde azaldı:** sürekli çalışan süsleyici animasyonlar kaldırıldı; pencere simge durumundayken yoklama ve animasyonlar durur. Ölçülen boşta işlemci: görünür −%74, simge durumunda −%98 ([docs/PERFORMANS.md](docs/PERFORMANS.md)).
-- Sayfalar ihtiyaç anında yüklenir (açılış JavaScript'i 394 KB → 144 KB); Ivily Zekâsı sonuçları kısa süre önbelleğe alınır.
+- Sayfalar ihtiyaç anında yüklenir (açılış JavaScript'i 394 KB → 144 KB); Vinty önerileri kısa süre önbelleğe alınır.
 - Kullanıcı tanımlı temizlik kuralları her zaman karantinaya taşır, kalıcı silmez.
 - Arayüze verilen Tauri yetenekleri `core:default` ve klasör seçmeyle sınırlandı; kullanılmayan süreç eklentisi kaldırıldı.
 - En düşük Rust sürümü 1.85.

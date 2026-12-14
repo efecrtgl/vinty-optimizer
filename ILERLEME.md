@@ -6,7 +6,7 @@ Son güncelleme: 25 Kasım 2026 (0.2.0)
 
 ### Yapılanlar
 
-- Çalışma alanı incelendi: klasör boştu, git deposu yoktu; uzak depo (`efecrtgl/ivily-optimizer`) mevcut ve boştu.
+- Çalışma alanı incelendi: klasör boştu, git deposu yoktu; uzak depo (`efecrtgl/vinty-optimizer`) mevcut ve boştu.
 - Teknoloji kararı verildi ve belgelendi (Tauri 2 + Svelte 5 + Rust, SQLite yerel depolama).
 - **Rust çekirdeği**: tarama motoru, disk analizi, küçük dosya analizi, eski dosyalar, yinelenen dosyalar, temizlik motoru ve korunan konumlar, karantina, anlık görüntüler ve büyüme, sistem izleme, süreç koruması, ayarlar, işlem günlüğü, arka plan işleri.
 - **Sistem yönetimi**: başlangıç öğeleri, servisler, zamanlanmış görevler, güç planları, ağ tanılama, GitHub sürüm denetimi, imzalı güncelleme kurulumu.
@@ -20,7 +20,7 @@ Son güncelleme: 25 Kasım 2026 (0.2.0)
 - `npm run check` (svelte-check): 0 hata, 0 uyarı.
 - `npm run build`: başarılı.
 - Uygulama geliştirme modunda çalıştırıldı ve arayüzün doğru çizildiği ekran görüntüsüyle doğrulandı.
-- Yerel üretim derlemesi (`npm run tauri build`) başarılı: `Ivily Optimizer_0.1.0_x64-setup.exe` (4,0 MB) ve minisign güncelleme imzası oluşturuldu. Yükleyicinin temiz bir sistemde kurulumu ve kaldırılması henüz test edilmedi.
+- Yerel üretim derlemesi (`npm run tauri build`) başarılı: `Vinty Optimizer_0.1.0_x64-setup.exe` (4,0 MB) ve minisign güncelleme imzası oluşturuldu. Yükleyicinin temiz bir sistemde kurulumu ve kaldırılması henüz test edilmedi.
 
 ### Bilinçli olarak çalıştırılmayanlar
 
@@ -39,12 +39,12 @@ Sistem durumunu değiştiren yollar (başlangıç öğesini değiştirme, servis
 
 - **Tasarım ve marka:** tek renkli cam tasarım sistemi (renk yerine desen/kenar/ters çevirme ile durum dili, cam efekti geri dönüşü), tek kaynaktan üretilen yeni kedi işareti, yazı işareti, uygulama simgesi ve açılış ekranı.
 - **Pano:** sıfırdan modüler tasarım; sıralama, genişlik ve görünürlük özelleştirmesi; bildirim merkezi.
-- **Ivily Zekâsı:** modüller arası kanıta dayalı öneriler (ölçülen veri ve yorum ayrı).
+- **Vinty Zekâsı:** modüller arası kanıta dayalı öneriler (ölçülen veri ve yorum ayrı).
 - **Sistem Geçmişi:** Windows olay günlüğü analizi, desenler, bağlam, rapor dışa aktarma.
 - **Dosya Yönetimi:** gezgin, meta veri, imza, özet, klasör karşılaştırma, envanter, boş klasörler; depolama içgörüleri.
 - **Sistem yönetimi:** imza doğrulaması ve göstergeler, başlangıç görevleri ve otomatik servisler, açılış performansı, süreç ağacı/ayrıntıları/yeniden başlatma, servis bağımlılıkları ve yeniden başlatma, görev geçmişi.
 - **İşlem Geçmişi v2:** şema 2, önceki/yeni durum, onay, geri alma durumu, arka uçta doğrulanan geri alma, dışa aktarma.
-- **Sürüm:** taşınabilir paket ve yapıt doğrulaması eklenmiş sürüm iş akışı; **v0.2.0 GitHub'da yayımlandı**: https://github.com/efecrtgl/ivily-optimizer/releases/tag/v0.2.0
+- **Sürüm:** taşınabilir paket ve yapıt doğrulaması eklenmiş sürüm iş akışı; **v0.2.0 GitHub'da yayımlandı**: https://github.com/efecrtgl/vinty-optimizer/releases/tag/v0.2.0
 
 ### Doğrulama
 
@@ -52,7 +52,7 @@ Sistem durumunu değiştiren yollar (başlangıç öğesini değiştirme, servis
 - `npm run check`: 0 hata, 0 uyarı; `npm run build` başarılı.
 - GitHub Actions CI: özellik commit'leri için başarılı.
 - Uygulama geliştirme modunda çalıştırıldı; yeni pano ve Temizlik sayfası gerçek verilerle ekran görüntüsüyle doğrulandı.
-- Yerel üretim derlemesi: `Ivily Optimizer_0.2.0_x64-setup.exe` (4,3 MB), uygulama ve yükleyici sürümü 0.2.0.
+- Yerel üretim derlemesi: `Vinty Optimizer_0.2.0_x64-setup.exe` (4,3 MB), uygulama ve yükleyici sürümü 0.2.0.
 - Güncelleme imzası (hem yerel hem CI derlemesi), uygulamaya gömülü genel anahtarla bağımsız olarak doğrulandı; değiştirilmiş dosya reddedildi.
 - GitHub Actions "Sürüm" iş akışı v0.2.0 etiketiyle baştan sona başarılı oldu (testler, imzalama, yapıt doğrulaması, taşınabilir paket, SHA-256). Yayımlanan yapıtlar bu CI derlemesidir; genel indirme ve özetler doğrulandı.
 - Uygulamanın güncelleme denetimi gerçek sürüme karşı çalıştırıldı: sürüm 0.2.0 bulundu, imza ve `latest.json` tanındı, "güncel" sonucu verildi.
@@ -73,7 +73,7 @@ Ayrıntılı bulgular ve durumları: [docs/DENETIM.md](docs/DENETIM.md). Commit 
 3. **TypeScript → düz JavaScript** (Svelte 5 korundu; kullanıcı kararı). Üretim paketi özeti dönüşümden önce ve sonra aynı. ESLint ve Vitest; Rust komut sözleşmesi testi.
 4. **Güvenlik** — yerel yol doğrulaması, junction/kısa ad çözümleme, kullanıcı kuralları için zorunlu karantina, üzerine yazmayan taşıma, süreç yeniden başlatma ve URL kısıtlamaları, gereksiz yeteneklerin kaldırılması.
 5. **Veri güvenilirliği** — göç öncesi yedek, bozuk/yeni sürüm veritabanı işleme, ayarların kısmi onarımı, ayar içe aktarma, `docs/VERI-VE-KURTARMA.md`.
-6. **Performans** — tek zincirli yoklayıcı, tembel sayfa yükleme, Ivily Zekâsı önbelleği; ölçümler sırasında **sürekli animasyonların** ve **simge durumunun algılanmamasının** boştaki işlemci kullanımının asıl nedeni olduğu bulundu ve düzeltildi (`docs/PERFORMANS.md`).
+6. **Performans** — tek zincirli yoklayıcı, tembel sayfa yükleme, Vinty Zekâsı önbelleği; ölçümler sırasında **sürekli animasyonların** ve **simge durumunun algılanmamasının** boştaki işlemci kullanımının asıl nedeni olduğu bulundu ve düzeltildi (`docs/PERFORMANS.md`).
 7. **Arayüz** — canlı izleme hata uyarısı, ayar kaydı yarışı, onay penceresi, işlenmeyen söz redleri; Türkçe/İngilizce dil altyapısı ve kabuk çevirisi.
 8. **IEP** — `src-tauri/src/ecosystem.rs`, `docs/IEP.md`.
 9. **Yükleyici** — sürüm 0.3.0; `scripts/test-installer.ps1` CI ve sürüm iş akışında temiz koşucuda kurulum/kaldırma testi.

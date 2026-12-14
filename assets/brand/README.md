@@ -1,79 +1,75 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="logos/ivily-optimizer-horizontal-on-dark.svg">
-    <img src="logos/ivily-optimizer-horizontal-on-light.svg" height="64" alt="Ivily Optimizer">
-  </picture>
-</p>
+# Vinty marka varlıkları
 
-# Ivily Optimizer — brand assets
+<p align="center"><img src="vinty-brand-sheet.png" width="100%" alt="Vinty marka sayfası: logo, uygulama simgesi, renkler ve yazı tipi"></p>
 
-Official logos, icons and visuals for Ivily Optimizer, part of the Ivily ecosystem.
-The full brand guide (rationale, construction, colour, typography, usage rules) lives in the Ivily design workspace; this folder contains everything needed to use the brand from this repository.
+**Vinty** bir ürün ailesinin adıdır; **Vinty | Optimizer** bu ailenin ilk ürünüdür. Tüm geometri `src/lib/brand.js` dosyasından gelir. Kullanım kuralları ve gerekçeler için [docs/MARKA.md](../../docs/MARKA.md) belgesine bakın.
 
-<p align="center"><img src="previews/ivily-optimizer-brand-sheet.png" width="760" alt="Ivily Optimizer brand sheet"></p>
+Bu klasördeki her şey projeyle birlikte [MIT lisansı](../../LICENSE) altında yayımlanır. Vinty adını ve işaretini projeyi tanıtmak, ona bağlantı vermek veya onu anlatmak için kullanabilirsiniz; projenin bir çatalını Vinty adıyla dağıtıyorsanız resmi sürümle karıştırılmayacak şekilde adlandırın.
 
-## Identity in one paragraph
+## Logo (`logo/`)
 
-**Symbol — a treemap with one cell worth your attention.** The symbol is a **treemap** — the way Optimizer actually shows where storage goes. It represents measurement before action.
+| Dosya | Kullanım |
+|---|---|
+| `vinty-mark-on-dark.svg` · `vinty-mark-on-light.svg` | **Odak** işareti, renkli nokta |
+| `vinty-mark-white.svg` · `vinty-mark-black.svg` | Tek renk işaret (baskı, kabartma, damga) |
+| `vinty-logo-*.svg` | Vinty logosu: işaret + "Vinty" (marka ailesi) |
+| `vinty-optimizer-lockup-*.svg` | Ürün logosu: **Vinty \| Optimizer** |
+| `png/` | Aynı logoların saydam zeminli PNG çıktıları |
 
-**Signal colour — Insight Amber:** `#FFB547` on dark, `#A15F00` on light. Insight Amber marks *items that deserve attention*: review-recommended cleanup items, findings, growth hot spots. Optimizer’s in-app design system remains monochrome; amber is for brand, marketing and icons first, and enters the UI only by explicit design decision.
+`on-dark` / `on-light` sürümleri zemine göre renk ayarlıdır; `white` / `black` sürümleri tamamen tek renktir.
 
-## Contents
+## Uygulama simgesi (`icons/`)
 
-| Path | What | Use |
+| Dosya | Kullanım |
+|---|---|
+| `vinty-optimizer-app-icon.svg` | Ana simge (48 px ve üzeri) |
+| `vinty-optimizer-app-icon-small.svg` | Küçük boyutlar için kalın çizgili optik sürüm (16–32 px) |
+| `vinty-optimizer-app-icon-light.svg` | Açık zemin sürümü |
+| `vinty-optimizer.ico` | Windows ICO (16–256 px; küçük boyutlar optik sürümden) |
+| `png/` | 16, 24, 32, 48, 64, 128, 256, 512, 1024 px PNG |
+
+Uygulamanın kendi simgeleri `src-tauri/icons/` altındadır ve aynı kaynaktan üretilir.
+
+## Banner'lar (`banners/`)
+
+| Dosya | Boyut | Kullanım |
 |---|---|---|
-| `logos/ivily-optimizer-horizontal-*.svg` | **Primary logo** (symbol + "Ivily Optimizer") | READMEs, websites, documents |
-| `logos/ivily-optimizer-vertical-*.svg` | Stacked logo | Splash screens, square placements |
-| `logos/ivily-optimizer-logotype-*.svg` | Name only | Next to an existing symbol |
-| `logos/ivily-optimizer-symbol-*.svg` | Symbol only | Title bars, favicons, tight spaces |
-| `logos/png/` | Transparent PNG renders | Where SVG is not accepted |
-| `icons/ivily-optimizer-app-icon.svg` | Application icon master (1024) | Source for every icon size |
-| `icons/ivily-optimizer-app-icon-small.svg` | Optical variant for 16–32 px | Small icon sizes |
-| `icons/ivily-optimizer-app-icon-light.svg` | Light container variant | Light marketing contexts |
-| `icons/png/` | App icon PNG 16 → 1024 | Stores, websites, docs |
-| `icons/ivily-optimizer.ico` | Windows icon (16, 24, 32, 48, 64, 128, 256) | Installer, shortcuts |
-| `icons/tauri/` | Drop-in set with `src-tauri/icons/` file names | Adopting the icon in the app |
-| `banners/ivily-optimizer-readme-banner-{dark,light}.svg` | README header, 1600 × 560 | This repository's README |
-| `banners/ivily-optimizer-social-preview.png` | 1280 × 640 | GitHub → Settings → Social preview |
-| `illustrations/ivily-optimizer-product-visual-*.{svg,png}` | Product visual — **illustration, not a screenshot** | Storytelling, docs |
-| `patterns/ivily-optimizer-pattern-tile-*.svg` | Seamless tile | Backgrounds at 4–8 % opacity |
-| `ecosystem/` | Ivily parent mark, ecosystem lineup and diagram | "Part of Ivily" sections |
-| `palette.json`, `tokens.css` | Colour and type tokens | Web pages, future UI work |
+| `vinty-optimizer-readme-banner-dark.png` · `-light.png` | 1600×560 | README başlığı (GitHub temasına göre seçilir) |
+| `vinty-optimizer-github-social-preview.png` | 1280×640 | GitHub > Settings > Social preview |
 
-Colourway suffixes: `-on-dark`, `-on-light`, `-mono-white`, `-mono-black`.
+## Sosyal medya (`social/`)
 
-## Using the logo in Markdown
+| Dosya | Boyut | Kullanım |
+|---|---|---|
+| `vinty-optimizer-linkedin-cover.png` | 1584×396 | LinkedIn profil kapağı |
+| `vinty-optimizer-linkedin-post-1200x627.png` | 1200×627 | LinkedIn gönderisi / bağlantı görseli, Projeler bölümü |
+| `vinty-optimizer-linkedin-post-1080x1080.png` | 1080×1080 | Kare gönderi (LinkedIn, Instagram) |
+| `vinty-optimizer-linkedin-post-1080x1350.png` | 1080×1350 | Dikey gönderi (mobil akış) |
+| [`LINKEDIN.md`](social/LINKEDIN.md) | | Gönderi ve Projeler bölümü metinleri (TR/EN) |
 
-```html
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logos/ivily-optimizer-horizontal-on-dark.svg">
-  <img src="assets/brand/logos/ivily-optimizer-horizontal-on-light.svg" height="48" alt="Ivily Optimizer">
-</picture>
-```
+## Mockup'lar (`mockups/`)
 
-## Adopting the new application icon
+| Dosya | Boyut | İçerik |
+|---|---|---|
+| `vinty-optimizer-mockup-laptop.png` | 2400×1500 | Dizüstü bilgisayarda Genel Bakış |
+| `vinty-optimizer-mockup-windows.png` | 2400×1500 | Disk Analizi, Temizlik ve Akıllı Analiz pencereleri |
+| `vinty-optimizer-mockup-light.png` | 2400×1500 | Açık tema |
+| `vinty-optimizer-mockup-hero-en.png` | 2400×1260 | İngilizce tanıtım görseli |
 
-The application currently ships its existing icon (`src-tauri/icons/`, generated from `src/lib/brand.js`) and its in-app logo is unchanged. Switching is a deliberate product decision. When ready:
+Mockup'lardaki ekranlar uygulamanın gerçek arayüzüdür; bilgisayar adı ("DEMO-PC") ve değerler örnek veridir.
 
-```powershell
-Copy-Item assets/brand/icons/tauri/* src-tauri/icons/ -Force
-# or regenerate every platform size from the master:
-npx tauri icon assets/brand/icons/ivily-optimizer-app-icon.svg -o src-tauri/icons
-```
+## Animasyonlar (`animations/`)
 
-Then rebuild and check the taskbar, installer and Start-menu icons at 100 % and 150 % scaling.
+| Dosya | Kullanım |
+|---|---|
+| `vinty-optimizer-logo-dark.gif` · `-light.gif` | Logo açılış animasyonu (960×360) |
+| `vinty-optimizer-tour.gif` | Ürün turu: altı ekran (960×700) |
 
-## Rules
+## Renk ve belirteçler
 
-- Keep clear space of ¼ of the symbol height around every logo. Minimum symbol size 16 px.
-- Use the colourway that matches the background; never recolour, outline, add effects, rotate or stretch.
-- Only Insight Amber may appear as a colour in Ivily Optimizer brand materials.
-- Product visuals are illustrations and must be labelled as such.
+- [`palette.json`](palette.json): renkler ve kullanım yerleri
+- [`tokens.css`](tokens.css): CSS değişkenleri
 
-## Other files in this folder
+## Yeniden üretme
 
-- `ivily-*.svg`, `app-icon.svg`, `github-banner.svg` — generated by `scripts/brand.mjs` from `src/lib/brand.js` (the cat mark). Still used by the app build and `docs/MARKA.md`; not managed by the design workspace.
-
----
-
-<sub>Generated from the Ivily design workspace. Typefaces in logos: Instrument Sans and JetBrains Mono (SIL Open Font License 1.1), converted to outlines.</sub>
+SVG logo ve simgeler `node scripts/brand.mjs` ile `src/lib/brand.js` dosyasından üretilir. Uygulama simgeleri bu SVG'lerden PNG/ICO olarak dışa aktarılır (`src-tauri/icons/`).

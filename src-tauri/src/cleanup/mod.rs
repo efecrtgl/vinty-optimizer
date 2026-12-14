@@ -138,7 +138,7 @@ pub fn scan_categories(
             .iter()
             .find(|p| running.contains(&p.to_lowercase()))
             .map(|p| format!("{} çalışıyor; temizlemek için önce uygulamayı kapatın", p));
-        // Kullanıcı kuralları, Ivily'nin tanımadığı konumları hedeflediği için
+        // Kullanıcı kuralları, Vinty'nin tanımadığı konumları hedeflediği için
         // ayardan bağımsız olarak her zaman karantinaya alınır.
         let use_quarantine = use_quarantine || cat.group == rules::USER_RULE_GROUP;
 

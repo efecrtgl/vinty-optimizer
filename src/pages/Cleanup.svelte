@@ -6,7 +6,7 @@
   import JobPanel from "../lib/components/JobPanel.svelte";
   import RiskBadge from "../lib/components/RiskBadge.svelte";
   import Dialog from "../lib/components/Dialog.svelte";
-  import CatScene from "../lib/components/CatScene.svelte";
+  import MarkScene from "../lib/components/MarkScene.svelte";
   import { api, fx } from "../lib/api.js";
   import { jobs, registerJob, onJobDone, toast, app, go } from "../lib/state.svelte.js";
   import { bytes, num, ago, errMsg } from "../lib/format.js";
@@ -126,7 +126,7 @@
 {#if report && !runJob}
   <section class="card report">
     <div class="rhead">
-      <CatScene mood={report.totalProblems ? "watch" : "happy"} size={90} />
+      <MarkScene mood={report.totalProblems ? "watch" : "happy"} size={90} />
       <div>
         <h2>{report.cancelled ? "Temizlik iptal edildi" : "Temizlik raporu"}</h2>
         <p class="kpi">{bytes(report.totalBytes)}<small>{report.usedQuarantine ? "karantinaya taşındı" : "boşaltıldı"}</small></p>
@@ -279,7 +279,7 @@
     <div class="callout warn"><Icon name="alert" size={16} /><p class="small">Bazı öğeler <strong>kalıcı olarak silinecek</strong> ve geri alınamayacak. Bu veriler (Geri Dönüşüm Kutusu hariç) uygulamalar tarafından yeniden oluşturulur.</p></div>
   {/if}
   {#if anyAdmin}
-    <div class="callout info" style="margin-top:8px"><Icon name="lock" size={16} /><p class="small">Bazı dosyalar yönetici hakları gerektiriyor. Ivily yönetici olarak çalışmadığı için bu dosyalar atlanacak ve raporda belirtilecek.</p></div>
+    <div class="callout info" style="margin-top:8px"><Icon name="lock" size={16} /><p class="small">Bazı dosyalar yönetici hakları gerektiriyor. Vinty yönetici olarak çalışmadığı için bu dosyalar atlanacak ve raporda belirtilecek.</p></div>
   {/if}
   <p class="tiny faint" style="margin-top:8px">Taramadan sonra değiştirilen veya kilitlenen dosyalar güvenlik için atlanır. Temizlik sırasında iptal edebilirsiniz.</p>
   {#if needsAck}

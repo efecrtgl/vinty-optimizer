@@ -1,4 +1,4 @@
-// Ivily Zekâsı: modüllerden gelen ölçümleri birleştirip önerilere dönüştürür.
+// Vinty Zekâsı: modüllerden gelen ölçümleri birleştirip önerilere dönüştürür.
 //
 // İlkeler:
 // - Her öneri bir KANIT (ölçülen veri) içerir; yorum ayrı tutulur.
@@ -20,7 +20,7 @@ import { bytes, ago, num } from "./format.js";
  * @property {string} title modül adı
  * @property {string} evidence
  * @property {string} [interpretation] ölçülen gerçek veri
- * @property {{ label: string; route: Route; params?: Record<string, string> }} [action] Ivily'nin yorumu (arayüzde ayrıca işaretlenir)
+ * @property {{ label: string; route: Route; params?: Record<string, string> }} [action] Vinty'nin yorumu (arayüzde ayrıca işaretlenir)
  */
 
 export const intelState = $state({
