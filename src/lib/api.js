@@ -111,6 +111,36 @@ export const api = {
 
   // Temizlik
   /** @returns {Promise<string>} */
+  // Geliştirici önbellekleri
+  /**
+   * @param {string} root
+   * @returns {Promise<string>}
+   */
+  devScanStart: (root) => call("dev_scan_start", { root }),
+  /** @returns {Promise<any | null>} */
+  devScanResult: () => call("dev_scan_result"),
+  /** @returns {Promise<any | null>} */
+  devLastSummary: () => call("dev_last_summary"),
+  /**
+   * @param {string[]} ids
+   * @param {"delete" | "recycle"} mode
+   * @returns {Promise<string>}
+   */
+  devClean: (ids, mode) => call("dev_clean", { ids, mode }),
+
+  // Uzantılar
+  /** @returns {Promise<{ ext: string; category: string; count: number; size: number }[]>} */
+  scanExts: () => call("scan_exts"),
+  /**
+   * @param {string} ext
+   * @returns {Promise<any>}
+   */
+  scanExtDetail: (ext) => call("scan_ext_detail", { ext }),
+  /** @returns {Promise<{ snapshotId: number; ts: number; exts: { ext: string; count: number; size: number }[] } | null>} */
+  scanExtBaseline: () => call("scan_ext_baseline"),
+  /** @returns {Promise<string>} dosya yolu */
+  scanExtsExport: () => call("scan_exts_export"),
+
   cleanupScanStart: () => call("cleanup_scan_start"),
   /** @returns {Promise<import("./types.js").CleanupScanSummary | null>} */
   cleanupScanResult: () => call("cleanup_scan_result"),

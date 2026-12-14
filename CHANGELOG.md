@@ -2,7 +2,25 @@
 
 Bu projedeki önemli değişiklikler bu dosyada belgelenir. Biçim [Keep a Changelog](https://keepachangelog.com/tr-TR/1.1.0/) ilkelerine, sürümleme [Anlamsal Sürümleme](https://semver.org/lang/tr/) kurallarına uyar.
 
-## [0.3.0] — yayımlanmadı
+## [0.4.0] — yayımlanmadı
+
+Geliştiriciler için disk alanı sürümü.
+
+### Eklenenler
+
+- **Geliştirici önbellekleri** (Bakım > Geliştirici): seçilen klasör altındaki projelerde `node_modules`, Cargo `target`, .NET `bin`/`obj`, Gradle, Flutter, CMake ve Python önbellekleri ile sanal ortamları bulur, projeye göre gruplayıp boyuta göre sıralar. Bir klasör yalnızca yanında ait olduğu projenin dosyası varsa önbellek sayılır. Ayrıntılar: [docs/GELISTIRICI-ONBELLEKLERI.md](docs/GELISTIRICI-ONBELLEKLERI.md).
+- **Bayat proje filtresi:** son N gündür (varsayılan 90) değişmeyen projeler işaretlenir; güvenli önbellekleri tek tıkla seçilir. Son tarama bayat projelerde 1 GB veya daha fazla önbellek bulduysa Vinty önerilerinde gösterilir.
+- **Silme yöntemi seçimi:** kalıcı silme veya Geri Dönüşüm Kutusu; varsayılan Ayarlar > Temizlik'ten seçilir. Her klasör silinmeden hemen önce yeniden doğrulanır.
+- **WSL ve Docker sanal diskleri:** boyutları ve nasıl küçültülecekleri raporlanır; bu dosyalar asla silinmez.
+- **Uzantılar** (Disk Analizi > Dosya türleri): tüm uzantılar toplam boyuta göre büyükten küçüğe; arama, kategori filtresi, ortalama dosya boyutu, CSV dışa aktarma. Bir uzantıya tıklandığında en çok bulunduğu klasörler ve en büyük dosyaları açılır.
+- **Uzantı büyümesi:** anlık görüntüler artık uzantı toplamlarını da saklar; aynı konum yeniden tarandığında her uzantının önceki taramaya göre değişimi gösterilir.
+
+### Değişenler
+
+- npm, pip, Cargo, NuGet, Gradle ve diğer paket yöneticisi önbellekleri Temizlik sayfasından Geliştirici sayfasına taşındı.
+- Veritabanı şeması 3. sürüme yükseltildi (`snapshot_exts` tablosu). Yükseltmeden önce otomatik yedek alınır.
+
+## [0.3.0] — 2026-12-14
 
 Güvenlik, güvenilirlik ve verimlilik odaklı sürüm. Kapsam ve gerekçeler: [docs/DENETIM.md](docs/DENETIM.md).
 

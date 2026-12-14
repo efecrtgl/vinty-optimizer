@@ -12,6 +12,7 @@ export default {
   "nav.section.maintenance": "Bakım",
   "nav.cleanup": "Temizlik",
   "nav.quarantine": "Karantina",
+  "nav.dev": "Geliştirici",
   "nav.section.system": "Sistem",
   "nav.startup": "Başlangıç",
   "nav.processes": "İşlemler",

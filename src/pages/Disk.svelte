@@ -10,6 +10,7 @@
   import FolderPicker from "../lib/components/FolderPicker.svelte";
   import PathActions from "../lib/components/PathActions.svelte";
   import SortTh from "../lib/components/SortTh.svelte";
+  import ExtensionTable from "../lib/components/ExtensionTable.svelte";
   import { api } from "../lib/api.js";
   import { jobs, registerJob, onJobDone, toast, app, nav } from "../lib/state.svelte.js";
   import { bytes, num, pct, ago, dateTime, duration, errMsg, categoryLabel, CATEGORY_COLORS } from "../lib/format.js";
@@ -270,22 +271,7 @@
         </div>
         <p class="tiny faint">Sınıflandırma dosya uzantısına dayanır; uzantı her zaman gerçek dosya türünü göstermeyebilir.</p>
       </section>
-      <div class="table-wrap">
-        <table class="data">
-          <thead><tr><th>Uzantı</th><th>Kategori</th><th class="r">Dosya</th><th class="r">Toplam boyut</th><th class="r">Pay</th></tr></thead>
-          <tbody>
-            {#each summary.topExts as e}
-              <tr>
-                <td class="mono">{e.ext ? "." + e.ext : "(uzantısız)"}</td>
-                <td class="small muted">{categoryLabel(e.category)}</td>
-                <td class="r num">{num(e.count)}</td>
-                <td class="r num">{bytes(e.size)}</td>
-                <td class="r num small muted">{pct(summary.totalSize ? (e.size / summary.totalSize) * 100 : 0)}</td>
-              </tr>
-            {/each}
-          </tbody>
-        </table>
-      </div>
+      <ExtensionTable {summary} />
     </div>
   {:else if tab === "errors"}
     {#if summary.errors.length}
@@ -399,7 +385,7 @@
   }
   .types {
     display: grid;
-    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s4);
     align-items: start;
   }

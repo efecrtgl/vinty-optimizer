@@ -11,6 +11,7 @@ export default {
   "nav.section.maintenance": "Maintenance",
   "nav.cleanup": "Cleanup",
   "nav.quarantine": "Quarantine",
+  "nav.dev": "Developer",
   "nav.section.system": "System",
   "nav.startup": "Startup",
   "nav.processes": "Processes",

@@ -170,7 +170,7 @@
 
 {#if !scan && !scanJob && !report}
   <div class="card">
-    <EmptyState title="Temizlik taraması yapılmadı" body="Tarama; Windows geçici dosyaları, hata raporları, tarayıcı ve uygulama önbellekleri, gölgelendirici önbellekleri, geliştirme araçlarının önbellekleri ve Geri Dönüşüm Kutusu gibi kategorileri inceler.">
+    <EmptyState title="Temizlik taraması yapılmadı" body="Tarama; Windows geçici dosyaları, hata raporları, tarayıcı ve uygulama önbellekleri, gölgelendirici önbellekleri ve Geri Dönüşüm Kutusu gibi kategorileri inceler. Proje ve paket yöneticisi önbellekleri Geliştirici sayfasındadır.">
       <button class="btn primary" onclick={startScan}><Icon name="search" size={14} /> Taramayı başlat</button>
     </EmptyState>
   </div>

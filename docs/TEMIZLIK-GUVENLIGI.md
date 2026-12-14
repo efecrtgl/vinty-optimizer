@@ -46,7 +46,6 @@ Bilinmeyen dosyalar hiçbir zaman "Güvenli" sayılmaz.
 | `browser-*` | Chrome, Edge, Brave, Vivaldi: `Cache\Cache_Data`, `Code Cache`, `GPUCache`, `ShaderCache`; Firefox: `cache2` | Güvenli | Tarayıcı açıkken atlanır; çerez, oturum, geçmiş, parola dosyalarına dokunulmaz |
 | `app-discord`, `app-vscode`, `app-slack` | Uygulamanın web önbelleği | Güvenli | Uygulama açıkken atlanır |
 | `app-steam-web` | `%LOCALAPPDATA%\Steam\htmlcache` | Güvenli | Steam açıkken atlanır |
-| `dev-npm`, `dev-yarn`, `dev-pip`, `dev-cargo`, `dev-nuget-http`, `dev-go-build` | Paket/derleme önbellekleri | İncelenmeli | Yeniden indirme gerektirir |
 | `user-*` | Kullanıcı tanımlı kurallar | İncelenmeli | Korunan konumlar için kural eklenemez |
 
 ## Bilerek dahil edilmeyenler

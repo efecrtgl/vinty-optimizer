@@ -347,6 +347,22 @@
           </div>
         </section>
         <section class="card">
+          <h2>Geliştirici önbellekleri</h2>
+          <div class="opt">
+            <div><strong>Silme yöntemi</strong><p>Kalıcı silme hızlıdır ve alanı hemen boşaltır. Geri Dönüşüm Kutusu geri alınabilir ama on binlerce küçük dosya içeren klasörlerde (ör. node_modules) uzun sürer ve alan ancak kutu boşaltılınca açılır.</p></div>
+            <select class="select" value={s.devDeleteMode} onchange={(e) => set("devDeleteMode", e.currentTarget.value)}>
+              <option value="delete">Kalıcı sil</option>
+              <option value="recycle">Geri Dönüşüm Kutusu'na taşı</option>
+            </select>
+          </div>
+          <div class="opt">
+            <div><strong>Bayat proje sınırı</strong><p>Bu süre boyunca dosyalarında değişiklik olmayan projeler "bayat" olarak işaretlenir ve Vinty önerilerinde gösterilir.</p></div>
+            <select class="select" value={s.devStaleDays} onchange={(e) => set("devStaleDays", Number(e.currentTarget.value))}>
+              {#each [30, 60, 90, 180, 365] as d}<option value={d}>{d} gün</option>{/each}
+            </select>
+          </div>
+        </section>
+        <section class="card">
           <h2>Temizlik kategorileri</h2>
           <p class="small muted">Kapalı kategoriler temizlik taramasına dahil edilmez. Yalnızca bu bilgisayarda bulunan kategoriler listelenir.</p>
           {#each catGroups as [g, cats]}

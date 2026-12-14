@@ -5,6 +5,7 @@
 pub mod cleanup;
 pub mod commands;
 pub mod db;
+pub mod devcache;
 pub mod ecosystem;
 pub mod error;
 pub mod files;
@@ -125,6 +126,14 @@ pub fn run() {
             commands::disk::dupes_result,
             commands::disk::files_remove,
             commands::disk::exclusion_add_path,
+            commands::disk::scan_exts,
+            commands::disk::scan_ext_detail,
+            commands::disk::scan_ext_baseline,
+            commands::disk::scan_exts_export,
+            commands::dev::dev_scan_start,
+            commands::dev::dev_scan_result,
+            commands::dev::dev_last_summary,
+            commands::dev::dev_clean,
             commands::maintenance::cleanup_scan_start,
             commands::maintenance::cleanup_scan_result,
             commands::maintenance::cleanup_last_summary,

@@ -20,6 +20,7 @@ pub struct AppState {
     pub cleanup_scan: Mutex<Option<Arc<CleanupScan>>>,
     pub dupes: RwLock<Option<Arc<DupReport>>>,
     pub cold: RwLock<Option<Arc<ColdReport>>>,
+    pub dev_scan: RwLock<Option<Arc<crate::devcache::DevScan>>>,
     /// Açılışta veri deposuyla ilgili kullanıcıya gösterilecek uyarı
     /// (ör. bozuk veritabanı yedeklendi, ayarların bir kısmı geçersizdi).
     pub storage_notice: Option<String>,
@@ -42,6 +43,7 @@ impl AppState {
             cleanup_scan: Mutex::new(None),
             dupes: RwLock::new(None),
             cold: RwLock::new(None),
+            dev_scan: RwLock::new(None),
             storage_notice,
         }
     }

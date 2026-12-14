@@ -357,34 +357,8 @@ pub fn categories(temp_min_age_hours: u64, user_rules: &[crate::settings::UserCl
         }
     }
 
-    // --- Geliştirme ----------------------------------------------------------
-    let home = dirs::home_dir();
-    let mut dev: Vec<DevCache> = vec![
-        ("npm", "npm önbelleği", local().map(|l| l.join("npm-cache\\_cacache")), "npm'in indirilen paketler için tuttuğu önbellek. Gerektiğinde yeniden indirilir. Önerilen yol `npm cache clean --force` komutudur.", &["node.exe"]),
-        ("yarn", "Yarn önbelleği", local().map(|l| l.join("Yarn\\Cache")), "Yarn paket önbelleği. Gerektiğinde yeniden indirilir.", &["node.exe"]),
-        ("pip", "pip önbelleği", local().map(|l| l.join("pip\\Cache")), "Python pip'in indirme ve derleme önbelleği. Gerektiğinde yeniden indirilir.", &["pip.exe", "python.exe"]),
-        ("cargo", "Cargo indirme önbelleği", home.as_ref().map(|h| h.join(".cargo\\registry\\cache")), "Rust Cargo'nun indirdiği sıkıştırılmış .crate dosyaları. Çevrimdışı derleme yapıyorsanız gerekli olabilir.", &["cargo.exe"]),
-        ("nuget-http", "NuGet HTTP önbelleği", local().map(|l| l.join("NuGet\\v3-cache")), "NuGet'in paket kaynaklarından aldığı yanıtların önbelleği. Paketlerin kendisi etkilenmez.", &["dotnet.exe", "devenv.exe"]),
-        ("go-build", "Go derleme önbelleği", local().map(|l| l.join("go-build")), "Go derleyicisinin derleme önbelleği. `go clean -cache` ile aynı etkiye sahiptir.", &["go.exe"]),
-    ];
-    for (id, name, path, desc, procs) in dev.drain(..) {
-        let Some(p) = path else { continue };
-        if !p.exists() {
-            continue;
-        }
-        out.push(Category {
-            id: format!("dev-{id}"),
-            group: "Geliştirme",
-            name: name.into(),
-            description: desc,
-            consequence: "Sonraki derleme veya kurulumda paketler yeniden indirilir; internet bağlantısı gerekir ve işlem daha uzun sürer.",
-            risk: Risk::Review,
-            kind: Kind::Files,
-            targets: vec![Target::dir(p)],
-            blocking_processes: procs.to_vec(),
-            needs_admin: false,
-        });
-    }
+    // Geliştirme araçlarının önbellekleri 0.4.0'dan beri ayrı sayfadadır
+    // (bkz. `crate::devcache`).
 
     // --- Kullanıcı kuralları -------------------------------------------------
     for r in user_rules {
@@ -424,9 +398,6 @@ fn is_allowed_windows_log(normalized: &str, windir: &str) -> bool {
     let w = paths::normalize(windir);
     parent == format!("{w}\\logs\\cbs") || parent == format!("{w}\\logs\\dism")
 }
-
-/// Geliştirme önbelleği tanımı: kimlik, ad, konum, açıklama, ilgili süreçler.
-type DevCache = (&'static str, &'static str, Option<PathBuf>, &'static str, &'static [&'static str]);
 
 /// Kullanıcı tanımlı temizlik kurallarının grubu. Bu gruptaki öğeler, ayardan
 /// bağımsız olarak her zaman karantinaya taşınır.

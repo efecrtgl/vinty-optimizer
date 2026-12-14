@@ -66,6 +66,13 @@ pub struct Settings {
     pub cleanup_use_quarantine: bool,
     pub temp_min_age_hours: u64,
     pub user_rules: Vec<UserCleanupRule>,
+    // Geliştirici önbellekleri
+    /// "delete" (kalıcı sil) veya "recycle" (Geri Dönüşüm Kutusu).
+    pub dev_delete_mode: String,
+    /// Bu kadar gündür dokunulmamış projeler "bayat" sayılır.
+    pub dev_stale_days: u32,
+    /// Son geliştirici taramasının kökü (yeniden tarama için).
+    pub dev_last_root: String,
     // Karantina ve geçmiş
     pub quarantine_retention_days: u32,
     pub snapshot_retention_days: u32,
@@ -126,6 +133,9 @@ impl Default for Settings {
             cleanup_use_quarantine: false,
             temp_min_age_hours: 24,
             user_rules: vec![],
+            dev_delete_mode: "delete".into(),
+            dev_stale_days: 90,
+            dev_last_root: String::new(),
             quarantine_retention_days: 30,
             snapshot_retention_days: 180,
             snapshot_max_count: 60,
@@ -161,6 +171,11 @@ impl Settings {
         self.snapshot_max_count = self.snapshot_max_count.clamp(2, 1000);
         self.history_retention_days = self.history_retention_days.clamp(7, 3650);
         self.update_check_interval_hours = self.update_check_interval_hours.clamp(1, 24 * 30);
+        if !matches!(self.dev_delete_mode.as_str(), "delete" | "recycle") {
+            return Err(AppError::InvalidInput("silme yöntemi 'delete' veya 'recycle' olmalı".into()));
+        }
+        self.dev_stale_days = self.dev_stale_days.clamp(7, 3650);
+        self.dev_last_root = self.dev_last_root.trim().to_string();
 
         let mut seen = std::collections::HashSet::new();
         self.dashboard_widgets.retain(|w| ALL_WIDGETS.contains(&w.as_str()) && seen.insert(w.clone()));
@@ -209,6 +224,10 @@ impl Settings {
         if !matches!(self.language.as_str(), "tr" | "en") {
             notes.push(format!("Geçersiz dil (\"{}\") Türkçeye döndürüldü.", self.language));
             self.language = Settings::default().language;
+        }
+        if !matches!(self.dev_delete_mode.as_str(), "delete" | "recycle") {
+            notes.push(format!("Geçersiz silme yöntemi (\"{}\") varsayılana döndürüldü.", self.dev_delete_mode));
+            self.dev_delete_mode = Settings::default().dev_delete_mode;
         }
         let rules = std::mem::take(&mut self.user_rules);
         for r in rules {
@@ -317,6 +336,19 @@ mod tests {
     fn rejects_bad_theme() {
         let s = Settings { theme: "pink".into(), ..Default::default() };
         assert!(s.validate().is_err());
+    }
+
+    #[test]
+    fn dev_cache_settings_are_validated() {
+        assert!(Settings { dev_delete_mode: "shred".into(), ..Default::default() }.validate().is_err());
+        let s = Settings { dev_delete_mode: "recycle".into(), dev_stale_days: 1, ..Default::default() };
+        let s = s.validate().unwrap();
+        assert_eq!((s.dev_delete_mode.as_str(), s.dev_stale_days), ("recycle", 7));
+        // Kayıtlı ayarlarda geçersiz yöntem yalnızca kendini sıfırlar.
+        let (s, notes) =
+            Settings { dev_delete_mode: "x".into(), theme: "light".into(), ..Default::default() }.sanitize();
+        assert_eq!((s.dev_delete_mode.as_str(), s.theme.as_str()), ("delete", "light"));
+        assert_eq!(notes.len(), 1);
     }
 
     #[test]

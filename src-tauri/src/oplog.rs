@@ -118,7 +118,8 @@ fn pick_prefixed(d: &Value, prefixes: &[&str]) -> Option<Value> {
 /// Arayüzün her zaman onay istediği işlem türleri.
 fn is_confirmed(kind: &str, title: &str) -> bool {
     match kind {
-        "cleanup" | "files" | "startup" | "service" | "task" | "power" | "network" | "process" | "folders" => true,
+        "cleanup" | "files" | "startup" | "service" | "task" | "power" | "network" | "process" | "folders"
+        | "devcache" => true,
         "quarantine" => title.starts_with("Karantinadan kalıcı silme"),
         _ => false,
     }
@@ -342,6 +343,7 @@ pub fn kind_label(kind: &str) -> &'static str {
         "cleanup" => "Temizlik",
         "files" => "Dosya işlemi",
         "folders" => "Boş klasörler",
+        "devcache" => "Geliştirici önbelleği",
         "quarantine" => "Karantina",
         "startup" => "Başlangıç öğesi",
         "service" => "Hizmet",

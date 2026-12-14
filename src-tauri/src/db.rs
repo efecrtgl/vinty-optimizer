@@ -10,7 +10,7 @@ pub struct Db {
     conn: Mutex<Connection>,
 }
 
-pub const SCHEMA_VERSION: i64 = 2;
+pub const SCHEMA_VERSION: i64 = 3;
 
 const MIGRATION_1: &str = r#"
 CREATE TABLE IF NOT EXISTS kv (
@@ -76,6 +76,17 @@ ALTER TABLE oplog ADD COLUMN restored_at INTEGER;
 ALTER TABLE oplog ADD COLUMN restore_op INTEGER;
 ALTER TABLE oplog ADD COLUMN error TEXT;
 CREATE INDEX IF NOT EXISTS oplog_kind ON oplog(kind);
+"#;
+
+/// Anlık görüntülerde uzantı toplamları (uzantı büyümesi için).
+const MIGRATION_3: &str = r#"
+CREATE TABLE IF NOT EXISTS snapshot_exts (
+    snapshot_id INTEGER NOT NULL REFERENCES snapshots(id) ON DELETE CASCADE,
+    ext         TEXT NOT NULL,
+    count       INTEGER NOT NULL,
+    size        INTEGER NOT NULL,
+    PRIMARY KEY (snapshot_id, ext)
+) WITHOUT ROWID;
 "#;
 
 /// Veritabanı açılırken oluşabilecek durumlar. Daha yeni bir sürümün
@@ -160,6 +171,12 @@ impl Db {
             // Eski kayıtlar için türetilmiş alanları doldur.
             crate::oplog::backfill_derived(&tx)?;
             tx.pragma_update(None, "user_version", 2)?;
+            tx.commit()?;
+        }
+        if version < 3 {
+            let tx = conn.unchecked_transaction()?;
+            tx.execute_batch(MIGRATION_3)?;
+            tx.pragma_update(None, "user_version", 3)?;
             tx.commit()?;
         }
         Ok(Self { conn: Mutex::new(conn) })
@@ -282,7 +299,7 @@ mod tests {
         }
         let db = Db::open(&path).unwrap();
         let v: i64 = db.with(|c| c.pragma_query_value(None, "user_version", |r| r.get(0))).unwrap();
-        assert_eq!(v, 2);
+        assert_eq!(v, SCHEMA_VERSION);
         let rows: Vec<(String, Option<String>, String, i64)> = db
             .with(|c| {
                 let mut st = c.prepare("SELECT kind, target, restore_status, confirmed FROM oplog ORDER BY id")?;

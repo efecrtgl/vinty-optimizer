@@ -20,6 +20,7 @@
     files: () => import("./pages/Files.svelte"),
     cleanup: () => import("./pages/Cleanup.svelte"),
     quarantine: () => import("./pages/Quarantine.svelte"),
+    dev: () => import("./pages/Dev.svelte"),
     startup: () => import("./pages/Startup.svelte"),
     processes: () => import("./pages/Processes.svelte"),
     services: () => import("./pages/ServicesTasks.svelte"),

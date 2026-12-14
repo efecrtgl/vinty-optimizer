@@ -82,8 +82,61 @@ pub fn save(db: &Db, scan: &DiskScan, volume: Option<(u64, u64)>) -> AppResult<i
                 ])?;
             }
         }
+        {
+            let mut st = tx.prepare(
+                "INSERT OR IGNORE INTO snapshot_exts(snapshot_id, ext, count, size) VALUES(?1,?2,?3,?4)",
+            )?;
+            for e in scan.ext_stats().into_iter().take(MAX_EXTS) {
+                st.execute(params![sid, e.ext, e.count as i64, e.size as i64])?;
+            }
+        }
         tx.commit()?;
         Ok(sid)
+    })
+}
+
+/// Anlık görüntü başına saklanan en büyük uzantı sayısı.
+pub const MAX_EXTS: usize = 300;
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ExtRow {
+    pub ext: String,
+    pub count: u64,
+    pub size: u64,
+}
+
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ExtBaseline {
+    pub snapshot_id: i64,
+    pub ts: i64,
+    pub exts: Vec<ExtRow>,
+}
+
+/// Aynı kökün `before_ts`'ten önceki, uzantı bilgisi olan en yeni anlık
+/// görüntüsü. 0.4.0'dan önceki anlık görüntülerde uzantı bilgisi yoktur.
+pub fn ext_baseline(db: &Db, root: &str, before_ts: i64) -> AppResult<Option<ExtBaseline>> {
+    use rusqlite::OptionalExtension;
+    db.with(|c| {
+        let found: Option<(i64, i64)> = c
+            .query_row(
+                "SELECT s.id, s.ts FROM snapshots s
+                 WHERE s.root = ?1 AND s.ts < ?2 AND s.status = 'complete'
+                   AND EXISTS (SELECT 1 FROM snapshot_exts e WHERE e.snapshot_id = s.id)
+                 ORDER BY s.ts DESC, s.id DESC LIMIT 1",
+                params![root, before_ts],
+                |r| Ok((r.get(0)?, r.get(1)?)),
+            )
+            .optional()?;
+        let Some((id, ts)) = found else { return Ok(None) };
+        let mut st = c.prepare("SELECT ext, count, size FROM snapshot_exts WHERE snapshot_id = ?1")?;
+        let exts = st
+            .query_map([id], |r| {
+                Ok(ExtRow { ext: r.get(0)?, count: r.get::<_, i64>(1)? as u64, size: r.get::<_, i64>(2)? as u64 })
+            })?
+            .collect::<rusqlite::Result<Vec<_>>>()?;
+        Ok(Some(ExtBaseline { snapshot_id: id, ts, exts }))
     })
 }
 
@@ -445,6 +498,38 @@ mod tests {
         assert!(g.enough_data);
         assert_eq!(g.items[0].delta, 400);
         assert_eq!(g.items[0].timeline.len(), 2);
+    }
+
+    #[test]
+    fn ext_baseline_returns_previous_complete_snapshot() {
+        let db = Db::open_in_memory().unwrap();
+        let t = tempfile::tempdir().unwrap();
+        let root = t.path().to_string_lossy().into_owned();
+        std::fs::write(t.path().join("a.mp4"), vec![0u8; 100]).unwrap();
+        let mut s1 = scan(t.path());
+        s1.started_at -= 7200;
+        save(&db, &s1, None).unwrap();
+        std::fs::write(t.path().join("b.mp4"), vec![0u8; 50]).unwrap();
+        let mut s2 = scan(t.path());
+        s2.started_at -= 3600;
+        s2.status = ScanStatus::Cancelled; // yarım taramalar karşılaştırma tabanı olmaz
+        save(&db, &s2, None).unwrap();
+        let s3 = scan(t.path());
+        save(&db, &s3, None).unwrap();
+
+        let b = ext_baseline(&db, &root, s3.started_at).unwrap().unwrap();
+        assert_eq!(b.ts, s1.started_at);
+        let mp4 = b.exts.iter().find(|e| e.ext == "mp4").unwrap();
+        assert_eq!((mp4.count, mp4.size), (1, 100));
+        assert!(ext_baseline(&db, &root, s1.started_at).unwrap().is_none());
+        // Anlık görüntü silinince uzantı satırları da silinir.
+        delete(&db, b.snapshot_id).unwrap();
+        let left: i64 = db
+            .with(|c| {
+                c.query_row("SELECT COUNT(*) FROM snapshot_exts WHERE snapshot_id = ?1", [b.snapshot_id], |r| r.get(0))
+            })
+            .unwrap();
+        assert_eq!(left, 0);
     }
 
     #[test]

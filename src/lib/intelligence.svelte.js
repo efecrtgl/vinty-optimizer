@@ -35,13 +35,14 @@ export const intelState = $state({
   lastScanRoot: null,
   cleanup: null,
   quarantine: null,
+  dev: null,
 });
 
 const rank = { bad: 0, warn: 1, info: 2 };
 
 // Önerileri etkileyen işler bittiğinde önbelleği geçersiz kıl; bir sonraki
 // pano ziyaretinde yeniden hesaplanır.
-for (const kind of ["disk-scan", "cleanup-scan", "cleanup-run", "dupes", "cold"]) {
+for (const kind of ["disk-scan", "cleanup-scan", "cleanup-run", "dupes", "cold", "dev-scan", "dev-clean"]) {
   onJobDone(kind, () => (intelState.updatedAt = 0));
 }
 
@@ -62,7 +63,7 @@ export async function refreshIntelligence(opts = {}) {
 }
 
 async function load(opts) {
-  const [scan, snaps, cleanup, startup, insights, quarantine, events] = await Promise.allSettled([
+  const [scan, snaps, cleanup, startup, insights, quarantine, events, dev] = await Promise.allSettled([
     api.scanSummary(),
     api.snapshots(),
     api.cleanupLastSummary(),
@@ -70,7 +71,9 @@ async function load(opts) {
     fx.insights(),
     api.quarantineList(false),
     opts.events === false ? Promise.reject("atlandı") : intel.events(7, [1, 2, 3], ["System", "Application"], 1500),
+    api.devLastSummary(),
   ]);
+  intelState.dev = dev.status === "fulfilled" ? dev.value : null;
   intelState.scan = scan.status === "fulfilled" ? scan.value : null;
   if (snaps.status === "fulfilled" && snaps.value.length) {
     intelState.lastScanTs = snaps.value[0].ts;
@@ -132,6 +135,20 @@ function compute() {
       evidence: `Son temizlik taramasında ${num(st.cleanup.items)} kategoride toplam ${bytes(st.cleanup.total)} aday bulundu; ${bytes(st.cleanup.safe)} "Güvenli" sınıfında.`,
       interpretation: "Değerler son taramaya aittir; temizlik öncesi yeniden taranır ve önizleme gösterilir.",
       action: { label: "Temizliği aç", route: "cleanup" },
+    });
+  }
+
+  // 3b. Bayat projelerdeki geliştirici önbellekleri (son taramanın ölçümü)
+  const dv = st.dev;
+  if (dv && dv.staleCount > 0 && dv.staleSize >= 1024 * 1024 * 1024) {
+    out.push({
+      id: "dev-stale",
+      level: "info",
+      source: "Geliştirici",
+      title: `Dokunulmayan ${num(dv.staleCount)} projede ${bytes(dv.staleSize)} önbellek`,
+      evidence: `${ago(dv.ts)} yapılan taramada (${dv.root}) son ${num(dv.staleDays)} gündür değişmeyen ${num(dv.staleCount)} projede node_modules, target gibi yeniden oluşturulabilen klasörler toplam ${bytes(dv.staleSize)} yer kaplıyor.`,
+      interpretation: "Bu klasörler projede yeniden çalıştığınızda paket yöneticisi veya derleyici tarafından yeniden oluşturulur. Temizlemeden önce liste ve önizleme gösterilir.",
+      action: { label: "Geliştirici önbelleklerini aç", route: "dev" },
     });
   }
 

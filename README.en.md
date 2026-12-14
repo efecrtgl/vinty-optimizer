@@ -54,10 +54,11 @@ The **entire source code** of Vinty Optimizer lives in this repository under the
 |---|---|
 | **Overview** | Modular dashboard: live CPU/RAM/network, disks, system events, notifications, recent activity, updates. Widgets can be reordered, widened and hidden. |
 | **Vinty suggestions** | Evidence-based suggestions; measured data and the "Vinty interpretation" are shown separately. |
-| **Disk Analysis** | Parallel, cancellable scan, treemap, folder browser, file types, access problems, snapshots and growth tracking. |
+| **Disk Analysis** | Parallel, cancellable scan, treemap, folder browser, every file extension largest first (top folders, largest files and growth per extension), access problems, snapshots and growth tracking. |
 | **File Management** | Explorer with metadata, Authenticode signature and SHA-256/BLAKE3 hashes; large, old and duplicate files; empty folders; folder comparison; CSV inventory. |
 | **Cleanup** | Risk-classified categories, per-file preview, confirmation, quarantine mode and custom rules (custom rules always move files to quarantine). |
 | **Quarantine** | Reversible moves; restore never overwrites an existing file. |
+| **Developer** | Project caches such as `node_modules`, `target`, `bin`/`obj` and `.venv`; stale-project filter; npm, pip, Cargo, NuGet and Gradle caches; WSL/Docker virtual disk sizes. Permanent delete or Recycle Bin. |
 | **Startup, Processes, Services and Tasks** | Signature checks, process tree and details, safe restart, service dependencies, task history. Critical components are protected. |
 | **System History** | Windows event log analysis: categories, timeline, recurring problems, context, TXT/CSV/JSON reports. |
 | **Activity History** | Before/after state, confirmation and undo status, export, backend-validated undo. |

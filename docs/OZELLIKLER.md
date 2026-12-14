@@ -13,7 +13,9 @@ Bu belge 0.2.0 sürümünde **uygulanmış** özellikleri anlatır. Planlananlar
 
 ## Disk Analizi
 
-Sürücü veya klasör taraması (paralel, iptal edilebilir, bağlantı noktalarını izlemez), dürüst ilerleme, tıklanabilir treemap, klasör gezgini, boyut histogramı, kategori ve uzantı dağılımı, erişim sorunları listesi. Her tarama özet bir anlık görüntü olarak saklanır. Ayrıntılar: [TARAMA-MOTORU.md](TARAMA-MOTORU.md).
+Sürücü veya klasör taraması (paralel, iptal edilebilir, bağlantı noktalarını izlemez), dürüst ilerleme, tıklanabilir treemap, klasör gezgini, boyut histogramı, kategori dağılımı, erişim sorunları listesi. Her tarama özet bir anlık görüntü olarak saklanır.
+
+**Uzantılar** (Dosya türleri sekmesi, 0.4.0): taramadaki tüm uzantılar toplam boyuta göre büyükten küçüğe; dosya sayısı, ortalama boyut ve pay. Arama, kategori filtresi ve CSV dışa aktarma. Bir uzantıya tıklandığında o uzantının en çok yer kapladığı klasörler ve en büyük dosyaları açılır. Aynı konum daha önce tam olarak tarandıysa her uzantının önceki taramaya göre **büyümesi** gösterilir (anlık görüntüler en büyük 300 uzantıyı saklar). Ayrıntılar: [TARAMA-MOTORU.md](TARAMA-MOTORU.md).
 
 ## Akıllı Analiz
 
@@ -37,6 +39,16 @@ Seçilen dosyalar yalnızca **karantinaya** veya **Geri Dönüşüm Kutusu'na** 
 ## Temizlik
 
 Risk sınıflı kategoriler, dosya düzeyinde önizleme ("Silinecek dosyaları önizle"), ayrıntılı önizleme ve onay, iptal, gerçek boşaltılan alanı gösteren rapor, karantina modu, özel kurallar. Ayrıntılar: [TEMIZLIK-GUVENLIGI.md](TEMIZLIK-GUVENLIGI.md).
+
+## Geliştirici önbellekleri
+
+Seçilen klasör altındaki projelerde yeniden oluşturulabilen klasörleri bulur ve boyutlarına göre listeler. Ayrıntılar: [GELISTIRICI-ONBELLEKLERI.md](GELISTIRICI-ONBELLEKLERI.md).
+
+- **Projeler:** `node_modules`, `.next`, `.turbo`, Cargo `target`, Maven `target`, .NET `bin`/`obj`, Gradle `build`/`.gradle`, Flutter `.dart_tool`/`build`, CMake `build`, Python `__pycache__`/`.pytest_cache`/`.mypy_cache`/`.venv` ve diğerleri. Bir klasör yalnızca yanında ait olduğu projenin dosyası varsa (ör. `package.json`, `Cargo.toml`) önbellek sayılır.
+- **Bayat projeler:** son N gündür (varsayılan 90) değişmeyen projeler işaretlenir; güvenli önbellekleri tek tıkla seçilebilir.
+- **Genel önbellekler:** npm, Yarn, pnpm, Bun, pip, uv, Cargo, NuGet, Go, Gradle, Maven ve Dart/Flutter önbellekleri (0.3.0'da Temizlik sayfasındaydı).
+- **Sanal diskler:** WSL ve Docker `.vhdx` dosyalarının boyutu ve nasıl küçültüleceği. Bu dosyalar asla silinmez.
+- **Temizlik:** kalıcı silme veya Geri Dönüşüm Kutusu (Ayarlar'dan seçilir), önizleme ve onay, her klasör için silmeden hemen önce yeniden doğrulama, İşlem Geçmişi kaydı.
 
 ## Karantina
 

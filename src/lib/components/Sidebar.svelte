@@ -32,6 +32,7 @@
       items: [
         { route: "cleanup", label: "nav.cleanup", icon: "broom", jobs: ["cleanup-scan", "cleanup-run"] },
         { route: "quarantine", label: "nav.quarantine", icon: "shield" },
+        { route: "dev", label: "nav.dev", icon: "terminal", jobs: ["dev-scan", "dev-clean"] },
       ],
     },
     {

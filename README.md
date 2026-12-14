@@ -66,11 +66,12 @@ Vinty Optimizer'ın **tüm kaynak kodu** bu depodadır ve [MIT lisansı](LICENSE
 |---|---|
 | **Genel Bakış** | Modüler pano: karşılama, hızlı eylemler, Vinty önerileri, donanım, canlı CPU/RAM/ağ, diskler, sistem olayları, bildirim merkezi, son işlemler. Bileşenler sıralanabilir, genişletilebilir ve gizlenebilir. |
 | **Vinty önerileri** | Diskler, tarama içgörüleri, temizlik, olay günlüğü, başlangıç öğeleri, karantina ve güncellemelerden kanıta dayalı öneriler; ölçülen veri ve "Vinty yorumu" ayrı gösterilir. |
-| **Disk Analizi** | Paralel ve iptal edilebilir tarama, treemap, klasör gezgini, dosya türü dağılımı, erişim sorunları, anlık görüntüler. |
+| **Disk Analizi** | Paralel ve iptal edilebilir tarama, treemap, klasör gezgini, tüm uzantılar büyükten küçüğe (uzantı başına klasörler, en büyük dosyalar ve önceki taramaya göre büyüme), erişim sorunları, anlık görüntüler. |
 | **Akıllı Analiz** | Depolama içgörüleri, küçük dosya yoğunluğu, hızlı büyüyen klasörler. |
 | **Dosya Yönetimi** | Gelişmiş gezgin (meta veri, imza, SHA-256/BLAKE3 özet, envanter), büyük/eski/yinelenen dosyalar, boş klasörler, klasör karşılaştırma. |
 | **Temizlik** | Risk sınıflı kategoriler, dosya düzeyinde önizleme, onay, iptal, gerçek sonuç raporu, karantina modu, özel kurallar. |
 | **Karantina** | Geri alınabilir taşıma; doğrulanan ve asla üzerine yazmayan geri yükleme. |
+| **Geliştirici** | Projelerdeki `node_modules`, `target`, `bin`/`obj`, `.venv` ve benzeri önbellekler; bayat proje filtresi; npm, pip, Cargo, NuGet, Gradle önbellekleri; WSL/Docker sanal disk boyutu. Kalıcı silme veya Geri Dönüşüm Kutusu. |
 | **Başlangıç** | Kayıt defteri ve klasör öğeleri, Authenticode imza durumu, inceleme notları, başlangıç görevleri, otomatik servisler, açılış performansı. |
 | **İşlemler** | Ağaç görünümü, bağlantı sayısı, ayrıntılar, korumalı sonlandırma ve güvenli yeniden başlatma. |
 | **Servisler ve Görevler** | Servis bağımlılıkları, başlat/durdur/yeniden başlat, başlangıç türü; görev ayrıntıları ve çalışma geçmişi. Kritik bileşenler korunur. |
@@ -158,6 +159,7 @@ Ayrıntılar: [docs/DERLEME.md](docs/DERLEME.md), [docs/GELISTIRME.md](docs/GELI
 | [Olay günlüğü analizi ve Vinty önerileri](docs/SISTEM-GECMISI.md) | [Mimari ve teknoloji kararları](docs/MIMARI.md) |
 | [Temizlik kategorileri ve güvenlik sınırları](docs/TEMIZLIK-GUVENLIGI.md) | [Tarama motoru](docs/TARAMA-MOTORU.md) |
 | [Anlık görüntüler ve büyüme analizi](docs/ANLIK-GORUNTULER.md) | [Performans ölçümleri](docs/PERFORMANS.md) |
+| [Geliştirici önbellekleri](docs/GELISTIRICI-ONBELLEKLERI.md) | |
 | [Karantina ve geri yükleme](docs/KARANTINA.md) | [Yerel Entegrasyon Protokolü (IEP)](docs/IEP.md) |
 | [Veri, yedekler ve kurtarma](docs/VERI-VE-KURTARMA.md) | [Tasarım sistemi](docs/TASARIM-SISTEMI.md) |
 | [Güncelleme sistemi](docs/GUNCELLEME.md) | [Marka kimliği](docs/MARKA.md) |

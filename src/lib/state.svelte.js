@@ -8,7 +8,7 @@ import { pushNotification } from "./notify.svelte.js";
 import { createPoller } from "./poller.js";
 import { setLocale } from "./i18n.svelte.js";
 
-/** @typedef {"overview" | "insights" | "disk" | "files" | "cleanup" | "quarantine" | "startup" | "processes" | "services" | "tasks" | "performance" | "network" | "history" | "events" | "updates" | "settings" | "about"} Route */
+/** @typedef {"overview" | "insights" | "disk" | "files" | "cleanup" | "quarantine" | "dev" | "startup" | "processes" | "services" | "tasks" | "performance" | "network" | "history" | "events" | "updates" | "settings" | "about"} Route */
 
 // ---------------------------------------------------------------------------
 // Gezinme

@@ -59,6 +59,30 @@ pub struct ExtStat {
     pub category: String,
     pub count: u64,
     pub size: u64,
+    /// Bu uzantının en çok yer kapladığı klasörler: (doğrudan içerilen boyut,
+    /// dosya sayısı, düğüm kimliği), büyükten küçüğe.
+    #[serde(skip)]
+    pub top_dirs: Vec<(u64, u64, u32)>,
+    /// Bu uzantının en büyük dosyaları: (boyut, değişiklik, düğüm kimliği, ad).
+    #[serde(skip)]
+    pub top_files: Vec<(u64, i64, u32, String)>,
+}
+
+/// Bir klasördeki uzantı toplamı: sayı, boyut, en büyük dosyalar (boyut, değişiklik, ad).
+type LocalExt = (u64, u64, Vec<(u64, i64, String)>);
+
+/// Uzantı başına saklanan klasör ve dosya sayısı.
+pub const EXT_TOP_DIRS: usize = 20;
+pub const EXT_TOP_FILES: usize = 15;
+
+/// Büyükten küçüğe sıralı, en fazla `cap` öğelik listeye ekler.
+fn push_top<T, K: Ord + Copy>(v: &mut Vec<T>, item: T, cap: usize, key: impl Fn(&T) -> K) {
+    if v.len() >= cap && v.last().map(|l| key(l) >= key(&item)).unwrap_or(false) {
+        return;
+    }
+    let pos = v.partition_point(|x| key(x) >= key(&item));
+    v.insert(pos, item);
+    v.truncate(cap);
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -174,7 +198,8 @@ fn visit(col: &Collector, v: DirVisit) -> u32 {
         unreadable: v.unreadable,
         ..Default::default()
     };
-    let mut local_ext: HashMap<String, (u64, u64)> = HashMap::new();
+    // uzantı → (sayı, boyut, bu klasördeki en büyük dosyalar)
+    let mut local_ext: HashMap<String, LocalExt> = HashMap::new();
     let mut big: Vec<(u64, String, i64, bool)> = Vec::new();
     let heap_min = col.heap_min.load(Ordering::Relaxed);
     let mut cloud = 0u64;
@@ -190,6 +215,9 @@ fn visit(col: &Collector, v: DirVisit) -> u32 {
         let e = local_ext.entry(f.extension()).or_default();
         e.0 += 1;
         e.1 += f.size;
+        if e.2.len() < EXT_TOP_FILES || e.2.last().map(|l| l.0 < f.size).unwrap_or(true) {
+            push_top(&mut e.2, (f.size, f.modified, f.name.clone()), EXT_TOP_FILES, |t| t.0);
+        }
         let is_cloud = f.is_cloud_placeholder();
         if is_cloud {
             cloud += f.size;
@@ -200,14 +228,6 @@ fn visit(col: &Collector, v: DirVisit) -> u32 {
     }
     if cloud > 0 {
         col.cloud_bytes.fetch_add(cloud, Ordering::Relaxed);
-    }
-    if !local_ext.is_empty() {
-        let mut exts = col.exts.lock();
-        for (ext, (count, size)) in local_ext {
-            let e = exts.entry(ext.clone()).or_insert_with(|| ExtStat { ext, ..Default::default() });
-            e.count += count;
-            e.size += size;
-        }
     }
     if !big.is_empty() {
         let mut heap = col.heap.lock();
@@ -224,9 +244,24 @@ fn visit(col: &Collector, v: DirVisit) -> u32 {
         }
     }
 
-    let mut nodes = col.nodes.lock();
-    nodes.push(node);
-    (nodes.len() - 1) as u32
+    let id = {
+        let mut nodes = col.nodes.lock();
+        nodes.push(node);
+        (nodes.len() - 1) as u32
+    };
+    if !local_ext.is_empty() {
+        let mut exts = col.exts.lock();
+        for (ext, (count, size, files)) in local_ext {
+            let e = exts.entry(ext.clone()).or_insert_with(|| ExtStat { ext, ..Default::default() });
+            e.count += count;
+            e.size += size;
+            push_top(&mut e.top_dirs, (size, count, id), EXT_TOP_DIRS, |t| t.0);
+            for (fsize, modified, name) in files {
+                push_top(&mut e.top_files, (fsize, modified, id, name), EXT_TOP_FILES, |t| t.0);
+            }
+        }
+    }
+    id
 }
 
 /// Alt klasör toplamlarını üst klasörlere yansıtır ve çocuk listelerini kurar.
@@ -590,6 +625,36 @@ mod tests {
         let cats = s.category_stats();
         assert_eq!(cats.iter().map(|c| c.size).sum::<u64>(), 7010);
         assert_eq!(root.hist.iter().sum::<u64>(), 3);
+    }
+
+    #[test]
+    fn tracks_top_dirs_and_files_per_extension() {
+        let t = tempfile::tempdir().unwrap();
+        let r = t.path();
+        fs::create_dir_all(r.join("v/old")).unwrap();
+        fs::write(r.join("v/a.mp4"), vec![0u8; 300]).unwrap();
+        fs::write(r.join("v/b.mp4"), vec![0u8; 100]).unwrap();
+        fs::write(r.join("v/old/c.MP4"), vec![0u8; 900]).unwrap();
+        fs::write(r.join("v/x.txt"), vec![0u8; 5]).unwrap();
+        let s = run(r, 1);
+        let mp4 = &s.exts["mp4"];
+        assert_eq!((mp4.count, mp4.size), (3, 1300));
+        // Klasörler doğrudan içerdikleri boyuta göre: old (900), v (400)
+        assert_eq!(mp4.top_dirs.len(), 2);
+        assert_eq!(s.path_of(mp4.top_dirs[0].2), r.join("v/old"));
+        assert_eq!((mp4.top_dirs[1].0, mp4.top_dirs[1].1), (400, 2));
+        let sizes: Vec<u64> = mp4.top_files.iter().map(|f| f.0).collect();
+        assert_eq!(sizes, vec![900, 300, 100]);
+        assert_eq!(s.ext_stats()[0].ext, "mp4");
+    }
+
+    #[test]
+    fn push_top_keeps_largest_in_order() {
+        let mut v: Vec<u64> = Vec::new();
+        for x in [5, 1, 9, 3, 7, 9] {
+            push_top(&mut v, x, 3, |a| *a);
+        }
+        assert_eq!(v, vec![9, 9, 7]);
     }
 
     #[test]

@@ -252,6 +252,39 @@ pub fn move_to_recycle_bin(_p: &[String]) -> AppResult<()> {
     Err(AppError::Unsupported("yalnızca Windows".into()))
 }
 
+/// Bir klasörü Geri Dönüşüm Kutusu'na taşır. [`move_to_recycle_bin`]'den
+/// farkı: klasör Geri Dönüşüm Kutusu'na sığmıyorsa Windows onay istemeden
+/// kalıcı silmek yerine kullanıcıyı uyarır (`FOF_WANTNUKEWARNING`).
+#[cfg(windows)]
+pub fn move_dir_to_recycle_bin(path: &str) -> AppResult<()> {
+    use windows::core::PCWSTR;
+    use windows::Win32::UI::Shell::{
+        SHFileOperationW, FOF_ALLOWUNDO, FOF_NOCONFIRMATION, FOF_NOERRORUI, FOF_SILENT, FOF_WANTNUKEWARNING, FO_DELETE,
+        SHFILEOPSTRUCTW,
+    };
+    let mut buf: Vec<u16> = path.encode_utf16().collect();
+    buf.push(0);
+    buf.push(0);
+    let mut op = SHFILEOPSTRUCTW {
+        wFunc: FO_DELETE,
+        pFrom: PCWSTR(buf.as_ptr()),
+        fFlags: (FOF_ALLOWUNDO | FOF_NOCONFIRMATION | FOF_WANTNUKEWARNING | FOF_NOERRORUI | FOF_SILENT).0 as u16,
+        ..Default::default()
+    };
+    let r = unsafe { SHFileOperationW(&mut op) };
+    if op.fAnyOperationsAborted.as_bool() {
+        return Err(AppError::Cancelled);
+    }
+    if r != 0 {
+        return Err(AppError::System(format!("Geri Dönüşüm Kutusu'na taşınamadı (kod {r})")));
+    }
+    Ok(())
+}
+#[cfg(not(windows))]
+pub fn move_dir_to_recycle_bin(_p: &str) -> AppResult<()> {
+    Err(AppError::Unsupported("yalnızca Windows".into()))
+}
+
 /// Geri Dönüşüm Kutusu'ndaki toplam boyut ve öğe sayısı.
 #[cfg(windows)]
 pub fn recycle_bin_info() -> Option<(u64, u64)> {

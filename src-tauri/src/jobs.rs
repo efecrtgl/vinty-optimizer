@@ -132,6 +132,8 @@ pub fn kind_label(kind: &str) -> &'static str {
         "update" => "güncelleme",
         "hash" => "özet hesaplama",
         "compare" => "klasör karşılaştırma",
+        "dev-scan" => "geliştirici önbellek taraması",
+        "dev-clean" => "geliştirici önbellek temizliği",
         _ => "işlem",
     }
 }

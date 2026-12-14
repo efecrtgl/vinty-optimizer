@@ -208,6 +208,97 @@ pub async fn scan_find(st: St<'_>, path: String) -> AppResult<Option<u32>> {
     Ok(current(&st)?.find(&path))
 }
 
+/// Taramadaki tüm uzantılar, toplam boyuta göre büyükten küçüğe.
+#[tauri::command]
+pub async fn scan_exts(st: St<'_>) -> AppResult<Vec<ExtStat>> {
+    Ok(current(&st)?.ext_stats())
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ExtDir {
+    pub path: String,
+    pub size: u64,
+    pub count: u64,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ExtFile {
+    pub path: String,
+    pub size: u64,
+    pub modified: i64,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ExtDetail {
+    pub ext: String,
+    pub category: String,
+    pub count: u64,
+    pub size: u64,
+    /// Uzantının en çok yer kapladığı klasörler (yalnızca doğrudan içerilen dosyalar).
+    pub dirs: Vec<ExtDir>,
+    pub files: Vec<ExtFile>,
+}
+
+/// Tüm uzantıları İndirilenler klasörüne CSV olarak yazar; dosya yolunu döndürür.
+#[tauri::command]
+pub async fn scan_exts_export(st: St<'_>) -> AppResult<String> {
+    let s = current(&st)?;
+    let out = crate::files::export_dir()?.join(format!("vinty-uzantilar-{}.csv", crate::files::stamp()));
+    let total = s.nodes.first().map(|n| n.size).unwrap_or(0).max(1);
+    let mut csv = String::from("\u{feff}Uzantı;Kategori;Dosya sayısı;Toplam boyut (bayt);Pay (%)\r\n");
+    for e in s.ext_stats() {
+        let ext = if e.ext.is_empty() { "(uzantısız)".to_string() } else { format!(".{}", e.ext) };
+        csv.push_str(&format!(
+            "{};{};{};{};{:.2}\r\n",
+            ext,
+            crate::scan::classify::category_label(&e.category),
+            e.count,
+            e.size,
+            e.size as f64 * 100.0 / total as f64
+        ));
+    }
+    std::fs::write(&out, csv).map_err(|e| AppError::io(e, &out.to_string_lossy()))?;
+    Ok(out.to_string_lossy().into_owned())
+}
+
+/// Geçerli taramanın kökü için önceki anlık görüntüdeki uzantı toplamları.
+#[tauri::command]
+pub async fn scan_ext_baseline(st: St<'_>) -> AppResult<Option<crate::snapshots::ExtBaseline>> {
+    let s = current(&st)?;
+    crate::snapshots::ext_baseline(&st.db, &s.root.to_string_lossy(), s.started_at)
+}
+
+/// Bir uzantının en çok bulunduğu klasörler ve en büyük dosyaları.
+#[tauri::command]
+pub async fn scan_ext_detail(st: St<'_>, ext: String) -> AppResult<ExtDetail> {
+    let s = current(&st)?;
+    let key = ext.trim().trim_start_matches('.').to_lowercase();
+    let e = s.exts.get(&key).ok_or_else(|| AppError::NotFound(format!("bu taramada .{key} uzantılı dosya yok")))?;
+    Ok(ExtDetail {
+        category: crate::scan::classify::category_of(&e.ext, e.size.checked_div(e.count).unwrap_or(0)).to_string(),
+        ext: e.ext.clone(),
+        count: e.count,
+        size: e.size,
+        dirs: e
+            .top_dirs
+            .iter()
+            .map(|&(size, count, id)| ExtDir { path: s.path_of(id).to_string_lossy().into_owned(), size, count })
+            .collect(),
+        files: e
+            .top_files
+            .iter()
+            .map(|(size, modified, id, name)| ExtFile {
+                path: s.path_of(*id).join(name).to_string_lossy().into_owned(),
+                size: *size,
+                modified: *modified,
+            })
+            .collect(),
+    })
+}
+
 #[derive(Deserialize, Default)]
 #[serde(rename_all = "camelCase", default)]
 pub struct LargeFilter {
