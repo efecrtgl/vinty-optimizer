@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banners/vinty-optimizer-readme-banner-dark.png">
-    <img src="assets/brand/banners/vinty-optimizer-readme-banner-light.png" width="100%" alt="Vinty Optimizer: bilgisayarınızda neler olduğunu kanıtıyla görün. Açık kaynak, MIT lisanslı, Windows 10/11.">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/vinty-optimizer-readme-banner-dark.png">
+    <img src="assets/readme/vinty-optimizer-readme-banner-light.png" width="100%" alt="Vinty Optimizer: bilgisayarınızda neler olduğunu kanıtıyla görün. Açık kaynak, MIT lisanslı, Windows 10/11.">
   </picture>
 </p>
 
@@ -31,7 +31,7 @@ Modüller birbirine bağlıdır: bir sorun **ölçülür**, Vinty kanıtı ve yo
 > **Sıradan bir "PC temizleyici" değildir.** Abartılı performans vaatlerinde bulunmaz. RAM "temizleme", kayıt defteri temizliği, toplu servis kapatma ve sahte puanlar bilerek **yoktur**.
 
 <p align="center">
-  <img src="assets/brand/animations/vinty-optimizer-tour.gif" width="88%" alt="Vinty Optimizer ürün turu: Genel Bakış, Disk Analizi, Temizlik, Akıllı Analiz, Başlangıç ve Performans ekranları">
+  <img src="assets/readme/vinty-optimizer-tour.gif" width="88%" alt="Vinty Optimizer ürün turu: Genel Bakış, Disk Analizi, Temizlik, Akıllı Analiz, Başlangıç ve Performans ekranları">
   <br><sub><i>Gerçek uygulama ekranları; görüntülerdeki bilgisayar adı ve değerler örnek veridir.</i></sub>
 </p>
 
@@ -162,20 +162,9 @@ Ayrıntılar: [docs/DERLEME.md](docs/DERLEME.md), [docs/GELISTIRME.md](docs/GELI
 | [Geliştirici önbellekleri](docs/GELISTIRICI-ONBELLEKLERI.md) | |
 | [Karantina ve geri yükleme](docs/KARANTINA.md) | [Yerel Entegrasyon Protokolü (IEP)](docs/IEP.md) |
 | [Veri, yedekler ve kurtarma](docs/VERI-VE-KURTARMA.md) | [Tasarım sistemi](docs/TASARIM-SISTEMI.md) |
-| [Güncelleme sistemi](docs/GUNCELLEME.md) | [Marka kimliği](docs/MARKA.md) |
+| [Güncelleme sistemi](docs/GUNCELLEME.md) | |
 | [Sorun giderme](docs/SORUN-GIDERME.md) | [Sürüm yayımlama süreci](docs/SURUM-YAYINLAMA.md) |
 | [Güvenlik politikası](SECURITY.md) | [Katkı rehberi](CONTRIBUTING.md) · [Değişiklik günlüğü](CHANGELOG.md) |
-
-## Marka
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/animations/vinty-optimizer-logo-dark.gif">
-    <img src="assets/brand/animations/vinty-optimizer-logo-light.gif" width="60%" alt="Vinty | Optimizer logo animasyonu">
-  </picture>
-</p>
-
-**Vinty**'nin işareti **Odak**'tır: iki kollu bir V ve ondan kopan sinyal noktası; binlerce ölçümden çıkan tek net içgörü. Nokta her zaman **Insight Amber** (`#FFB547`) rengindedir. Ürün adı **Vinty | Optimizer** biçiminde yazılır. Logolar, simgeler, banner'lar, sosyal medya görselleri, mockup'lar ve kullanım kuralları: [`assets/brand/`](assets/brand/README.md) · [docs/MARKA.md](docs/MARKA.md).
 
 ## Geliştirici
 

@@ -97,6 +97,6 @@ Ayrılmış sürüm yönetimi sayfası: kullanılan ve en son sürüm, kararlı 
 
 Genel, Görünüm (tema, hareketi azalt, **cam efektleri**), İzleme, Tarama ve hariç tutma, Temizlik ve karantina, Geçmiş, Güncellemeler, Gizlilik ve veriler.
 
-## Tasarım ve marka
+## Tasarım
 
-Tek renkli cam tasarım sistemi ([TASARIM-SISTEMI.md](TASARIM-SISTEMI.md)) ve yenilenen kedi işareti ([MARKA.md](MARKA.md)).
+Tek renkli cam tasarım sistemi ([TASARIM-SISTEMI.md](TASARIM-SISTEMI.md)).

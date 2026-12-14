@@ -26,7 +26,7 @@ Güvenlik, güvenilirlik ve verimlilik odaklı sürüm. Kapsam ve gerekçeler: [
 
 ### Yeni ad: Vinty Optimizer
 
-- **Ivily Optimizer artık Vinty Optimizer.** Depo `efecrtgl/vinty-optimizer` adresine taşındı. Yeni işaret **Odak** (V ve Insight Amber sinyal noktası), yeni logo **Vinty | Optimizer**, yeni uygulama simgesi, açılış ekranı ve README. Kedi işareti ve sahneleri kaldırıldı. Marka rehberi: [docs/MARKA.md](docs/MARKA.md).
+- **Ivily Optimizer artık Vinty Optimizer.** Depo `efecrtgl/vinty-optimizer` adresine taşındı. Yeni işaret **Odak** (V ve Insight Amber sinyal noktası), yeni logo **Vinty | Optimizer**, yeni uygulama simgesi, açılış ekranı ve README. Kedi işareti ve sahneleri kaldırıldı.
 - "Ivily Zekâsı", "Ivily yorumu" ve "Ivily önerileri" yerine **Vinty önerileri** ve **Vinty yorumu**. Dışa aktarılan dosyaların adları `vinty-…` ile, günlük dosyası `vinty.log` ile başlar; ortam değişkenleri `VINTY_` önekini kullanır.
 - Program `%LOCALAPPDATA%\Vinty Optimizer\vinty-optimizer.exe` konumuna kurulur. Yükleyici eski **Ivily Optimizer** kurulumunun program dosyalarını, Başlat menüsü ve masaüstü kısayollarını, kaldırma kaydını ve oturum açılışı kaydını kaldırır.
 - **Veriler korunur:** yeni kurulumlar `%LOCALAPPDATA%\VintyOptimizer` klasörünü kullanır; eski `IvilyOptimizer` klasörü varsa olduğu gibi kullanılmaya devam eder. "Oturum açılışında başlat" ayarı yeni adla yeniden kaydedilir. Ivily Optimizer'dan dışa aktarılmış ayar dosyaları içe aktarılabilir.

@@ -3,9 +3,9 @@
 ## Dizin yapısı
 
 ```
-assets/brand/          Logo ve simge kaynakları (SVG)
+assets/                README görselleri ve ekran görüntüleri
 docs/                  Türkçe dokümantasyon
-scripts/               Yardımcı betikler (sürüm denetimi, marka varlıkları, kaynak ölçümü)
+scripts/               Yardımcı betikler (sürüm denetimi, kaynak ölçümü, yükleyici testi)
 src/                   Svelte 5 arayüzü (düz JavaScript; TypeScript kullanılmaz)
   App.svelte           Kabuk ve sayfa yönlendirme
   app.css              Tasarım sistemi (renk belirteçleri, bileşen stilleri)

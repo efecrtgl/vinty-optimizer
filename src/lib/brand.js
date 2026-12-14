@@ -1,6 +1,5 @@
 // Vinty marka geometrisi — TEK KAYNAK.
-// Arayüzdeki logo bileşenleri (VintyMark, Wordmark, MarkScene, Splash) ve
-// `scripts/brand.mjs` ile üretilen assets/brand/**/*.svg dosyaları bu değerleri kullanır.
+// Arayüzdeki logo bileşenleri (VintyMark, Wordmark, MarkScene, Splash) bu değerleri kullanır.
 //
 // İşaret (64×64): "Odak". İki kollu bir V ve ondan kopan sinyal noktası —
 // binlerce ölçümden çıkan tek net içgörü. Kollar tek renk, nokta Insight Amber.

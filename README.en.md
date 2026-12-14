@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banners/vinty-optimizer-readme-banner-dark.png">
-    <img src="assets/brand/banners/vinty-optimizer-readme-banner-light.png" width="100%" alt="Vinty Optimizer: see what is happening on your PC, with evidence. Open source, MIT licensed, Windows 10/11.">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/vinty-optimizer-readme-banner-dark.png">
+    <img src="assets/readme/vinty-optimizer-readme-banner-light.png" width="100%" alt="Vinty Optimizer: see what is happening on your PC, with evidence. Open source, MIT licensed, Windows 10/11.">
   </picture>
 </p>
 
@@ -32,7 +32,7 @@ The modules are connected: a problem is **measured**, Vinty **explains the evide
 > **Language:** Turkish is the primary language. English covers navigation, common components, number/date formats and update states; page content, backend messages and the detailed documentation in `docs/` are currently Turkish.
 
 <p align="center">
-  <img src="assets/brand/animations/vinty-optimizer-tour.gif" width="88%" alt="Vinty Optimizer tour: Overview, Disk Analysis, Cleanup, Insights, Startup and Performance screens">
+  <img src="assets/readme/vinty-optimizer-tour.gif" width="88%" alt="Vinty Optimizer tour: Overview, Disk Analysis, Cleanup, Insights, Startup and Performance screens">
   <br><sub><i>Real app screens; the computer name and values shown are sample data.</i></sub>
 </p>
 
@@ -43,10 +43,6 @@ The **entire source code** of Vinty Optimizer lives in this repository under the
 - Read it, build it, change it and redistribute it.
 - Installers are built by GitHub Actions from this repository; every release ships `SHA256SUMS.txt`.
 - Bug reports, ideas and pull requests are welcome: [CONTRIBUTING.md](CONTRIBUTING.md).
-
-<p align="center">
-  <img src="assets/brand/mockups/vinty-optimizer-mockup-windows.png" width="88%" alt="Vinty Optimizer windows: Disk Analysis, Cleanup and Insights">
-</p>
 
 ## Features
 
@@ -121,17 +117,6 @@ npm run tauri build    # production build (NSIS installer)
 Development guide (Turkish): [docs/GELISTIRME.md](docs/GELISTIRME.md).
 
 **Local integration.** Vinty Optimizer is fully standalone. For local tools it offers a read-only command-line protocol (IEP 0.1): `vinty-optimizer.exe --iep describe` prints the app identity, protocol version, capabilities and health as JSON without opening a window. No background service, no network listener. Specification (Turkish): [docs/IEP.md](docs/IEP.md).
-
-## Brand
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/animations/vinty-optimizer-logo-dark.gif">
-    <img src="assets/brand/animations/vinty-optimizer-logo-light.gif" width="60%" alt="Vinty | Optimizer logo animation">
-  </picture>
-</p>
-
-The **Vinty** mark is called **Focus** (*Odak*): a two-stroke V with a signal dot breaking away from it, the one clear insight that comes out of thousands of measurements. The dot is always **Insight Amber** (`#FFB547`). The product name is written **Vinty | Optimizer**. Logos, icons, banners, social images, mockups and usage rules: [`assets/brand/`](assets/brand/README.md).
 
 ## Contributing
 
