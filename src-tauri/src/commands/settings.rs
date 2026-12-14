@@ -90,10 +90,10 @@ pub async fn data_export(st: St<'_>) -> AppResult<String> {
     let dir = dirs::download_dir()
         .or_else(dirs::desktop_dir)
         .ok_or_else(|| AppError::NotFound("İndirilenler klasörü".into()))?;
-    let name = format!("ivily-veri-{}.json", chrono::Local::now().format("%Y%m%d-%H%M%S"));
+    let name = format!("vinty-veri-{}.json", chrono::Local::now().format("%Y%m%d-%H%M%S"));
     let path = dir.join(name);
     let data = serde_json::json!({
-        "uygulama": "Ivily Optimizer",
+        "uygulama": "Vinty Optimizer",
         "surum": env!("CARGO_PKG_VERSION"),
         "olusturulma": chrono::Local::now().to_rfc3339(),
         "ayarlar": st.settings(),
@@ -142,7 +142,7 @@ pub async fn logs_export() -> AppResult<String> {
     let dir = dirs::download_dir()
         .or_else(dirs::desktop_dir)
         .ok_or_else(|| AppError::NotFound("İndirilenler klasörü".into()))?;
-    let path = dir.join(format!("ivily-gunluk-{}.txt", chrono::Local::now().format("%Y%m%d-%H%M%S")));
+    let path = dir.join(format!("vinty-gunluk-{}.txt", chrono::Local::now().format("%Y%m%d-%H%M%S")));
     let mut files: Vec<_> = std::fs::read_dir(crate::paths::logs_dir())
         .map_err(|e| AppError::io(e, "günlük klasörü"))?
         .flatten()
@@ -150,7 +150,7 @@ pub async fn logs_export() -> AppResult<String> {
         .filter(|p| p.is_file())
         .collect();
     files.sort();
-    let mut out = String::from("Ivily Optimizer günlükleri\nBu dosya uygulama olaylarını, hataları ve sistem yönetimi işlemlerini içerir. Dosya içerikleri yer almaz.\n\n");
+    let mut out = String::from("Vinty Optimizer günlükleri\nBu dosya uygulama olaylarını, hataları ve sistem yönetimi işlemlerini içerir. Dosya içerikleri yer almaz.\n\n");
     for f in files.iter().rev().take(7).rev() {
         out.push_str(&format!("===== {} =====\n", f.file_name().unwrap_or_default().to_string_lossy()));
         out.push_str(&std::fs::read_to_string(f).unwrap_or_default());

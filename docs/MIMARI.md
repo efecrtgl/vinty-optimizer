@@ -13,7 +13,7 @@ Svelte 5, derleme zamanında çalışma zamanı kodunu en aza indirdiği için s
 
 ### Arayüz dili: düz JavaScript (0.3.0)
 
-Ivily ekosisteminin ortak kuralı arayüzlerde **TypeScript kullanılmaması** ve React + düz JavaScript tercih edilmesidir. Optimizer'ın 0.2.0 arayüzü Svelte 5 + TypeScript ile yazılmıştı. 0.3.0'da:
+Proje ailesinin ortak kuralı arayüzlerde **TypeScript kullanılmaması** ve React + düz JavaScript tercih edilmesidir. Optimizer'ın 0.2.0 arayüzü Svelte 5 + TypeScript ile yazılmıştı. 0.3.0'da:
 
 - **TypeScript tamamen kaldırıldı.** Dönüşüm otomatik yapıldı; üretim paketinin içerik özeti dönüşümden önce ve sonra **birebir aynıdır** (`index-B6XAcwXW.js`), yani çalışan kod değişmedi.
 - **Svelte 5 korundu, React'e geçilmedi.** 17 sayfalık çalışan arayüzü yeniden yazmak gerileme riski taşıyordu ve Svelte'in derlenmiş çıktısı sanal DOM çalışma zamanı taşımadığından "hafif uygulama" hedefiyle daha uyumludur. Bu, ekosistem kuralından bilinçli ve belgelenmiş bir sapmadır; Optimizer'ın Center ile entegrasyonu arayüz çatısından bağımsızdır (bkz. IEP).
@@ -25,7 +25,7 @@ Ivily ekosisteminin ortak kuralı arayüzlerde **TypeScript kullanılmaması** v
 ┌──────────────────────────── Svelte arayüzü (src/) ─────────────────────────────┐
 │ pages/*  ·  lib/components/*  ·  lib/files/*                                   │
 │ lib/state.svelte.js (gezinme, ayarlar, işler, canlı izleme)                    │
-│ lib/intelligence.svelte.js (Ivily Zekâsı)  ·  lib/notify.svelte.js (bildirimler)│
+│ lib/intelligence.svelte.js (Vinty Zekâsı)  ·  lib/notify.svelte.js (bildirimler)│
 │ lib/updater.svelte.js  ·  lib/brand.js (marka geometrisi)  ·  lib/api.js       │
 └──────────────────────────────── invoke / olaylar ──────────────────────────────┘
 ┌──────────────────────────── Rust çekirdeği (src-tauri/src) ─────────────────────┐
@@ -40,7 +40,7 @@ Ivily ekosisteminin ortak kuralı arayüzlerde **TypeScript kullanılmaması** v
 │             events (olay günlüğü) · signature (Authenticode) ·                  │
 │             procinfo (süreç ayrıntıları, bağlantılar) · indicators              │
 │ monitor.rs · jobs.rs · db.rs · settings.rs · platform.rs · paths.rs · error.rs  │
-│ ecosystem.rs  Ivily Ekosistem Protokolü (IEP): --iep describe / request         │
+│ ecosystem.rs  Entegrasyon Protokolü (IEP): --iep describe / request         │
 └─────────────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -54,13 +54,13 @@ Ivily ekosisteminin ortak kuralı arayüzlerde **TypeScript kullanılmaması** v
 
 ## Veri depolama
 
-`%LOCALAPPDATA%\IvilyOptimizer\`:
+`%LOCALAPPDATA%\VintyOptimizer\`:
 
 | Yol | İçerik |
 |---|---|
-| `ivily.db` | SQLite (WAL, şema 2): ayarlar (`kv`), işlem geçmişi (`oplog` — hedef, önceki/yeni durum, onay, geri alma durumu, hata), anlık görüntüler (`snapshots`, `snapshot_dirs`), karantina kayıtları (`quarantine`) |
+| `vinty.db` | SQLite (WAL, şema 2): ayarlar (`kv`), işlem geçmişi (`oplog` — hedef, önceki/yeni durum, onay, geri alma durumu, hata), anlık görüntüler (`snapshots`, `snapshot_dirs`), karantina kayıtları (`quarantine`) |
 | `quarantine\<kimlik>\` | Karantinadaki dosyalar |
-| `logs\ivily.log.YYYY-MM-DD` | Günlük olarak dönen yapılandırılmış günlükler (14 gün saklanır) |
+| `logs\vinty.log.YYYY-MM-DD` | Günlük olarak dönen yapılandırılmış günlükler (14 gün saklanır) |
 
 Şema sürümü `PRAGMA user_version` ile izlenir; 1 → 2 geçişi eski kayıtların türetilmiş alanlarını otomatik doldurur. Her yükseltmeden önce `VACUUM INTO` ile yedek alınır. Veritabanı açılamazsa bozuk dosya eşleriyle birlikte kenara alınır ve yenisi oluşturulur; daha yeni bir sürüme ait veritabanına dokunulmaz. Ayrıntılar: [VERI-VE-KURTARMA.md](VERI-VE-KURTARMA.md).
 
@@ -74,7 +74,7 @@ Ivily ekosisteminin ortak kuralı arayüzlerde **TypeScript kullanılmaması** v
 
 ```
 Ölçüm (tarama, olay günlüğü, canlı izleme, başlangıç)
-   → Ivily Zekâsı: kanıt + ayrı işaretli yorum + önerilen eylem
+   → Vinty Zekâsı: kanıt + ayrı işaretli yorum + önerilen eylem
    → Kullanıcı onayı (önizleme / onay penceresi)
    → İşlem (arka uçta yeniden doğrulama, korunan konum denetimi)
    → İşlem Geçmişi (önceki/yeni durum, geri alma durumu)

@@ -2,7 +2,7 @@
 
 Kaynak: `src-tauri/src/quarantine.rs`.
 
-Karantina, dosyaları silmek yerine geri alınabilir şekilde `%LOCALAPPDATA%\IvilyOptimizer\quarantine\<kimlik>\` altına taşır.
+Karantina, dosyaları silmek yerine geri alınabilir şekilde `%LOCALAPPDATA%\VintyOptimizer\quarantine\<kimlik>\` altına taşır.
 
 ## Hangi işlemler karantinayı kullanır?
 

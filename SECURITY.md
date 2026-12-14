@@ -6,7 +6,7 @@ Güvenlik düzeltmeleri yalnızca en son yayımlanmış sürüm için yapılır.
 
 ## Güvenlik açığı bildirme
 
-Lütfen güvenlik açıklarını herkese açık bir sorun (issue) olarak **bildirmeyin**. Bunun yerine GitHub deposunda **Security > Report a vulnerability** (özel güvenlik bildirimi) özelliğini kullanın: https://github.com/efecrtgl/ivily-optimizer/security/advisories/new
+Lütfen güvenlik açıklarını herkese açık bir sorun (issue) olarak **bildirmeyin**. Bunun yerine GitHub deposunda **Security > Report a vulnerability** (özel güvenlik bildirimi) özelliğini kullanın: https://github.com/efecrtgl/vinty-optimizer/security/advisories/new
 
 Bildiriminizde şunlar yer alırsa inceleme hızlanır:
 

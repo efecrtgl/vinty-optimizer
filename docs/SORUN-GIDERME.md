@@ -3,15 +3,15 @@
 ## Uygulama açılmıyor / beyaz pencere
 
 - WebView2 Çalışma Zamanı'nın kurulu olduğundan emin olun: **Ayarlar > Uygulamalar** listesinde "Microsoft Edge WebView2 Runtime" bulunmalı. Yoksa Microsoft'un sitesinden "Evergreen Bootstrapper" ile kurun.
-- Günlüklere bakın: `%LOCALAPPDATA%\IvilyOptimizer\logs\`.
+- Günlüklere bakın: `%LOCALAPPDATA%\VintyOptimizer\logs\`.
 
 ## "Veritabanı açılamadı" / ayarlar sıfırlandı
 
-Veritabanı açılamazsa Ivily bozuk dosyayı `-wal`/`-shm` eşleriyle birlikte `ivily.db.bozuk-<zaman>` adıyla kenara alır, yenisini oluşturur ve açılışta bir uyarı gösterir. Ayarlar varsayılana döner; karantinadaki dosyalar klasörde kalır. Veritabanı daha yeni bir sürüme aitse dosyaya dokunulmaz. Kayıtlı ayarların yalnızca bir parçası geçersizse yalnızca o parça atılır. Ayrıntılar ve kurtarma adımları: [VERI-VE-KURTARMA.md](VERI-VE-KURTARMA.md).
+Veritabanı açılamazsa Vinty bozuk dosyayı `-wal`/`-shm` eşleriyle birlikte `vinty.db.bozuk-<zaman>` adıyla kenara alır, yenisini oluşturur ve açılışta bir uyarı gösterir. Ayarlar varsayılana döner; karantinadaki dosyalar klasörde kalır. Veritabanı daha yeni bir sürüme aitse dosyaya dokunulmaz. Kayıtlı ayarların yalnızca bir parçası geçersizse yalnızca o parça atılır. Ayrıntılar ve kurtarma adımları: [VERI-VE-KURTARMA.md](VERI-VE-KURTARMA.md).
 
 ## Disk taramasında çok sayıda "erişim reddedildi"
 
-Normaldir. `System Volume Information`, diğer kullanıcıların profilleri ve bazı Windows klasörleri standart kullanıcıya kapalıdır. Bu klasörlerin boyutu toplamlara dahil edilmez; Erişim sorunları sekmesinde listelenir. Ivily bunları görmek için kendini yönetici olarak yükseltmez.
+Normaldir. `System Volume Information`, diğer kullanıcıların profilleri ve bazı Windows klasörleri standart kullanıcıya kapalıdır. Bu klasörlerin boyutu toplamlara dahil edilmez; Erişim sorunları sekmesinde listelenir. Vinty bunları görmek için kendini yönetici olarak yükseltmez.
 
 ## Tarama toplamı Explorer'daki "kullanılan alan"dan farklı
 

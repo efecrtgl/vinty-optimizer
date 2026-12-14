@@ -176,7 +176,7 @@
   }
 </script>
 
-<PageHeader title="İşlem Geçmişi" subtitle="Ivily ile yapılan tüm işlemler ve disk taramalarının anlık görüntüleri. Bir işlem yalnızca önceki durumu gerçekten geri getirilebiliyorsa 'geri alınabilir' olarak gösterilir. Veriler yalnızca bu bilgisayarda saklanır.">
+<PageHeader title="İşlem Geçmişi" subtitle="Vinty ile yapılan tüm işlemler ve disk taramalarının anlık görüntüleri. Bir işlem yalnızca önceki durumu gerçekten geri getirilebiliyorsa 'geri alınabilir' olarak gösterilir. Veriler yalnızca bu bilgisayarda saklanır.">
   {#snippet actions()}
     <button class="btn" onclick={() => exportOps("csv")}><Icon name="download" size={13} /> CSV</button>
     <button class="btn" onclick={() => exportOps("json")}>JSON</button>

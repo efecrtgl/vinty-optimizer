@@ -87,7 +87,7 @@
     }
     const ok = await confirm({
       title: "Özel temizlik kuralı eklensin mi?",
-      body: `"${r.name}" kuralı, ${r.path} klasöründeki ${r.extensions.length ? r.extensions.map((e) => "." + e).join(", ") + " uzantılı " : ""}ve en az ${r.minAgeDays} gündür değiştirilmemiş dosyaları temizlik taramasına "İncelenmeli" olarak ekler. Ivily bu klasörün içeriğini tanımaz; yalnızca ne içerdiğinden emin olduğunuz klasörler için kural ekleyin.`,
+      body: `"${r.name}" kuralı, ${r.path} klasöründeki ${r.extensions.length ? r.extensions.map((e) => "." + e).join(", ") + " uzantılı " : ""}ve en az ${r.minAgeDays} gündür değiştirilmemiş dosyaları temizlik taramasına "İncelenmeli" olarak ekler. Vinty bu klasörün içeriğini tanımaz; yalnızca ne içerdiğinden emin olduğunuz klasörler için kural ekleyin.`,
       confirmLabel: "Kuralı ekle",
     });
     if (!ok) return;
@@ -213,7 +213,7 @@
         <section class="card">
           <h2>Genel</h2>
           <div class="opt">
-            <div><strong>Windows ile başlat</strong><p>Oturum açtığınızda Ivily simge durumunda başlar. Kayıt yalnızca kullanıcı hesabınıza yazılır.</p></div>
+            <div><strong>Windows ile başlat</strong><p>Oturum açtığınızda Vinty simge durumunda başlar. Kayıt yalnızca kullanıcı hesabınıza yazılır.</p></div>
             <input type="checkbox" class="switch" checked={s.launchAtStartup} onchange={(e) => set("launchAtStartup", e.currentTarget.checked)} aria-label="Windows ile başlat" />
           </div>
           <div class="opt">
@@ -221,7 +221,7 @@
             <input type="checkbox" class="switch" checked={s.notifications} onchange={(e) => set("notifications", e.currentTarget.checked)} aria-label="Bildirimler" />
           </div>
           <div class="opt">
-            <div><strong>Dil</strong><p>Ivily Optimizer şu anda yalnızca Türkçe olarak sunulmaktadır.</p></div>
+            <div><strong>Dil</strong><p>Vinty Optimizer şu anda yalnızca Türkçe olarak sunulmaktadır.</p></div>
             <select class="select" disabled><option>Türkçe</option></select>
           </div>
           <div class="opt">
@@ -271,10 +271,10 @@
             </select>
           </div>
           <div class="opt">
-            <div><strong>Pencere gizliyken izlemeye devam et</strong><p>Kapalıyken Ivily simge durumuna küçültüldüğünde veya arka plandayken hiçbir veri okumaz.</p></div>
+            <div><strong>Pencere gizliyken izlemeye devam et</strong><p>Kapalıyken Vinty simge durumuna küçültüldüğünde veya arka plandayken hiçbir veri okumaz.</p></div>
             <input type="checkbox" class="switch" checked={s.monitorInBackground} onchange={(e) => set("monitorInBackground", e.currentTarget.checked)} aria-label="Arka planda izleme" />
           </div>
-          <p class="tiny faint">Ivily'nin arka plan servisi yoktur. Uygulama kapalıyken hiçbir izleme veya tarama yapılmaz.</p>
+          <p class="tiny faint">Vinty'nin arka plan servisi yoktur. Uygulama kapalıyken hiçbir izleme veya tarama yapılmaz.</p>
         </section>
       {:else if section === "scanning"}
         <section class="card">

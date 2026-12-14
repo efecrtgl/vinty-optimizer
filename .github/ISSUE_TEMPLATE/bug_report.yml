@@ -5,12 +5,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        Teşekkürler! Güvenlik açıklarını burada **bildirmeyin**; bunun için [özel güvenlik bildirimi](https://github.com/efecrtgl/ivily-optimizer/security/advisories/new) kullanın.
+        Teşekkürler! Güvenlik açıklarını burada **bildirmeyin**; bunun için [özel güvenlik bildirimi](https://github.com/efecrtgl/vinty-optimizer/security/advisories/new) kullanın.
         Günlük dosyası eklerken içindeki kullanıcı adı ve klasör yollarını gözden geçirin.
   - type: input
     id: version
     attributes:
-      label: Ivily Optimizer sürümü
+      label: Vinty Optimizer sürümü
       description: Ayarlar > Hakkında sayfasında görünür.
       placeholder: "0.2.0"
     validations:

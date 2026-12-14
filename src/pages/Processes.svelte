@@ -271,7 +271,7 @@
     {#if sel.protection !== "normal"}
       <div class="callout {sel.protection === 'critical' ? 'bad' : 'warn'}">
         <Icon name={sel.protection === "critical" ? "lock" : "alert"} size={16} />
-        <p class="small">{sel.protectionReason}{sel.protection === "critical" ? " Bu süreç Ivily tarafından sonlandırılamaz." : ""}</p>
+        <p class="small">{sel.protectionReason}{sel.protection === "critical" ? " Bu süreç Vinty tarafından sonlandırılamaz." : ""}</p>
       </div>
     {/if}
     <dl class="dl">

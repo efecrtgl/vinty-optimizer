@@ -14,7 +14,7 @@ Kaynak: `src/app.css` (belirteçler ve temel bileşen stilleri).
   | Önemli (`bad`) | **ters çevrilmiş** (dolu) yüzey | dolu + dış halka | kalın sol kenar |
   | Bilgi (`info`) | kenarsız soluk yüzey | — | soluk yüzey |
 
-- **Gerçek veri ile yorum ayrıdır:** Ivily'nin açıklamaları `.interp` sınıfıyla kesikli sol kenar ve "Ivily yorumu" etiketiyle gösterilir.
+- **Gerçek veri ile yorum ayrıdır:** Vinty'nin açıklamaları `.interp` sınıfıyla kesikli sol kenar ve "Vinty yorumu" etiketiyle gösterilir.
 - **Okunabilirlik önce gelir:** Cam efektleri metin kontrastını düşürecek kadar saydam değildir.
 
 ## Belirteçler

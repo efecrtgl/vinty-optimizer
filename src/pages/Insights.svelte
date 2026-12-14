@@ -77,7 +77,7 @@
 
 {#if tab === "recs"}
   <div class="row">
-    <p class="small muted">Diskler, son tarama, temizlik, başlangıç öğeleri, karantina, güncellemeler ve son 7 günün olay günlüğünden üretilir. Her öneride ölçülen veri ve Ivily yorumu ayrı gösterilir.</p>
+    <p class="small muted">Diskler, son tarama, temizlik, başlangıç öğeleri, karantina, güncellemeler ve son 7 günün olay günlüğünden üretilir. Her öneride ölçülen veri ve Vinty yorumu ayrı gösterilir.</p>
     <span class="spacer"></span>
     <button class="btn sm" onclick={() => refreshIntelligence()} disabled={intelState.loading}><Icon name="refresh" size={12} /> {intelState.loading ? "Analiz ediliyor…" : "Yenile"}</button>
   </div>

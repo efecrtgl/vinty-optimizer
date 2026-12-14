@@ -3,7 +3,7 @@
 //! Windows olay günlükleri (System, Application) sabit bir PowerShell
 //! betiğiyle salt okunur olarak sorgulanır. Olaylar kategorilere ayrılır,
 //! tekrarlayan örüntüler gruplanır ve bilinen olaylar için kısa Türkçe
-//! açıklamalar ("Ivily yorumu") eklenir. Açıklamalar hiçbir zaman neden-sonuç
+//! açıklamalar ("Vinty yorumu") eklenir. Açıklamalar hiçbir zaman neden-sonuç
 //! ilişkisi iddia etmez.
 
 use crate::error::{AppError, AppResult};
@@ -17,21 +17,21 @@ use std::time::Instant;
 
 /// Olay sorgu betiği. Değerler ortam değişkenlerinden okunur ve Rust
 /// tarafında doğrulanmıştır:
-/// - `IVILY_EV_LOGS`: izin listesindeki günlük adları (virgülle)
-/// - `IVILY_EV_LEVELS`: tamsayı düzeyler (virgülle)
-/// - `IVILY_EV_MAX`: tamsayı
-/// - `IVILY_EV_DAYS` veya `IVILY_EV_FROM` + `IVILY_EV_TO` (unix saniye)
+/// - `VINTY_EV_LOGS`: izin listesindeki günlük adları (virgülle)
+/// - `VINTY_EV_LEVELS`: tamsayı düzeyler (virgülle)
+/// - `VINTY_EV_MAX`: tamsayı
+/// - `VINTY_EV_DAYS` veya `VINTY_EV_FROM` + `VINTY_EV_TO` (unix saniye)
 const QUERY_SCRIPT: &str = r#"[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;
 $ErrorActionPreference='SilentlyContinue';
-$logs=@($env:IVILY_EV_LOGS -split ',');
-$levels=@($env:IVILY_EV_LEVELS -split ',' | ForEach-Object { [int]$_ });
-$max=[int]$env:IVILY_EV_MAX;
+$logs=@($env:VINTY_EV_LOGS -split ',');
+$levels=@($env:VINTY_EV_LEVELS -split ',' | ForEach-Object { [int]$_ });
+$max=[int]$env:VINTY_EV_MAX;
 $f=@{ LogName=$logs; Level=$levels };
-if ($env:IVILY_EV_FROM) {
-  $f['StartTime']=[DateTimeOffset]::FromUnixTimeSeconds([long]$env:IVILY_EV_FROM).LocalDateTime;
-  $f['EndTime']=[DateTimeOffset]::FromUnixTimeSeconds([long]$env:IVILY_EV_TO).LocalDateTime;
+if ($env:VINTY_EV_FROM) {
+  $f['StartTime']=[DateTimeOffset]::FromUnixTimeSeconds([long]$env:VINTY_EV_FROM).LocalDateTime;
+  $f['EndTime']=[DateTimeOffset]::FromUnixTimeSeconds([long]$env:VINTY_EV_TO).LocalDateTime;
 } else {
-  $f['StartTime']=(Get-Date).AddDays(-[int]$env:IVILY_EV_DAYS);
+  $f['StartTime']=(Get-Date).AddDays(-[int]$env:VINTY_EV_DAYS);
 }
 $ev=@(Get-WinEvent -FilterHashtable $f -MaxEvents $max -ErrorAction SilentlyContinue);
 $r=@($ev | Where-Object { $_.TimeCreated } | ForEach-Object {
@@ -230,9 +230,9 @@ pub fn categorize(provider: &str, id: u32, message: &str) -> &'static str {
 }
 
 const UNKNOWN_INTERPRETATION: &str =
-    "Bu olay seçilen dönemde tekrarlandı. Ivily bu olay için özel bir yorum içermiyor.";
+    "Bu olay seçilen dönemde tekrarlandı. Vinty bu olay için özel bir yorum içermiyor.";
 
-/// Kısa Türkçe açıklama ("Ivily yorumu").
+/// Kısa Türkçe açıklama ("Vinty yorumu").
 pub fn interpretation(provider: &str, id: u32, category: &str) -> &'static str {
     let p = provider.to_ascii_lowercase();
     match (p.as_str(), id) {
@@ -525,10 +525,10 @@ pub fn query(days: u32, levels: Vec<u8>, logs: Vec<String>, max: u32) -> AppResu
     let max_s = params.max.to_string();
     let days_s = params.days.to_string();
     let events = run_query(&[
-        ("IVILY_EV_LOGS", &logs_s),
-        ("IVILY_EV_LEVELS", &levels_s),
-        ("IVILY_EV_MAX", &max_s),
-        ("IVILY_EV_DAYS", &days_s),
+        ("VINTY_EV_LOGS", &logs_s),
+        ("VINTY_EV_LEVELS", &levels_s),
+        ("VINTY_EV_MAX", &max_s),
+        ("VINTY_EV_DAYS", &days_s),
     ])?;
     let report = build_report(&params, events);
     *cache().lock() = Some((params, Instant::now(), report.clone()));
@@ -549,11 +549,11 @@ pub fn context(ts: i64, window_minutes: u32) -> AppResult<EventsContext> {
     let from_s = from.to_string();
     let to_s = to.to_string();
     let events = run_query(&[
-        ("IVILY_EV_LOGS", "System,Application"),
-        ("IVILY_EV_LEVELS", "1,2,3,4,0"),
-        ("IVILY_EV_MAX", "300"),
-        ("IVILY_EV_FROM", &from_s),
-        ("IVILY_EV_TO", &to_s),
+        ("VINTY_EV_LOGS", "System,Application"),
+        ("VINTY_EV_LEVELS", "1,2,3,4,0"),
+        ("VINTY_EV_MAX", "300"),
+        ("VINTY_EV_FROM", &from_s),
+        ("VINTY_EV_TO", &to_s),
     ])?;
     Ok(EventsContext {
         from,
@@ -604,7 +604,7 @@ pub fn to_csv(r: &EventsReport) -> String {
 
 pub fn to_txt(r: &EventsReport) -> String {
     let mut o = String::new();
-    o.push_str("IVILY OPTIMIZER — SİSTEM OLAYLARI RAPORU\r\n");
+    o.push_str("VINTY OPTIMIZER — SİSTEM OLAYLARI RAPORU\r\n");
     o.push_str(&format!("Oluşturulma: {}\r\n", fmt_local(r.queried_at)));
     o.push_str(&format!("Dönem: son {} gün\r\n", r.days));
     o.push_str(&format!("Not: {}\r\n\r\n", r.note));
@@ -647,7 +647,7 @@ pub fn to_txt(r: &EventsReport) -> String {
             fmt_local(p.first_ts),
             fmt_local(p.last_ts)
         ));
-        o.push_str(&format!("    Ivily yorumu: {}\r\n", p.interpretation));
+        o.push_str(&format!("    Vinty yorumu: {}\r\n", p.interpretation));
         if !p.sample_message.is_empty() {
             o.push_str(&format!("    Örnek ileti: {}\r\n", p.sample_message.replace(['\r', '\n'], " ")));
         }
@@ -667,7 +667,7 @@ pub fn to_txt(r: &EventsReport) -> String {
             o.push_str(&format!("    {}\r\n", e.message.replace("\r\n", "\r\n    ").replace('\n', "\r\n    ")));
         }
     }
-    o.push_str("\r\nYorumlar Ivily tarafından bilgilendirme amacıyla eklenmiştir; kesin teşhis değildir.\r\n");
+    o.push_str("\r\nYorumlar Vinty tarafından bilgilendirme amacıyla eklenmiştir; kesin teşhis değildir.\r\n");
     o
 }
 
@@ -688,7 +688,7 @@ pub fn export(days: u32, levels: Vec<u8>, logs: Vec<String>, max: u32, format: &
     };
     let dir = export_dir();
     std::fs::create_dir_all(&dir).map_err(|e| AppError::io(e, "dışa aktarma klasörü oluşturulamadı"))?;
-    let name = format!("ivily-olaylar-{}.{ext}", Local::now().format("%Y%m%d-%H%M%S"));
+    let name = format!("vinty-olaylar-{}.{ext}", Local::now().format("%Y%m%d-%H%M%S"));
     let path = dir.join(name);
     std::fs::write(&path, body.as_bytes()).map_err(|e| AppError::io(e, "dışa aktarma dosyası yazılamadı"))?;
     Ok(path.to_string_lossy().into_owned())
@@ -784,7 +784,7 @@ mod tests {
         );
         assert!(!r.truncated);
         let txt = to_txt(&r);
-        assert!(txt.contains("Ivily yorumu:"));
+        assert!(txt.contains("Vinty yorumu:"));
         let csv = to_csv(&r);
         assert!(csv.starts_with('\u{feff}'));
         assert_eq!(csv.lines().count(), 7);

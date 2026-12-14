@@ -12,8 +12,8 @@
 ## Adımlar
 
 ```powershell
-git clone https://github.com/efecrtgl/ivily-optimizer.git
-cd ivily-optimizer
+git clone https://github.com/efecrtgl/vinty-optimizer.git
+cd vinty-optimizer
 npm install
 npm run tauri dev
 ```
@@ -28,14 +28,14 @@ npm run tauri build
 
 Çıktılar:
 
-- `src-tauri\target\release\ivily-optimizer.exe`
-- `src-tauri\target\release\bundle\nsis\Ivily Optimizer_<sürüm>_x64-setup.exe`
+- `src-tauri\target\release\vinty-optimizer.exe`
+- `src-tauri\target\release\bundle\nsis\Vinty Optimizer_<sürüm>_x64-setup.exe`
 
 `tauri.conf.json` içinde `createUpdaterArtifacts: true` olduğu için derleme, güncelleme paketini imzalamak üzere özel anahtar ister. Anahtarınız yoksa iki seçenek vardır:
 
 - Kendi anahtarınızı oluşturup ortam değişkenlerine verin (bkz. [SURUM-YAYINLAMA.md](SURUM-YAYINLAMA.md)):
   ```powershell
-  $env:TAURI_SIGNING_PRIVATE_KEY = Get-Content "$env:USERPROFILE\.tauri\ivily-optimizer.key" -Raw
+  $env:TAURI_SIGNING_PRIVATE_KEY = Get-Content "$env:USERPROFILE\.tauri\ivily-optimizer.key"  # anahtar dosyasının adı 0.2.0'dan kalmıştır; güncelleme imzası için aynı anahtar kullanılmalıdır -Raw
   $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = "<parola>"
   npm run tauri build
   ```

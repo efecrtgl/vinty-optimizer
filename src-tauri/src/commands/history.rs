@@ -76,7 +76,7 @@ pub fn export_to(db: &Db, format: &str, dir: &Path) -> AppResult<String> {
     };
     let (items, _) = oplog::query(db, &OpFilter { limit: 1_000_000, ..Default::default() })?;
     let body = if ext == "csv" { oplog::to_csv(&items) } else { serde_json::to_string_pretty(&items)? };
-    let path = dir.join(format!("ivily-gecmis-{}.{ext}", crate::files::stamp()));
+    let path = dir.join(format!("vinty-gecmis-{}.{ext}", crate::files::stamp()));
     std::fs::write(&path, body).map_err(|e| AppError::io(e, &path.to_string_lossy()))?;
     tracing::info!(path = %path.display(), rows = items.len(), "işlem geçmişi dışa aktarıldı");
     Ok(path.to_string_lossy().into_owned())
@@ -404,7 +404,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         oplog::record(&db, "cleanup", "Temizlik: 2 öğe", Outcome::Success, false, json!({})).unwrap();
         let p = export_to(&db, "csv", dir.path()).unwrap();
-        assert!(p.contains("ivily-gecmis-") && p.ends_with(".csv"));
+        assert!(p.contains("vinty-gecmis-") && p.ends_with(".csv"));
         let text = fs::read_to_string(&p).unwrap();
         assert!(text.starts_with('\u{feff}'));
         assert!(text.contains(";Temizlik;Temizlik: 2 öğe;"));

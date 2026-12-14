@@ -83,7 +83,7 @@
     <div class="row small muted">
       <span>Sayfa dosyası: {bytes(s?.swapUsed)} / {bytes(s?.swapTotal)} {swapPct != null ? `(${pct(swapPct)})` : ""}</span>
     </div>
-    <p class="tiny faint">"Kullanılabilir" bellek, Windows'un önbellek olarak kullandığı ama gerektiğinde hemen boşaltabildiği alanı da içerir. Boş RAM'i zorla "temizlemek" performansı artırmaz; Ivily bu nedenle böyle bir özellik sunmaz.</p>
+    <p class="tiny faint">"Kullanılabilir" bellek, Windows'un önbellek olarak kullandığı ama gerektiğinde hemen boşaltabildiği alanı da içerir. Boş RAM'i zorla "temizlemek" performansı artırmaz; Vinty bu nedenle böyle bir özellik sunmaz.</p>
   </section>
 
   <section class="card">

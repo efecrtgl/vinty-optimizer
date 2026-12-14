@@ -2,13 +2,13 @@
   import { onMount } from "svelte";
   import PageHeader from "../lib/components/PageHeader.svelte";
   import Icon from "../lib/components/Icon.svelte";
-  import CatMark from "../lib/components/CatMark.svelte";
+  import VintyMark from "../lib/components/VintyMark.svelte";
   import { api, fx } from "../lib/api.js";
   import { app, saveSettings, toast } from "../lib/state.svelte.js";
   import { updater, STATUS_LABEL, checkForUpdates, installUpdate, cancelUpdate, loadLastCheck } from "../lib/updater.svelte.js";
   import { bytes, ago, dateTime, errMsg } from "../lib/format.js";
 
-  const REPO = "https://github.com/efecrtgl/ivily-optimizer";
+  const REPO = "https://github.com/efecrtgl/vinty-optimizer";
   let history = $state([]);
 
   onMount(async () => {
@@ -41,7 +41,7 @@
   const stepIndex = $derived(steps.findIndex(([k]) => k === updater.status));
 </script>
 
-<PageHeader title="Güncellemeler" subtitle="Sürüm bilgisi, güncelleme kanalı ve imza doğrulamalı kurulum. Ivily yalnızca GitHub Releases'te yayımlanan ve gömülü anahtarla doğrulanan sürümleri kurar.">
+<PageHeader title="Güncellemeler" subtitle="Sürüm bilgisi, güncelleme kanalı ve imza doğrulamalı kurulum. Vinty yalnızca GitHub Releases'te yayımlanan ve gömülü anahtarla doğrulanan sürümleri kurar.">
   {#snippet actions()}
     <button class="btn primary" onclick={() => checkForUpdates(true)} disabled={busy}><Icon name="refresh" size={14} /> Güncellemeleri denetle</button>
   {/snippet}
@@ -49,7 +49,7 @@
 
 <div class="grid cols-3">
   <section class="card ver">
-    <CatMark size={40} />
+    <VintyMark size={40} />
     <div>
       <span class="section-title">Kullanılan sürüm</span>
       <div class="kpi">{app.info?.appVersion ?? info?.currentVersion ?? "—"}</div>
@@ -119,7 +119,7 @@
     <ul class="facts small">
       <li><Icon name="check" size={13} /> Sürüm bilgisi HTTPS ile yalnızca bu projenin GitHub sürümlerinden alınır; sürümler anlamsal sürümlemeye göre karşılaştırılır.</li>
       <li><Icon name="check" size={13} /> Yükleyici, uygulamaya gömülü minisign genel anahtarıyla doğrulanır; imza tutmazsa kurulmaz. İndirildiği adres tek başına güven nedeni sayılmaz.</li>
-      <li><Icon name="check" size={13} /> Windows çalışan bir uygulamanın kendi dosyasını değiştirmesine izin vermez; Ivily doğrulanmış yükleyiciyi başlatır ve kapanır, yükleyici güncelledikten sonra uygulamayı yeniden açar.</li>
+      <li><Icon name="check" size={13} /> Windows çalışan bir uygulamanın kendi dosyasını değiştirmesine izin vermez; Vinty doğrulanmış yükleyiciyi başlatır ve kapanır, yükleyici güncelledikten sonra uygulamayı yeniden açar.</li>
       <li><Icon name="check" size={13} /> Kurulum yarıda kalırsa mevcut sürümün dosyaları yerinde kalır. Gerekirse aynı sürümü GitHub'dan elle indirip yeniden kurabilirsiniz.</li>
     </ul>
     <div class="row wrap"><button class="btn sm" onclick={() => open(REPO + "/releases")}><Icon name="package" size={13} /> Tüm sürümler</button></div>
@@ -138,7 +138,7 @@
         <option value={168}>Haftada bir</option>
       </select>
     </div>
-    <p class="tiny faint">Ivily güncellemeleri hiçbir zaman sizin onayınız olmadan kurmaz; yalnızca yeni sürümü bildirir.</p>
+    <p class="tiny faint">Vinty güncellemeleri hiçbir zaman sizin onayınız olmadan kurmaz; yalnızca yeni sürümü bildirir.</p>
     <h3 class="h3">Güncelleme geçmişi</h3>
     {#if history.length}
       <ul class="hist small">

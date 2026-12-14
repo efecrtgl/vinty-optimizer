@@ -1,7 +1,7 @@
 <script>
   // İlk açılış rehberi: uygulamanın ne yaptığını ve güvenlik ilkelerini anlatır.
   import Dialog from "./Dialog.svelte";
-  import CatMark from "./CatMark.svelte";
+  import VintyMark from "./VintyMark.svelte";
   import Icon from "./Icon.svelte";
   import { saveSettings, go } from "../state.svelte.js";
 
@@ -11,13 +11,13 @@
   const steps = [
     {
       icon: "sparkle",
-      title: "Ivily Optimizer'a hoş geldiniz",
-      body: "Ivily, bilgisayarınızda neyin yer kapladığını, neyin büyüdüğünü ve arka planda neler olduğunu anlamanıza yardımcı olur. Tüm analizler bilgisayarınızda yapılır; hiçbir dosya veya tarama sonucu dışarıya gönderilmez.",
+      title: "Vinty Optimizer'a hoş geldiniz",
+      body: "Vinty, bilgisayarınızda neyin yer kapladığını, neyin büyüdüğünü ve arka planda neler olduğunu anlamanıza yardımcı olur. Tüm analizler bilgisayarınızda yapılır; hiçbir dosya veya tarama sonucu dışarıya gönderilmez.",
     },
     {
       icon: "shield",
       title: "Önce güvenlik",
-      body: "Ivily hiçbir şeyi kendiliğinden silmez. Her temizlikten önce ayrıntılı bir önizleme gösterir, bilinmeyen dosyaları asla \"Güvenli\" saymaz ve mümkün olduğunda geri alınabilir yöntemleri (karantina, Geri Dönüşüm Kutusu, başlangıç öğesini devre dışı bırakma) tercih eder.",
+      body: "Vinty hiçbir şeyi kendiliğinden silmez. Her temizlikten önce ayrıntılı bir önizleme gösterir, bilinmeyen dosyaları asla \"Güvenli\" saymaz ve mümkün olduğunda geri alınabilir yöntemleri (karantina, Geri Dönüşüm Kutusu, başlangıç öğesini devre dışı bırakma) tercih eder.",
     },
     {
       icon: "info",
@@ -41,7 +41,7 @@
 <Dialog bind:open title={steps[step].title} width={540} onclose={() => finish()}>
   <div class="ob">
     <div class="art">
-      {#if step === 0}<CatMark size={64} blink />{:else}<span class="ic"><Icon name={steps[step].icon} size={30} /></span>{/if}
+      {#if step === 0}<VintyMark size={64} pulse />{:else}<span class="ic"><Icon name={steps[step].icon} size={30} /></span>{/if}
     </div>
     <p>{steps[step].body}</p>
     <div class="dots" aria-hidden="true">

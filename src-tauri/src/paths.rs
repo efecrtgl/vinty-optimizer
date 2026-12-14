@@ -1,18 +1,49 @@
 //! Uygulamanın yerel veri dizinleri.
 //!
-//! Tüm veriler `%LOCALAPPDATA%\IvilyOptimizer` altında tutulur. Hiçbir veri
+//! Tüm veriler `%LOCALAPPDATA%\VintyOptimizer` altında tutulur. Hiçbir veri
 //! dışarıya gönderilmez.
+//!
+//! **Eski ad (Ivily Optimizer):** 0.2.x sürümleri verilerini
+//! `%LOCALAPPDATA%\IvilyOptimizer\ivily.db` içinde tutuyordu. Karantina
+//! kayıtları mutlak yol sakladığı için klasör taşınmaz; eski kurulumdan gelen
+//! bir kullanıcı (yeni klasör yok, eski veritabanı var) eski klasörü kullanmaya
+//! devam eder. Seçim süreç boyunca sabittir.
 
 use crate::error::{AppError, AppResult};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
+
+pub const DATA_DIR_NAME: &str = "VintyOptimizer";
+pub const DB_FILE_NAME: &str = "vinty.db";
+pub const LEGACY_DATA_DIR_NAME: &str = "IvilyOptimizer";
+pub const LEGACY_DB_FILE_NAME: &str = "ivily.db";
+
+/// `base` altında kullanılacak veri klasörü ve veritabanı dosya adı.
+pub fn resolve_data_location(base: &Path) -> (PathBuf, &'static str) {
+    let current = base.join(DATA_DIR_NAME);
+    let legacy = base.join(LEGACY_DATA_DIR_NAME);
+    if !current.exists() && legacy.join(LEGACY_DB_FILE_NAME).is_file() {
+        (legacy, LEGACY_DB_FILE_NAME)
+    } else {
+        (current, DB_FILE_NAME)
+    }
+}
+
+fn location() -> &'static (PathBuf, &'static str) {
+    static LOC: OnceLock<(PathBuf, &'static str)> = OnceLock::new();
+    LOC.get_or_init(|| {
+        let base = dirs::data_local_dir().unwrap_or_else(std::env::temp_dir);
+        resolve_data_location(&base)
+    })
+}
 
 pub fn data_dir() -> PathBuf {
-    let base = dirs::data_local_dir().unwrap_or_else(std::env::temp_dir);
-    base.join("IvilyOptimizer")
+    location().0.clone()
 }
 
 pub fn db_path() -> PathBuf {
-    data_dir().join("ivily.db")
+    let (dir, name) = location();
+    dir.join(name)
 }
 
 pub fn logs_dir() -> PathBuf {
@@ -94,6 +125,24 @@ pub fn is_within(child: &str, parent: &str) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn data_location_prefers_new_and_keeps_legacy_users() {
+        let t = tempfile::tempdir().unwrap();
+        let base = t.path();
+        // Temiz kurulum: yeni ad.
+        assert_eq!(resolve_data_location(base), (base.join(DATA_DIR_NAME), DB_FILE_NAME));
+        // Eski klasör var ama veritabanı yok: yine yeni ad.
+        std::fs::create_dir_all(base.join(LEGACY_DATA_DIR_NAME)).unwrap();
+        assert_eq!(resolve_data_location(base).0, base.join(DATA_DIR_NAME));
+        // 0.2.x kullanıcısı: eski klasör ve veritabanı korunur.
+        std::fs::write(base.join(LEGACY_DATA_DIR_NAME).join(LEGACY_DB_FILE_NAME), b"x").unwrap();
+        assert_eq!(resolve_data_location(base), (base.join(LEGACY_DATA_DIR_NAME), LEGACY_DB_FILE_NAME));
+        // Yeni klasör bir kez oluştuysa her zaman o kullanılır.
+        std::fs::create_dir_all(base.join(DATA_DIR_NAME)).unwrap();
+        assert_eq!(resolve_data_location(base), (base.join(DATA_DIR_NAME), DB_FILE_NAME));
+    }
+
     #[test]
     fn within_works() {
         assert!(is_within(r"C:\Windows\System32", r"c:\windows"));

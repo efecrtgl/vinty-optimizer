@@ -1,4 +1,4 @@
-# Sistem Geçmişi ve Ivily Zekâsı
+# Sistem Geçmişi ve Vinty Zekâsı
 
 ## Sistem Geçmişi (olay günlüğü)
 
@@ -16,9 +16,9 @@ Windows **Sistem** ve **Uygulama** olay günlükleri, sabit bir PowerShell beti�
 
 ### Gerçek veri ve yorum ayrımı
 
-Olay metinleri Windows'tan olduğu gibi gelir. Ivily'nin açıklamaları ("Bu olay genellikle…") arayüzde kesikli kenar ve **"Ivily yorumu"** etiketiyle, dışa aktarılan raporlarda "Ivily yorumu:" önekiyle gösterilir. Yorumlar bir nedeni kesinleştirmez.
+Olay metinleri Windows'tan olduğu gibi gelir. Vinty'nin açıklamaları ("Bu olay genellikle…") arayüzde kesikli kenar ve **"Vinty yorumu"** etiketiyle, dışa aktarılan raporlarda "Vinty yorumu:" önekiyle gösterilir. Yorumlar bir nedeni kesinleştirmez.
 
-## Ivily Zekâsı
+## Vinty Zekâsı
 
 Kaynak: `src/lib/intelligence.svelte.js`.
 

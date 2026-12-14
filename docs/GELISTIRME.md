@@ -33,7 +33,7 @@ cargo clippy --all-targets -- -D warnings
 cargo test               # Rust birim ve entegrasyon testleri
 ```
 
-Ayrıntılı günlük için: `$env:IVILY_LOG = "debug"; npm run tauri dev`.
+Ayrıntılı günlük için: `$env:VINTY_LOG = "debug"; npm run tauri dev`.
 
 ## Testler
 

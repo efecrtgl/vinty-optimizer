@@ -25,7 +25,7 @@ describe("t()", () => {
   it("varsayılan Türkçedir ve yer tutucuları doldurur", () => {
     expect(i18n.locale).toBe("tr");
     expect(t("nav.settings")).toBe("Ayarlar");
-    expect(t("app.startFailed", { error: "x" })).toBe("Ivily Optimizer başlatılamadı: x");
+    expect(t("app.startFailed", { error: "x" })).toBe("Vinty Optimizer başlatılamadı: x");
   });
 
   it("dil değişimi metinleri değiştirir; bilinmeyen dil Türkçeye düşer", () => {

@@ -8,10 +8,10 @@ use crate::error::{AppError, AppResult};
 use serde::{Deserialize, Serialize};
 use std::time::Duration;
 
-pub const REPO: &str = "efecrtgl/ivily-optimizer";
-const API_URL: &str = "https://api.github.com/repos/efecrtgl/ivily-optimizer/releases?per_page=10";
-const ASSET_PREFIX: &str = "https://github.com/efecrtgl/ivily-optimizer/releases/download/";
-const HTML_PREFIX: &str = "https://github.com/efecrtgl/ivily-optimizer/";
+pub const REPO: &str = "efecrtgl/vinty-optimizer";
+const API_URL: &str = "https://api.github.com/repos/efecrtgl/vinty-optimizer/releases?per_page=10";
+const ASSET_PREFIX: &str = "https://github.com/efecrtgl/vinty-optimizer/releases/download/";
+const HTML_PREFIX: &str = "https://github.com/efecrtgl/vinty-optimizer/";
 const KV_KEY: &str = "update_last_check";
 const MIN_INTERVAL_SECS: i64 = 60;
 const NOTES_MAX_CHARS: usize = 20_000;
@@ -153,7 +153,7 @@ pub fn build_result(
     res.message = if res.update_available {
         format!("Yeni bir sürüm mevcut: {ver} (kullandığınız sürüm: {current}).")
     } else {
-        format!("Ivily Optimizer güncel (sürüm {current}).")
+        format!("Vinty Optimizer güncel (sürüm {current}).")
     };
     res
 }
@@ -183,7 +183,7 @@ fn fetch() -> AppResult<Option<String>> {
         .http_status_as_error(false)
         .timeout_global(Some(Duration::from_secs(10)))
         .max_redirects(3)
-        .user_agent("IvilyOptimizer-Updater")
+        .user_agent("VintyOptimizer-Updater")
         .build();
     let agent: ureq::Agent = config.into();
     let resp = agent
@@ -271,10 +271,10 @@ mod tests {
 
     fn rel(tag: &str, pre: bool, draft: bool) -> String {
         format!(
-            r#"{{"tag_name":"{tag}","name":"Sürüm {tag}","body":"Notlar","prerelease":{pre},"draft":{draft},"published_at":"2026-11-01T10:00:00Z","html_url":"https://github.com/efecrtgl/ivily-optimizer/releases/tag/{tag}","assets":[
-              {{"name":"Ivily.Optimizer_{tag}_x64-setup.exe","size":1234,"browser_download_url":"https://github.com/efecrtgl/ivily-optimizer/releases/download/{tag}/Ivily.Optimizer_{tag}_x64-setup.exe"}},
-              {{"name":"Ivily.Optimizer_{tag}_x64-setup.exe.sig","size":10,"browser_download_url":"https://github.com/efecrtgl/ivily-optimizer/releases/download/{tag}/Ivily.Optimizer_{tag}_x64-setup.exe.sig"}},
-              {{"name":"latest.json","size":10,"browser_download_url":"https://github.com/efecrtgl/ivily-optimizer/releases/download/{tag}/latest.json"}}]}}"#
+            r#"{{"tag_name":"{tag}","name":"Sürüm {tag}","body":"Notlar","prerelease":{pre},"draft":{draft},"published_at":"2026-11-01T10:00:00Z","html_url":"https://github.com/efecrtgl/vinty-optimizer/releases/tag/{tag}","assets":[
+              {{"name":"Vinty.Optimizer_{tag}_x64-setup.exe","size":1234,"browser_download_url":"https://github.com/efecrtgl/vinty-optimizer/releases/download/{tag}/Vinty.Optimizer_{tag}_x64-setup.exe"}},
+              {{"name":"Vinty.Optimizer_{tag}_x64-setup.exe.sig","size":10,"browser_download_url":"https://github.com/efecrtgl/vinty-optimizer/releases/download/{tag}/Vinty.Optimizer_{tag}_x64-setup.exe.sig"}},
+              {{"name":"latest.json","size":10,"browser_download_url":"https://github.com/efecrtgl/vinty-optimizer/releases/download/{tag}/latest.json"}}]}}"#
         )
     }
 
@@ -348,9 +348,9 @@ mod tests {
         assert!(!res.has_signature);
         assert!(res.updater_manifest_url.is_none());
         assert!(res.html_url.is_none());
-        assert!(valid_asset_url("https://github.com/efecrtgl/ivily-optimizer/releases/download/v1/a.exe"));
-        assert!(!valid_asset_url("http://github.com/efecrtgl/ivily-optimizer/releases/download/v1/a.exe"));
-        assert!(!valid_asset_url("https://github.com/efecrtgl/ivily-optimizer/releases/download/../../x"));
+        assert!(valid_asset_url("https://github.com/efecrtgl/vinty-optimizer/releases/download/v1/a.exe"));
+        assert!(!valid_asset_url("http://github.com/efecrtgl/vinty-optimizer/releases/download/v1/a.exe"));
+        assert!(!valid_asset_url("https://github.com/efecrtgl/vinty-optimizer/releases/download/../../x"));
     }
 
     #[test]

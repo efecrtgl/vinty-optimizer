@@ -170,7 +170,7 @@ pub async fn folder_compare_result() -> AppResult<Option<Arc<CompareReport>>> {
 #[tauri::command]
 pub async fn inventory_export(st: St<'_>, path: String, recursive: bool) -> AppResult<InventoryResult> {
     let root = validate_dir(&path)?;
-    let out = files::export_dir()?.join(format!("ivily-envanter-{}.csv", files::stamp()));
+    let out = files::export_dir()?.join(format!("vinty-envanter-{}.csv", files::stamp()));
     let opts = st.walk_options();
     blocking(move || files::write_inventory(&root, recursive, opts, &out, files::INVENTORY_LIMIT)).await
 }

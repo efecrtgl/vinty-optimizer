@@ -2,7 +2,7 @@
 export default {
   // Navigation
   "nav.main": "Main navigation",
-  "nav.home": "Ivily Optimizer — Overview",
+  "nav.home": "Vinty Optimizer — Overview",
   "nav.overview": "Overview",
   "nav.section.storage": "Storage",
   "nav.insights": "Smart Analysis",
@@ -33,7 +33,7 @@ export default {
   // App shell
   "app.skip": "Skip to content",
   "app.loading": "Loading settings and the last known system state…",
-  "app.startFailed": "Ivily Optimizer could not start: {error}",
+  "app.startFailed": "Vinty Optimizer could not start: {error}",
   "app.pageLoading": "Loading page",
   "app.pageLoadFailed": "The page could not be loaded: {error}",
   "app.storageNotice": "Data storage notice",

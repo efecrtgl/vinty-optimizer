@@ -135,7 +135,7 @@
 {#if !embedded}
 <PageHeader
   title="Servisler"
-  subtitle="Windows servislerini inceleyin ve gerektiğinde tek tek yönetin. Ivily hiçbir servisi 'gereksiz' olarak etiketlemez ve toplu kapatma sunmaz."
+  subtitle="Windows servislerini inceleyin ve gerektiğinde tek tek yönetin. Vinty hiçbir servisi 'gereksiz' olarak etiketlemez ve toplu kapatma sunmaz."
 >
   {#snippet actions()}
     <button class="btn" onclick={load}><Icon name="refresh" size={14} /> Yenile</button>

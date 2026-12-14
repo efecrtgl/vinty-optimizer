@@ -1,13 +1,34 @@
 <script>
-  import { WORDMARK_LINES, WORDMARK_DOTS, WORDMARK_DOT_R, WORDMARK_STROKE, WORDMARK_VIEWBOX } from "../brand.js";
-  let { height = 16 } = $props();
+  // "Vinty" yazı işareti; `product` ile "Vinty | Optimizer" kilidi.
+  // Yükseklik büyük harf yüksekliğine göre verilir (ör. 14 → "V" 14 px).
+  import { WORDMARK_VINTY as V, WORDMARK_OPTIMIZER as O } from "../brand.js";
+
+  let { height = 14, product = false } = $props();
+
+  // Birim: büyük harf = 100. Optimizer, Vinty'nin %80'i boyutunda.
+  const OPT = 0.8;
+  const GAP = 46; // Vinty ile ayraç, ayraç ile Optimizer arası
+  const divX = V.width + GAP;
+  const optX = divX + GAP - O.xMin * OPT;
+  const top = -8;
+  const bottom = 132;
+  const w = $derived(product ? optX + O.width * OPT + 4 : V.width + 4);
+  const label = $derived(product ? "Vinty Optimizer" : "Vinty");
 </script>
 
-<svg class="wm" height={height} width={(height * 72) / 46} viewBox={WORDMARK_VIEWBOX} role="img" aria-label="Ivily">
-  <g stroke="currentColor" stroke-width={WORDMARK_STROKE} stroke-linecap="round" stroke-linejoin="round" fill="none">
-    {#each WORDMARK_LINES as [x1, y1, x2, y2]}<line {x1} {y1} {x2} {y2} />{/each}
-  </g>
-  {#each WORDMARK_DOTS as [cx, cy]}<circle {cx} {cy} r={WORDMARK_DOT_R} fill="currentColor" />{/each}
+<svg
+  class="wm"
+  height={(height * (bottom - top)) / 100}
+  width={(height * w) / 100}
+  viewBox="{-V.xMin} {top} {w} {bottom - top}"
+  role="img"
+  aria-label={label}
+>
+  <path d={V.d} fill="currentColor" />
+  {#if product}
+    <line class="div" x1={divX} y1="-2" x2={divX} y2="112" stroke-width="7" />
+    <path class="opt" d={O.d} transform="translate({optX} {100 - 100 * OPT}) scale({OPT})" />
+  {/if}
 </svg>
 
 <style>
@@ -15,5 +36,12 @@
     flex: none;
     display: inline-block;
     color: var(--text);
+    overflow: visible;
+  }
+  .div {
+    stroke: var(--border-strong);
+  }
+  .opt {
+    fill: var(--text-3);
   }
 </style>

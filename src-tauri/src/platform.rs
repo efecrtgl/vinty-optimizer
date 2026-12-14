@@ -299,6 +299,11 @@ pub fn file_identity(_p: &Path) -> Option<(u32, u64)> {
     None
 }
 
+/// HKCU\...\Run altındaki değer adı.
+pub const RUN_VALUE: &str = "Vinty Optimizer";
+/// 0.2.x sürümlerinin kullandığı değer adı.
+pub const LEGACY_RUN_VALUE: &str = "Ivily Optimizer";
+
 /// Windows ile birlikte oturum açıldığında başlatma (HKCU\...\Run).
 #[cfg(windows)]
 pub fn set_launch_at_startup(enable: bool) -> AppResult<()> {
@@ -309,15 +314,18 @@ pub fn set_launch_at_startup(enable: bool) -> AppResult<()> {
         .map_err(|e| AppError::io(e, "başlangıç kaydı"))?;
     if enable {
         let exe = std::env::current_exe().map_err(|e| AppError::io(e, "uygulama yolu"))?;
-        key.set_value("Ivily Optimizer", &format!("\"{}\" --minimized", exe.display()))
+        key.set_value(RUN_VALUE, &format!("\"{}\" --minimized", exe.display()))
             .map_err(|e| AppError::io(e, "başlangıç kaydı"))?;
     } else {
-        match key.delete_value("Ivily Optimizer") {
+        match key.delete_value(RUN_VALUE) {
             Ok(()) => {}
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
             Err(e) => return Err(AppError::io(e, "başlangıç kaydı")),
         }
     }
+    // Eski ad (Ivily Optimizer) ile yazılmış kayıt, kaldırılmış eski kurulumu
+    // gösterebilir; her durumda temizlenir.
+    let _ = key.delete_value(LEGACY_RUN_VALUE);
     Ok(())
 }
 #[cfg(not(windows))]
@@ -356,8 +364,8 @@ mod tests {
     #[test]
     fn url_allow_list() {
         assert!(is_allowed_url("https://github.com/efecrtgl"));
-        assert!(is_allowed_url("https://github.com/efecrtgl/ivily-optimizer/releases/tag/v0.2.0"));
-        assert!(is_allowed_url("https://github.com/efecrtgl/ivily-optimizer/issues?q=is%3Aopen#x"));
+        assert!(is_allowed_url("https://github.com/efecrtgl/vinty-optimizer/releases/tag/v0.2.0"));
+        assert!(is_allowed_url("https://github.com/efecrtgl/vinty-optimizer/issues?q=is%3Aopen#x"));
         for bad in [
             "https://github.com/efecrtglx",
             "http://github.com/efecrtgl/x",

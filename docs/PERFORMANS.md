@@ -11,7 +11,7 @@ Bu belgedeki tüm değerler gerçek ölçümlerdir; yöntem ve ölçüm betiği 
 - **Pencere gizliyken iş yapılmaz** (0.3.0). Pencere simge durumundayken veya arka plandayken canlı yoklama durur ve tüm CSS animasyonları duraklatılır. WebView2, simge durumundaki bir Tauri penceresi için `document.visibilityState` değerini değiştirmediğinden, simge durumu pencere olaylarından ayrıca izlenir (`src/lib/visibility.js`).
 - **Sürekli animasyon yoktur** (0.3.0). Her zaman görünür olan öğelerde sonsuz döngüde çalışan süsleyici animasyon kullanılmaz; boş durum çizimleri birkaç kez oynayıp durur.
 - **Sayfalar ihtiyaç anında yüklenir** (0.3.0). Açılışta yalnızca kabuk ve Genel Bakış yüklenir; diğer 16 sayfa ilk ziyaretlerinde ayrı parçalar olarak yüklenir.
-- **Tekrarlanan analizden kaçınma** (0.3.0). Ivily Zekâsı önerileri 2 dakikadan yeniyse yeniden hesaplanmaz; bir tarama veya temizlik bittiğinde önbellek geçersiz kılınır.
+- **Tekrarlanan analizden kaçınma** (0.3.0). Vinty Zekâsı önerileri 2 dakikadan yeniyse yeniden hesaplanmaz; bir tarama veya temizlik bittiğinde önbellek geçersiz kılınır.
 - **Tek WebView2 penceresi**, tek uygulama örneği.
 
 ## Ölçüm yöntemi
@@ -19,7 +19,7 @@ Bu belgedeki tüm değerler gerçek ölçümlerdir; yöntem ve ölçüm betiği 
 `scripts/measure-perf.ps1`:
 
 1. Uygulamayı başlatır ve ana pencere tutamacı oluşana kadar geçen süreyi ölçer (**pencere süresi**).
-2. Isınma süresi boyunca bekler (açılıştaki ilk veri yüklemesi, Ivily Zekâsı ve olay günlüğü sorgusu bu sürede tamamlanır), isteğe bağlı olarak pencereyi simge durumuna küçültür.
+2. Isınma süresi boyunca bekler (açılıştaki ilk veri yüklemesi, Vinty Zekâsı ve olay günlüğü sorgusu bu sürede tamamlanır), isteğe bağlı olarak pencereyi simge durumuna küçültür.
 3. Ölçüm penceresi boyunca uygulamanın ve tüm alt süreçlerinin (WebView2 dahil) **çalışma kümesini**, **özel belleğini** ve harcadığı **toplam işlemci süresini** örnekler.
 4. Uygulamayı kapatır, tek örnek kilidi serbest kalana kadar bekler ve tekrarlar.
 
@@ -28,8 +28,8 @@ Sistem durumunu değiştirmez. Açılış sayfası Genel Bakış'tır (canlı iz
 ```powershell
 # Derleme: Tauri CLI ile (cargo build --release gömülü arayüzü kullanmaz)
 npx tauri build --no-bundle
-./scripts/measure-perf.ps1 -Exe src-tauri/target/release/ivily-optimizer.exe -SettleSeconds 40 -IdleSeconds 30 -Runs 2
-./scripts/measure-perf.ps1 -Exe src-tauri/target/release/ivily-optimizer.exe -SettleSeconds 40 -IdleSeconds 30 -Runs 2 -Minimize
+./scripts/measure-perf.ps1 -Exe src-tauri/target/release/vinty-optimizer.exe -SettleSeconds 40 -IdleSeconds 30 -Runs 2
+./scripts/measure-perf.ps1 -Exe src-tauri/target/release/vinty-optimizer.exe -SettleSeconds 40 -IdleSeconds 30 -Runs 2 -Minimize
 ```
 
 ## Ölçümler (27 Kasım 2026)

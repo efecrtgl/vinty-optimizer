@@ -3,7 +3,7 @@
 export default {
   // Gezinme
   "nav.main": "Ana gezinme",
-  "nav.home": "Ivily Optimizer — Genel Bakış",
+  "nav.home": "Vinty Optimizer — Genel Bakış",
   "nav.overview": "Genel Bakış",
   "nav.section.storage": "Depolama",
   "nav.insights": "Akıllı Analiz",
@@ -34,7 +34,7 @@ export default {
   // Uygulama kabuğu
   "app.skip": "İçeriğe atla",
   "app.loading": "Ayarlar ve son bilinen sistem durumu yükleniyor…",
-  "app.startFailed": "Ivily Optimizer başlatılamadı: {error}",
+  "app.startFailed": "Vinty Optimizer başlatılamadı: {error}",
   "app.pageLoading": "Sayfa yükleniyor",
   "app.pageLoadFailed": "Sayfa yüklenemedi: {error}",
   "app.storageNotice": "Veri deposu uyarısı",

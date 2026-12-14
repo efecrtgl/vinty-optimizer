@@ -479,11 +479,11 @@ mod tests {
             "x",
             Outcome::Success,
             true,
-            json!({"path":"\\Ivily\\","name":"T","previousEnabled":false}),
+            json!({"path":"\\Vinty\\","name":"T","previousEnabled":false}),
         )
         .unwrap();
         let e = get(&db, id).unwrap().unwrap();
-        assert_eq!(e.target.as_deref(), Some("\\Ivily\\T"));
+        assert_eq!(e.target.as_deref(), Some("\\Vinty\\T"));
         assert_eq!(e.restore_status, "available");
         // Karantina kimlikleri olmayan dosya işlemi geri alınamaz.
         let id = record(&db, "files", "x", Outcome::Success, true, json!({"mode":"quarantine","items":["C:\\a.txt"]}))

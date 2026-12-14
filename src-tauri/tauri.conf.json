@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Ivily Optimizer",
+  "productName": "Vinty Optimizer",
   "version": "../package.json",
   "identifier": "com.efecrtgl.ivilyoptimizer",
   "build": {
@@ -14,7 +14,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Ivily Optimizer",
+        "title": "Vinty Optimizer",
         "width": 1280,
         "height": 820,
         "minWidth": 900,
@@ -22,7 +22,7 @@
         "center": true,
         "resizable": true,
         "theme": "Dark",
-        "backgroundColor": "#14161B"
+        "backgroundColor": "#08080A"
       }
     ],
     "security": {
@@ -34,11 +34,11 @@
     "active": true,
     "targets": ["nsis"],
     "publisher": "efecrtgl",
-    "homepage": "https://github.com/efecrtgl/ivily-optimizer",
+    "homepage": "https://github.com/efecrtgl/vinty-optimizer",
     "copyright": "© 2026 efecrtgl",
     "category": "Utility",
     "shortDescription": "Sistem izleme, disk analizi ve bakım aracı",
-    "longDescription": "Ivily Optimizer; disk kullanımını analiz eden, güvenli temizlik yapan, başlangıç öğelerini, servisleri ve zamanlanmış görevleri yöneten, gizlilik odaklı bir Windows bakım uygulamasıdır.",
+    "longDescription": "Vinty Optimizer; disk kullanımını analiz eden, güvenli temizlik yapan, başlangıç öğelerini, servisleri ve zamanlanmış görevleri yöneten, gizlilik odaklı bir Windows bakım uygulamasıdır.",
     "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.ico"],
     "createUpdaterArtifacts": true,
     "windows": {
@@ -48,14 +48,15 @@
         "languages": ["Turkish", "English"],
         "displayLanguageSelector": false,
         "installerIcon": "icons/icon.ico",
-        "startMenuFolder": "Ivily Optimizer"
+        "startMenuFolder": "Vinty Optimizer",
+        "installerHooks": "./windows/hooks.nsh"
       }
     }
   },
   "plugins": {
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDBGMkUwQzBEMzYzOUZFQzgKUldUSS9qazJEUXd1RDFzOHIzUjJGRkduck5Jc3JBdnkyaFRWSUNNNWFrZkZkMmJQaUxpcFBmL0kK",
-      "endpoints": ["https://github.com/efecrtgl/ivily-optimizer/releases/latest/download/latest.json"],
+      "endpoints": ["https://github.com/efecrtgl/vinty-optimizer/releases/latest/download/latest.json"],
       "windows": { "installMode": "passive" }
     }
   }

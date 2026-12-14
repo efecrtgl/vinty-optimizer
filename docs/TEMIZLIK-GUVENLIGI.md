@@ -69,7 +69,7 @@ Bilinmeyen dosyalar hiçbir zaman "Güvenli" sayılmaz.
 - `System Volume Information`, `$Recycle.Bin`, `Recovery`, `Boot`, `$Windows.~BT`, `$Windows.~WS`, `$WinREAgent`
 - `pagefile.sys`, `hiberfil.sys`, `swapfile.sys`, `bootmgr`, `BOOTNXT`, `DumpStack.log`
 - Kullanıcı klasörlerinin **kendileri** (profil, Masaüstü, Belgeler, İndirilenler, AppData, Temp vb. — içerikleri değil)
-- Ivily Optimizer'ın kendi veri klasörü
+- Vinty Optimizer'ın kendi veri klasörü
 
 Bu kurallar birim testleriyle doğrulanır (`cleanup::rules::tests`).
 

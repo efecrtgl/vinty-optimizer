@@ -1,6 +1,6 @@
-# Ivily Ekosistem Protokolü (IEP) — Optimizer 0.1
+# Yerel Entegrasyon Protokolü (IEP) — Optimizer 0.1
 
-Bu belge, Ivily Optimizer'ın ileride Ivily Center (ve diğer Ivily ürünleri: Portly, Envora, Structura) ile **yerel** olarak iletişim kurabilmesi için hazırlanan protokol katmanını tanımlar. Uygulama: `src-tauri/src/ecosystem.rs`.
+Bu belge, Vinty Optimizer'ın başka bir masaüstü istemcisiyle (ör. ileride bir Vinty kontrol merkezi) **yerel** olarak iletişim kurabilmesi için hazırlanan protokol katmanını tanımlar. Aşağıda bu istemci kısaca "Center" olarak anılır. Uygulama: `src-tauri/src/ecosystem.rs`. Kablo üzerindeki protokol adı (`"iep"`) ve uygulama kimliği 0.2.0 ile uyumluluk için değiştirilmemiştir.
 
 ## İlkeler
 
@@ -15,15 +15,15 @@ Bu belge, Ivily Optimizer'ın ileride Ivily Center (ve diğer Ivily ürünleri: 
 
 | Çağrı | Davranış |
 |---|---|
-| `ivily-optimizer.exe --iep describe` | Tanımlayıcıyı (aşağıda) tek satır JSON olarak standart çıktıya yazar, çıkış kodu `0`. |
-| `ivily-optimizer.exe --iep request` | Standart girişten en fazla 64 KB'lık tek bir istek okur, tek satır JSON yanıt yazar. Başarıda `0`, protokol hatasında `1`. |
+| `vinty-optimizer.exe --iep describe` | Tanımlayıcıyı (aşağıda) tek satır JSON olarak standart çıktıya yazar, çıkış kodu `0`. |
+| `vinty-optimizer.exe --iep request` | Standart girişten en fazla 64 KB'lık tek bir istek okur, tek satır JSON yanıt yazar. Başarıda `0`, protokol hatasında `1`. |
 | `--iep` ile geçersiz alt komut | Kullanım hatası JSON'u, çıkış kodu `2`. |
 
 Bu çağrılar pencere açmaz, tek örnek kilidini almaz ve Optimizer açıkken de güvenle kullanılabilir. Veritabanı **oluşturulmaz ve değiştirilmez**: var olan dosya `query_only` kipinde açılır, şema yükseltmesi yapılmaz ve bağlantı kapanırken bekleyen WAL içeriği ana dosyaya aktarılmaz (`SQLITE_DBCONFIG_NO_CKPT_ON_CLOSE`). Gerçek ikiliyle ölçülen yanıt süresi ~50 ms'dir.
 
 Uygulama Windows GUI alt sistemiyle derlendiği için çıktı bir konsola değil, **yönlendirilmiş standart çıktıya** yazılır. Çağıran süreç standart çıktıyı bir boru üzerinden okumalıdır (ör. Rust `Command::output()`, .NET `RedirectStandardOutput`, PowerShell `& exe --iep describe | Out-String`).
 
-Center, Optimizer'ın yürütülebilir dosyasını şu konumlarda arayabilir: kurulu sürüm için `%LOCALAPPDATA%\Ivily Optimizer\ivily-optimizer.exe`; taşınabilir sürüm için kullanıcının belirttiği yol. İleride kurulum konumu bir kayıt defteri anahtarıyla da ilan edilebilir (bkz. Açık konular).
+Center, Optimizer'ın yürütülebilir dosyasını şu konumlarda arayabilir: kurulu sürüm için `%LOCALAPPDATA%\Vinty Optimizer\vinty-optimizer.exe`; taşınabilir sürüm için kullanıcının belirttiği yol. İleride kurulum konumu bir kayıt defteri anahtarıyla da ilan edilebilir (bkz. Açık konular).
 
 ## Tanımlayıcı (`describe`)
 
@@ -31,8 +31,8 @@ Center, Optimizer'ın yürütülebilir dosyasını şu konumlarda arayabilir: ku
 {
   "protocol": { "name": "iep", "version": "0.1.0", "minCompatible": "0.1.0" },
   "app": {
-    "id": "com.efecrtgl.ivilyoptimizer", "product": "ivily-optimizer", "name": "Ivily Optimizer",
-    "version": "0.3.0", "platform": "windows", "repository": "https://github.com/efecrtgl/ivily-optimizer"
+    "id": "com.efecrtgl.ivilyoptimizer", "product": "vinty-optimizer", "name": "Vinty Optimizer",
+    "version": "0.3.0", "platform": "windows", "repository": "https://github.com/efecrtgl/vinty-optimizer"
   },
   "transport": { "kind": "cli", "describe": ["--iep", "describe"], "request": ["--iep", "request"], "backgroundService": false },
   "capabilities": [
@@ -115,7 +115,7 @@ Hatalı yanıt: `{ "protocol": "iep", "version": "0.1.0", "id": null, "ok": fals
 
 Çift yönlü iletişim (ör. Center'ın canlı durum alması veya işlem önermesi) gerektiğinde:
 
-- Optimizer **yalnızca açıkken** `\\.\pipe\ivily-iep-<kullanıcı-SID>` adında bir boru açar; boru erişim listesi yalnızca aynı kullanıcıya izin verir ve uzak istemcileri reddeder (`PIPE_REJECT_REMOTE_CLIENTS`).
+- Optimizer **yalnızca açıkken** `\\.\pipe\vinty-iep-<kullanıcı-SID>` adında bir boru açar; boru erişim listesi yalnızca aynı kullanıcıya izin verir ve uzak istemcileri reddeder (`PIPE_REJECT_REMOTE_CLIENTS`).
 - Aynı istek/yanıt zarfı kullanılır; satır sonuyla ayrılmış JSON.
 - `operation.request` bir öneri olarak alınır, Optimizer arayüzünde onay penceresi gösterilir; reddedilir veya zaman aşımına uğrarsa `declined` döner. Onaylanan işlem, Optimizer'ın mevcut doğrulama, koruma ve İşlem Geçmişi kayıt akışından geçer.
 - Arka plan servisi eklenmez; Optimizer kapalıyken Center yalnızca `--iep describe` kullanabilir.

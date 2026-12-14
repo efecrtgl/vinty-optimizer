@@ -182,7 +182,7 @@ where
     let shared = Shared { opts, cancel, progress, visitor, errors: Mutex::new(Vec::new()) };
     let pool = rayon::ThreadPoolBuilder::new()
         .num_threads(opts.threads.max(1))
-        .thread_name(|i| format!("ivily-scan-{i}"))
+        .thread_name(|i| format!("vinty-scan-{i}"))
         .build();
 
     let root_md = std::fs::metadata(root);
@@ -397,7 +397,7 @@ mod tests {
     fn missing_root_is_error_not_panic() {
         let cancel = AtomicBool::new(false);
         let prog = WalkProgress::default();
-        let out = walk(Path::new("Z:\\bu\\yol\\yok\\ivily"), &WalkOptions::new(1), &cancel, &prog, &|_v: DirVisit| 0);
+        let out = walk(Path::new("Z:\\bu\\yol\\yok\\vinty"), &WalkOptions::new(1), &cancel, &prog, &|_v: DirVisit| 0);
         assert_eq!(out.error_count, 1);
     }
 

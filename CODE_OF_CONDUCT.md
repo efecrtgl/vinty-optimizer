@@ -4,7 +4,7 @@ Bu belge [Contributor Covenant 2.1](https://www.contributor-covenant.org/version
 
 ## Taahhüdümüz
 
-Ivily Optimizer topluluğunun üyeleri, katkıda bulunanları ve sürdürücüleri olarak; yaş, beden, görünür veya görünmez engellilik, etnik köken, cinsiyet kimliği ve ifadesi, deneyim düzeyi, eğitim, sosyoekonomik durum, uyruk, görünüş, ırk, din veya cinsel yönelim fark etmeksizin herkes için tacizden arınmış bir katılım deneyimi sağlamayı taahhüt ederiz.
+Vinty Optimizer topluluğunun üyeleri, katkıda bulunanları ve sürdürücüleri olarak; yaş, beden, görünür veya görünmez engellilik, etnik köken, cinsiyet kimliği ve ifadesi, deneyim düzeyi, eğitim, sosyoekonomik durum, uyruk, görünüş, ırk, din veya cinsel yönelim fark etmeksizin herkes için tacizden arınmış bir katılım deneyimi sağlamayı taahhüt ederiz.
 
 ## Beklenen davranışlar
 
@@ -26,7 +26,7 @@ Ivily Optimizer topluluğunun üyeleri, katkıda bulunanları ve sürdürücüle
 
 Sürdürücüler, bu kurallara aykırı yorumları, commit'leri, kodu, sorunları ve diğer katkıları kaldırma, düzenleme veya reddetme hakkına ve sorumluluğuna sahiptir.
 
-Kabul edilmeyen davranışları, depo sürdürücüsüne ([@efecrtgl](https://github.com/efecrtgl)) GitHub üzerinden bildirebilirsiniz. Hassas bildirimler için deponun [özel güvenlik bildirimi](https://github.com/efecrtgl/ivily-optimizer/security/advisories/new) kanalı da kullanılabilir. Tüm bildirimler gizlilikle ve en kısa sürede incelenir.
+Kabul edilmeyen davranışları, depo sürdürücüsüne ([@efecrtgl](https://github.com/efecrtgl)) GitHub üzerinden bildirebilirsiniz. Hassas bildirimler için deponun [özel güvenlik bildirimi](https://github.com/efecrtgl/vinty-optimizer/security/advisories/new) kanalı da kullanılabilir. Tüm bildirimler gizlilikle ve en kısa sürede incelenir.
 
 Yaptırımlar ihlalin ağırlığına göre sırasıyla uyarı, geçici uzaklaştırma veya kalıcı uzaklaştırma olabilir; ayrıntılar için özgün metindeki [Enforcement Guidelines](https://www.contributor-covenant.org/version/2/1/code_of_conduct/#enforcement-guidelines) bölümüne bakın.
 

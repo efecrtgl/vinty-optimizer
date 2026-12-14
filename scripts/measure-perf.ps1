@@ -1,4 +1,4 @@
-# Ivily Optimizer kaynak kullanımı ölçümü.
+# Vinty Optimizer kaynak kullanımı ölçümü.
 #
 # Uygulamayı başlatır, ana pencerenin görünür olma süresini ölçer ve ardından
 # belirli bir süre boyunca uygulama ile tüm alt süreçlerinin (WebView2
@@ -6,7 +6,7 @@
 # değiştirmez; yalnızca süreç bilgilerini okur ve sonunda uygulamayı kapatır.
 #
 # Kullanım:
-#   ./scripts/measure-perf.ps1 -Exe src-tauri/target/release/ivily-optimizer.exe
+#   ./scripts/measure-perf.ps1 -Exe src-tauri/target/release/vinty-optimizer.exe
 #   ./scripts/measure-perf.ps1 -Exe ... -IdleSeconds 60 -Runs 3
 #
 # Notlar:
@@ -30,7 +30,7 @@ param(
 )
 $ErrorActionPreference = "Stop"
 $Exe = (Resolve-Path $Exe).Path
-Add-Type -Namespace IvilyPerf -Name User32 -MemberDefinition '[DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr hWnd, int nCmdShow);'
+Add-Type -Namespace VintyPerf -Name User32 -MemberDefinition '[DllImport("user32.dll")] public static extern bool ShowWindow(System.IntPtr hWnd, int nCmdShow);'
 
 function Get-Tree([int]$RootId) {
   $all = Get-CimInstance Win32_Process -Property ProcessId, ParentProcessId, Name
@@ -74,7 +74,7 @@ for ($r = 1; $r -le $Runs; $r++) {
   if ($p.HasExited) { Write-Error "Çalıştırma ${r}: uygulama hemen kapandı (çıkış kodu $($p.ExitCode)); başka bir örnek çalışıyor olabilir." }
   Start-Sleep -Seconds $SettleSeconds
   if ($Minimize) {
-    [void][IvilyPerf.User32]::ShowWindow($p.MainWindowHandle, 6) # SW_MINIMIZE
+    [void][VintyPerf.User32]::ShowWindow($p.MainWindowHandle, 6) # SW_MINIMIZE
     Start-Sleep -Seconds 2
   }
   $start = Sample $p.Id

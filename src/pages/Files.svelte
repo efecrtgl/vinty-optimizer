@@ -149,7 +149,7 @@
       title: mode === "quarantine" ? "Seçilen dosyalar karantinaya taşınsın mı?" : "Seçilen dosyalar Geri Dönüşüm Kutusu'na taşınsın mı?",
       body:
         mode === "quarantine"
-          ? `${num(paths.length)} dosya (${bytes(selectedBytes)}) Ivily karantinasına taşınacak. Karantina süresi (${app.settings?.quarantineRetentionDays ?? 30} gün) boyunca Karantina sayfasından özgün konumlarına geri yükleyebilirsiniz.`
+          ? `${num(paths.length)} dosya (${bytes(selectedBytes)}) Vinty karantinasına taşınacak. Karantina süresi (${app.settings?.quarantineRetentionDays ?? 30} gün) boyunca Karantina sayfasından özgün konumlarına geri yükleyebilirsiniz.`
           : `${num(paths.length)} dosya (${bytes(selectedBytes)}) Windows Geri Dönüşüm Kutusu'na taşınacak. Geri Dönüşüm Kutusu'ndan geri yükleyebilirsiniz.`,
       details: paths.slice(0, 6).map((p) => p).concat(paths.length > 6 ? [`… ve ${num(paths.length - 6)} dosya daha`] : []),
       confirmLabel: mode === "quarantine" ? "Karantinaya taşı" : "Geri Dönüşüm Kutusu'na taşı",

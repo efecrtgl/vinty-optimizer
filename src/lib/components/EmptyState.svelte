@@ -1,6 +1,6 @@
 <script>
 
-  import CatScene from "./CatScene.svelte";
+  import MarkScene from "./MarkScene.svelte";
   let {
     title,
     body = "",
@@ -10,7 +10,7 @@
 </script>
 
 <div class="empty">
-  <CatScene {mood} size={130} />
+  <MarkScene {mood} size={130} />
   <h2>{title}</h2>
   {#if body}<p class="muted">{body}</p>{/if}
   {#if children}<div class="row actions">{@render children()}</div>{/if}
